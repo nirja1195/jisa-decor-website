@@ -101,31 +101,43 @@ class PageController extends Controller
             'cat_image_files.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:20480'],
         ]);
 
+        $cfg = CmsService::sectionEditorConfig($section->section_key);
+        $mediaCfg = $cfg['media'] ?? [];
+        $contentCfg = $cfg['content'] ?? [];
         $folder = 'pages/' . $cmsPage->slug;
 
-        $imagePath = $this->resolveMediaField($request, 'image_path', 'image_file', 'remove_image', $section->image_path, $folder, $section->section_key, $validated['image_alt'] ?? null);
-        $mobileImagePath = $this->resolveMediaField($request, 'mobile_image_path', 'mobile_image_file', 'remove_mobile_image', $section->mobile_image_path, $folder, $section->section_key . '-mobile', $validated['image_alt'] ?? null);
-        $secondaryImagePath = $this->resolveMediaField($request, 'secondary_image_path', 'secondary_image_file', 'remove_secondary_image', $section->secondary_image_path, $folder, $section->section_key . '-sec', $validated['image_alt'] ?? null);
-        $videoPath = $this->resolveMediaField($request, 'video_path', 'video_file', 'remove_video', $section->video_path, $folder, $section->section_key . '-video');
+        $altVal = !empty($cfg['image_alt']) ? ($validated['image_alt'] ?? null) : $section->image_alt;
+        $imagePath = isset($mediaCfg['image'])
+            ? $this->resolveMediaField($request, 'image_path', 'image_file', 'remove_image', $section->image_path, $folder, $section->section_key, $altVal)
+            : $section->image_path;
+        $mobileImagePath = isset($mediaCfg['mobile_image'])
+            ? $this->resolveMediaField($request, 'mobile_image_path', 'mobile_image_file', 'remove_mobile_image', $section->mobile_image_path, $folder, $section->section_key . '-mobile', $altVal)
+            : $section->mobile_image_path;
+        $secondaryImagePath = isset($mediaCfg['secondary_image'])
+            ? $this->resolveMediaField($request, 'secondary_image_path', 'secondary_image_file', 'remove_secondary_image', $section->secondary_image_path, $folder, $section->section_key . '-sec', $altVal)
+            : $section->secondary_image_path;
+        $videoPath = isset($mediaCfg['video'])
+            ? $this->resolveMediaField($request, 'video_path', 'video_file', 'remove_video', $section->video_path, $folder, $section->section_key . '-video')
+            : $section->video_path;
 
         $settings = $this->parseSectionSettings($request, $section);
         $items = $this->parseSectionItems($request, $section, $folder);
 
         $section->update([
             'name' => $validated['name'],
-            'eyebrow' => $validated['eyebrow'] ?? null,
-            'title' => $validated['title'] ?? null,
-            'subtitle' => $validated['subtitle'] ?? null,
-            'description' => $validated['description'] ?? null,
-            'button_text' => $validated['button_text'] ?? null,
-            'button_url' => $validated['button_url'] ?? null,
-            'secondary_button_text' => $validated['secondary_button_text'] ?? null,
-            'secondary_button_url' => $validated['secondary_button_url'] ?? null,
+            'eyebrow' => isset($contentCfg['eyebrow']) ? ($validated['eyebrow'] ?? null) : $section->eyebrow,
+            'title' => isset($contentCfg['title']) ? ($validated['title'] ?? null) : $section->title,
+            'subtitle' => isset($contentCfg['subtitle']) ? ($validated['subtitle'] ?? null) : $section->subtitle,
+            'description' => isset($contentCfg['description']) ? ($validated['description'] ?? null) : $section->description,
+            'button_text' => isset($contentCfg['button_text']) ? ($validated['button_text'] ?? null) : $section->button_text,
+            'button_url' => isset($contentCfg['button_url']) ? ($validated['button_url'] ?? null) : $section->button_url,
+            'secondary_button_text' => isset($contentCfg['secondary_button_text']) ? ($validated['secondary_button_text'] ?? null) : $section->secondary_button_text,
+            'secondary_button_url' => isset($contentCfg['secondary_button_url']) ? ($validated['secondary_button_url'] ?? null) : $section->secondary_button_url,
             'image_path' => $imagePath,
             'mobile_image_path' => $mobileImagePath,
             'secondary_image_path' => $secondaryImagePath,
             'video_path' => $videoPath,
-            'image_alt' => $validated['image_alt'] ?? null,
+            'image_alt' => $altVal,
             'settings' => $settings,
             'items' => $items,
             'sort_order' => $validated['sort_order'] ?? $section->sort_order,

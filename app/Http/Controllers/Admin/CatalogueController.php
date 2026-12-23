@@ -69,6 +69,7 @@ class CatalogueController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
+            'icon_key' => ['nullable', 'string', 'max:40'],
             'sort_order' => ['nullable', 'integer'],
             'cover_image' => [$requireFiles ? 'required' : 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'pdf_file' => [$requireFiles ? 'required' : 'nullable', 'file', 'mimes:pdf', 'max:204800'],
@@ -76,6 +77,7 @@ class CatalogueController extends Controller
 
         return [
             'title' => $validated['title'],
+            'icon_key' => $validated['icon_key'] ?? 'layers',
             'sort_order' => $validated['sort_order'] ?? 0,
             'is_active' => $request->boolean('is_active', true),
         ];

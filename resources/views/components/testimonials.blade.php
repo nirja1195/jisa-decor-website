@@ -52,27 +52,55 @@
             <div class="testi_viewport">
                 <div class="testi_cards_row" id="testiCardsRow">
                     @foreach($testimonials as $idx => $item)
-                        @php $rating = max(1, min(5, (int) ($item->rating ?? 5))); @endphp
-                        <article class="testi_card {{ $idx === 0 ? 'is-featured' : '' }}" data-index="{{ $idx }}">
+                        @php
+                            $rating = max(1, min(5, (int) ($item->rating ?? 5)));
+                            $customerName = trim((string) ($item->author_name ?? ''));
+                            $customerLocation = trim((string) ($item->author_role ?? ''));
+                            $productName = trim((string) ($item->product_name ?? ''));
+                            $isFeaturedReview = (bool) ($item->is_featured ?? false);
+                        @endphp
+                        <article class="testi_card {{ $idx === 0 ? 'is-featured' : '' }} {{ $isFeaturedReview ? 'is-featured-review' : '' }}" data-index="{{ $idx }}">
                             <div class="testi_card_top">
-                                <div class="testi_quote_mark" aria-hidden="true">
-                                    <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M14.5 2.5C8.5 5 4.2 10.2 3.8 16.5C5.2 15.8 6.8 15.4 8.5 15.4C12.2 15.4 15.2 18.4 15.2 22.1C15.2 25.8 12.2 28 8.4 28C3.5 28 0.5 24 0.5 18.2C0.5 9.8 5.6 3.8 13.4 0.5L14.5 2.5ZM34.5 2.5C28.5 5 24.2 10.2 23.8 16.5C25.2 15.8 26.8 15.4 28.5 15.4C32.2 15.4 35.2 18.4 35.2 22.1C35.2 25.8 32.2 28 28.4 28C23.5 28 20.5 24 20.5 18.2C20.5 9.8 25.6 3.8 33.4 0.5L34.5 2.5Z" fill="#E56812"/>
-                                    </svg>
+                                <div class="testi_card_head_row">
+                                    <div class="testi_quote_mark" aria-hidden="true">
+                                        <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M14.5 2.5C8.5 5 4.2 10.2 3.8 16.5C5.2 15.8 6.8 15.4 8.5 15.4C12.2 15.4 15.2 18.4 15.2 22.1C15.2 25.8 12.2 28 8.4 28C3.5 28 0.5 24 0.5 18.2C0.5 9.8 5.6 3.8 13.4 0.5L14.5 2.5ZM34.5 2.5C28.5 5 24.2 10.2 23.8 16.5C25.2 15.8 26.8 15.4 28.5 15.4C32.2 15.4 35.2 18.4 35.2 22.1C35.2 25.8 32.2 28 28.4 28C23.5 28 20.5 24 20.5 18.2C20.5 9.8 25.6 3.8 33.4 0.5L34.5 2.5Z" fill="#E56812"/>
+                                        </svg>
+                                    </div>
+                                    @if($isFeaturedReview)
+                                        <span class="testi_featured_tag">
+                                            <i class="fa-solid fa-star" aria-hidden="true"></i> Featured
+                                        </span>
+                                    @endif
                                 </div>
+
                                 <p class="testi_quote_text">{{ $item->quote }}</p>
-                                @if(!empty($item->author_name))
-                                    <p class="small fw-semibold mb-0 mt-2 text-muted">
-                                        — {{ $item->author_name }}@if(!empty($item->author_role)), {{ $item->author_role }}@endif
-                                    </p>
+
+                                @if($productName !== '')
+                                    <div class="testi_product_tag">
+                                        <i class="fa-solid fa-couch" aria-hidden="true"></i>
+                                        <span>{{ $productName }}</span>
+                                    </div>
                                 @endif
                             </div>
 
                             <div class="testi_card_bottom">
+                                @if($customerName !== '' || $customerLocation !== '')
+                                    <div class="testi_author_row">
+                                        <div class="testi_author_meta">
+                                            @if($customerName !== '')
+                                                <div class="testi_author_name">— {{ $customerName }}@if($customerLocation !== ''), <span class="testi_author_loc">{{ $customerLocation }}</span>@endif</div>
+                                            @elseif($customerLocation !== '')
+                                                <div class="testi_author_loc"><i class="fa-solid fa-location-dot me-1"></i>{{ $customerLocation }}</div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                @endif
+
                                 <div class="testi_stars" aria-label="{{ $rating }} out of 5 stars">
-                                    @for($s = 0; $s < $rating; $s++)
+                                    @for($s = 1; $s <= 5; $s++)
                                         <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                            <path d="M10 1.6L12.48 6.62L18.02 7.42L14.01 11.33L14.96 16.85L10 14.24L5.04 16.85L5.99 11.33L1.98 7.42L7.52 6.62L10 1.6Z" fill="#E56812"/>
+                                            <path d="M10 1.6L12.48 6.62L18.02 7.42L14.01 11.33L14.96 16.85L10 14.24L5.04 16.85L5.99 11.33L1.98 7.42L7.52 6.62L10 1.6Z" fill="{{ $s <= $rating ? '#E56812' : '#E7D6C3' }}"/>
                                         </svg>
                                     @endfor
                                 </div>

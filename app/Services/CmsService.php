@@ -615,15 +615,20 @@ class CmsService
         return Cache::remember(self::CACHE_TESTIMONIALS, 3600, function () {
             try {
                 if (!Schema::hasTable('testimonials')) {
-                    return collect(self::defaultTestimonials())->map(fn ($row) => new Testimonial($row));
+                    return collect();
                 }
 
-                return Testimonial::where('is_active', true)
+                $query = Testimonial::where('is_active', true);
+                if (Schema::hasColumn('testimonials', 'is_visible')) {
+                    $query->where('is_visible', true);
+                }
+
+                return $query
                     ->orderBy('sort_order')
                     ->orderBy('id')
                     ->get();
             } catch (\Throwable $e) {
-                return collect(self::defaultTestimonials())->map(fn ($row) => new Testimonial($row));
+                return collect();
             }
         });
     }
@@ -713,5 +718,404 @@ class CmsService
         }
 
         return '';
+    }
+
+    public static function sectionEditorConfig(string $sectionKey): array
+    {
+        $baseKey = Str::startsWith($sectionKey, 'signature_collection_') ? 'signature_collection' : $sectionKey;
+
+        $iconSets = [
+            'why_choose_us' => [
+                'award' => 'Award / Quality',
+                'design' => 'Modern Design',
+                'layers' => 'Wide Range / Layers',
+                'badge' => 'Verified Badge',
+                'handshake' => 'Trusted Brand / Handshake',
+                'headset' => 'After-Sales Support',
+            ],
+            'about_mvv' => [
+                'mission' => 'Mission Target',
+                'vision' => 'Vision Eye',
+                'values' => 'Values Diamond',
+            ],
+            'download_catalogue' => [
+                'book' => 'Book / Product Range',
+                'grid' => 'Grid / Specifications',
+                'pdf' => 'PDF Document',
+            ],
+            'enquiry_benefits' => [
+                'headset' => 'Support Headset',
+                'shield' => 'Quality Shield',
+                'sliders' => 'Customization Sliders',
+            ],
+            'product_main' => [
+                'shield' => 'ISI Certified Shield',
+                'layers' => 'Durable Laminate Layers',
+                'droplet' => 'Water Resistant Droplet',
+                'gem' => 'Premium Finish Gem',
+            ],
+            'about_jisa_strip' => [
+                'factory' => 'Factory / Manufacturing',
+                'users' => 'Staff / Users',
+                'layers' => 'Furniture Series',
+                'handshake' => 'Happy Customers',
+            ],
+        ];
+
+        $profiles = [
+            'hero_banner' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow / Top Tagline',
+                    'title' => 'Main Hero Heading',
+                    'subtitle' => 'Hero Subtitle / Description',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Desktop Lead Banner Image', 'recommended' => '1440×670 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Banner Image (Optional)', 'recommended' => '768×480 px JPG/PNG/WEBP'],
+                    'video' => ['label' => 'Lead Hero Video (Optional MP4 / WEBM)', 'recommended' => 'MP4 / WEBM landscape video'],
+                ],
+                'image_alt' => true,
+            ],
+            'discover_collection' => [
+                'content' => [
+                    'title' => 'Collection Bar Heading',
+                    'button_url' => 'Heading Arrow Link URL',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'explore_categories' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Section Heading',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'signature_collection' => [
+                'content' => [
+                    'eyebrow' => 'Section Number / Eyebrow',
+                    'title' => 'Main Heading',
+                    'description' => 'Collection Description',
+                    'button_text' => 'CTA Button Text',
+                    'button_url' => 'CTA Button URL',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Signature Collection Banner Image', 'recommended' => '1240×460 px wide landscape JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'about_jisa' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Section Heading',
+                    'subtitle' => 'Subheading',
+                    'description' => 'About Paragraphs (one paragraph per line)',
+                    'button_text' => 'CTA Button Text',
+                    'button_url' => 'CTA Button URL',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Factory / Top-Left Photo', 'recommended' => '600×420 px JPG/PNG/WEBP'],
+                    'secondary_image' => ['label' => 'Bedroom / Bottom-Right Photo', 'recommended' => '600×420 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'why_choose_us' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Section Heading',
+                    'subtitle' => 'Section Subtitle',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Brand Feature Photo (Left Column)', 'recommended' => '600×520 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'download_catalogue' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Section Heading (use new line for orange highlight)',
+                    'subtitle' => 'Booklet Brand Label',
+                    'description' => 'Catalogue Section Description',
+                    'button_text' => 'CTA Button Text',
+                    'button_url' => 'CTA Button URL',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Front Booklet Cover Image', 'recommended' => '480×560 px JPG/PNG/WEBP'],
+                    'secondary_image' => ['label' => 'Back Booklet Cover Image', 'recommended' => '480×560 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'testimonials' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Section Heading',
+                    'subtitle' => 'Section Subtitle',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'about_hero' => [
+                'content' => [
+                    'eyebrow' => 'Breadcrumb / Eyebrow',
+                    'title' => 'Hero Heading',
+                    'subtitle' => 'Hero Subtitle',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Desktop Hero Banner', 'recommended' => '1440×420 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Hero Banner (Optional)', 'recommended' => '768×420 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'about_who_we_are' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Story Heading',
+                    'description' => 'Story Content',
+                    'button_text' => 'CTA Button Text',
+                    'button_url' => 'CTA Button URL',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Who We Are Photo', 'recommended' => '680×500 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'about_mvv' => [
+                'content' => [],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'products_hero' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Hero Heading',
+                    'subtitle' => 'Hero Subtitle',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Desktop Hero Banner', 'recommended' => '1440×420 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Hero Banner (Optional)', 'recommended' => '768×420 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'products_directory' => [
+                'content' => [
+                    'eyebrow' => 'Sidebar Heading',
+                    'title' => 'Main Grid Heading',
+                    'subtitle' => 'Signature Series Heading',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'category_hero' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Default Collection Hero Banner', 'recommended' => '1440×380 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Hero Fallback (Optional)', 'recommended' => '768×340 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'category_grid' => [
+                'content' => [
+                    'title' => 'Empty Category Message',
+                    'button_text' => 'Empty-State Button Text',
+                    'button_url' => 'Empty-State Button URL',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'product_hero' => [
+                'content' => [],
+                'media' => [
+                    'image' => ['label' => 'Default Product Hero Banner', 'recommended' => '1440×380 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Hero Banner (Optional)', 'recommended' => '768×340 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'product_main' => [
+                'content' => [
+                    'title' => 'Specifications Heading',
+                    'button_text' => 'Enquiry Button Label',
+                    'secondary_button_text' => 'Contact Button Label',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'product_related' => [
+                'content' => [
+                    'title' => 'Related Products Heading',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'product_enquiry_modal' => [
+                'content' => [
+                    'title' => 'Modal Title Prefix',
+                    'subtitle' => 'Modal Subtitle',
+                    'button_text' => 'Submit Button Label',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'dealer_hero' => [
+                'content' => [
+                    'title' => 'Hero Heading',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Desktop Dealer Hero Banner', 'recommended' => '1440×380 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Dealer Hero Banner (Optional)', 'recommended' => '768×340 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'dealer_directory' => [
+                'content' => [
+                    'title' => 'Directory Heading',
+                    'subtitle' => 'Directory Description',
+                    'button_text' => 'Load More Button Label',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'catalogue_hero' => [
+                'content' => [
+                    'title' => 'Hero Heading',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Desktop Catalogue Hero Banner', 'recommended' => '1440×380 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Catalogue Hero Banner (Optional)', 'recommended' => '768×340 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'catalogue_grid' => [
+                'content' => [
+                    'subtitle' => 'Download Modal Subtitle',
+                    'button_text' => 'Card Download Button Label',
+                    'secondary_button_text' => 'Modal Submit Button Label',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'enquiry_hero' => [
+                'content' => [
+                    'title' => 'Hero Heading',
+                    'subtitle' => 'Hero Subtitle',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Desktop Enquiry Hero Banner', 'recommended' => '1440×380 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Enquiry Hero Banner (Optional)', 'recommended' => '768×340 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'enquiry_benefits' => [
+                'content' => [],
+                'media' => [
+                    'image' => ['label' => 'Bottom-Left Decorative Cabinet Image', 'recommended' => '520×420 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'enquiry_form' => [
+                'content' => [
+                    'title' => 'Enquiry Form Heading',
+                    'button_text' => 'Submit Button Label',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'contact_hero' => [
+                'content' => [
+                    'eyebrow' => 'Eyebrow Label',
+                    'title' => 'Hero Heading',
+                    'subtitle' => 'Hero Subtitle',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Desktop Contact Hero Banner', 'recommended' => '1440×380 px JPG/PNG/WEBP'],
+                    'mobile_image' => ['label' => 'Mobile Contact Hero Banner (Optional)', 'recommended' => '768×340 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'contact_info_cards' => [
+                'content' => [],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'contact_form' => [
+                'content' => [
+                    'title' => 'Form Heading',
+                    'subtitle' => 'Form Subtitle',
+                    'button_text' => 'Submit Button Label',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'contact_showroom' => [
+                'content' => [],
+                'media' => [
+                    'image' => ['label' => 'Showroom Reception Photo', 'recommended' => '520×580 px JPG/PNG/WEBP'],
+                ],
+                'image_alt' => true,
+            ],
+            'global_header' => [
+                'content' => [
+                    'title' => 'Header Text Logo (used if no logo image)',
+                    'button_text' => 'Header CTA Button Text',
+                    'button_url' => 'Header CTA Button URL',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Optional Header Logo Image', 'recommended' => 'PNG/SVG transparent logo (max height 42px)'],
+                    'secondary_image' => ['label' => 'Site Favicon (32×32)', 'recommended' => '32×32 px PNG/ICO'],
+                ],
+                'image_alt' => true,
+            ],
+            'global_search_popup' => [
+                'content' => [
+                    'title' => 'Search Modal Heading',
+                    'subtitle' => 'Search Modal Subtitle',
+                    'button_text' => 'Quote Submit Button Label',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'dream_space_banner' => [
+                'content' => [
+                    'title' => 'Banner Heading',
+                    'subtitle' => 'Banner Subtitle',
+                    'button_text' => 'CTA Button Text',
+                    'button_url' => 'CTA Button URL',
+                ],
+                'media' => [],
+                'image_alt' => false,
+            ],
+            'global_footer' => [
+                'content' => [
+                    'title' => 'Footer Company Name',
+                    'subtitle' => 'Copyright Text',
+                    'description' => 'Footer Address',
+                ],
+                'media' => [
+                    'image' => ['label' => 'Footer Logo Image', 'recommended' => '180×70 px transparent PNG/SVG'],
+                ],
+                'image_alt' => true,
+            ],
+        ];
+
+        $cfg = $profiles[$baseKey] ?? [
+            'content' => [
+                'eyebrow' => 'Eyebrow Label',
+                'title' => 'Heading / Title',
+                'subtitle' => 'Subtitle',
+                'description' => 'Description / Content',
+                'button_text' => 'Primary Button Text',
+                'button_url' => 'Primary Button URL',
+            ],
+            'media' => [
+                'image' => ['label' => 'Primary Image', 'recommended' => 'JPG/PNG/WEBP'],
+            ],
+            'image_alt' => true,
+        ];
+
+        $cfg['icons'] = $iconSets;
+
+        return $cfg;
     }
 }

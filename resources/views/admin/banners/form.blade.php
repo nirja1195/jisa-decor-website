@@ -31,7 +31,7 @@
                     <label class="form-label fw-semibold">Order</label>
                     <input type="number" name="sort_order" class="form-control" value="{{ old('sort_order', $banner->sort_order ?? 0) }}">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-7">
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <label class="form-label fw-semibold mb-0">Banner Image {{ $banner->exists ? '' : '*' }}</label>
                         <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'banner_image_path', previewId:'prev_banner_image', type:'image' })">
@@ -40,20 +40,15 @@
                     </div>
                     <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="form-control mb-2" onchange="previewBannerImg(this, 'prev_banner_image')">
                     <input type="text" id="banner_image_path" name="image_path" class="form-control form-control-sm" value="{{ old('image_path', $banner->image_path) }}" placeholder="Or pick from Media Library / paste path">
+                    <div class="form-text">Recommended hero banner: 1440×670 px landscape JPG/PNG/WEBP (max 20 MB).</div>
                     <div class="mt-2">
-                        <img id="prev_banner_image" src="{{ $banner->image_path ? asset($banner->image_path) : '' }}" alt="Banner preview" class="img-fluid rounded border {{ $banner->image_path ? '' : 'd-none' }}" style="max-height:110px;object-fit:cover;">
+                        <img id="prev_banner_image" src="{{ $banner->image_path ? asset($banner->image_path) : '' }}" alt="Banner preview" class="img-fluid rounded border {{ $banner->image_path ? '' : 'd-none' }}" style="max-height:130px;object-fit:cover;">
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold">Thumbnail Image (optional)</label>
-                    <input type="file" name="thumb" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="form-control mb-2" onchange="previewBannerImg(this, 'prev_thumb_image')">
-                    <div class="mt-2">
-                        <img id="prev_thumb_image" src="{{ $banner->thumb_path ? asset($banner->thumb_path) : '' }}" alt="Thumbnail preview" class="img-fluid rounded border {{ $banner->thumb_path ? '' : 'd-none' }}" style="max-height:110px;object-fit:cover;">
-                    </div>
-                </div>
-                <div class="col-md-12">
-                    <label class="form-label fw-semibold">Slide Video (optional MP4 / WEBM, overrides image in hero slider)</label>
+                <div class="col-md-5">
+                    <label class="form-label fw-semibold">Slide Video (optional MP4 / WEBM)</label>
                     <input type="file" name="video" class="form-control" accept="video/mp4,video/webm,video/ogg">
+                    <div class="form-text">Overrides banner image in the hero slider when uploaded (max 50 MB).</div>
                     @if($banner->exists && $banner->video_path)
                         <div class="mt-2 d-flex align-items-center gap-3">
                             <span class="small text-muted">Current video: <code>{{ $banner->video_path }}</code></span>

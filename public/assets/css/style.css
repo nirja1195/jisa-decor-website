@@ -3788,10 +3788,37 @@ a.contact_info_pill_card:hover {
     transform: translateY(-3px);
     box-shadow: 0 16px 34px rgba(229, 104, 18, 0.09);
 }
+.testi_card.is-featured-review {
+    background: linear-gradient(180deg, #FFFBF5 0%, #FFF4E6 100%);
+    border-color: rgba(229, 104, 18, 0.42);
+    box-shadow: 0 16px 36px rgba(229, 104, 18, 0.11);
+}
+.testi_card_head_row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
 .testi_quote_mark {
     width: 34px;
     height: 26px;
-    margin-bottom: 14px;
+    flex-shrink: 0;
+}
+.testi_featured_tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #FCEAD9;
+    border: 1px solid #F3CFA8;
+    color: #C85A00;
+    font-family: "Miranda Sans", sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.2;
+    flex-shrink: 0;
 }
 .testi_quote_mark svg {
     width: 100%;
@@ -3804,12 +3831,69 @@ a.contact_info_pill_card:hover {
     font-weight: 500;
     line-height: 1.52;
     color: #1E1A17;
-    margin: 0 0 22px 0;
+    margin: 0 0 16px 0;
     padding: 0;
+}
+.testi_product_tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #FFF3E5;
+    border: 1px solid #F2D7BC;
+    color: #9A4A16;
+    font-family: "Miranda Sans", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
 }
 .testi_card_bottom {
     position: relative;
     z-index: 2;
+    padding-right: 34px;
+}
+.testi_author_row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 12px;
+}
+.testi_author_avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid #F0CFAF;
+    flex-shrink: 0;
+    background: #FCEAD9;
+}
+.testi_author_avatar--initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #FCEAD9 0%, #F8D3AF 100%);
+    color: #9A4A16;
+    font-family: "Miranda Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+.testi_author_meta {
+    min-width: 0;
+}
+.testi_author_name {
+    font-family: "Miranda Sans", sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #211A16;
+    line-height: 1.25;
+}
+.testi_author_loc {
+    font-family: "Miranda Sans", sans-serif;
+    font-size: 12.5px;
+    color: #7A6559;
+    line-height: 1.3;
+    margin-top: 2px;
 }
 .testi_stars {
     display: flex;

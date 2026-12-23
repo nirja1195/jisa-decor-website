@@ -75,10 +75,16 @@
         }
     }
 
+    $editorCfg = \App\Services\CmsService::sectionEditorConfig($section->section_key);
+    $contentCfg = $editorCfg['content'] ?? [];
+    $mediaCfg = $editorCfg['media'] ?? [];
+    $showAltField = !empty($editorCfg['image_alt']) && (!empty($mediaCfg['image']) || !empty($mediaCfg['secondary_image']));
+    $iconSets = $editorCfg['icons'] ?? [];
+
     $relatedNotice = match ($section->section_key) {
         'hero_banner' => ['text' => 'Manage sliding hero banners & videos directly in Home Banners.', 'url' => route('admin.banners.index'), 'btn' => 'Manage Home Banners'],
-        'signature_collection' => ['text' => 'Featured products shown in Signature Collection are controlled per product.', 'url' => route('admin.products.index'), 'btn' => 'Manage Products'],
-        'testimonials' => ['text' => 'Add, edit, or reorder customer testimonials in the Testimonials manager.', 'url' => route('admin.cms.testimonials.index'), 'btn' => 'Manage Testimonials'],
+        'signature_collection' => ['text' => 'Manage Signature Collection banners or add extra showcases in Signature Collection.', 'url' => route('admin.signature-collections.index'), 'btn' => 'Manage Signature Collection'],
+        'testimonials' => ['text' => 'Add, edit, feature, or reorder individual customer reviews in Customer Reviews.', 'url' => route('admin.cms.testimonials.index'), 'btn' => 'Manage Customer Reviews'],
         'catalogue_grid' => ['text' => 'Manage downloadable PDF catalogues, titles, and covers in Catalogues.', 'url' => route('admin.catalogues.index'), 'btn' => 'Manage Catalogues'],
         'dealer_directory' => ['text' => 'Manage authorized dealer locations, cities, and contacts in Dealers.', 'url' => route('admin.dealers.index'), 'btn' => 'Manage Dealers'],
         default => null,
@@ -149,7 +155,7 @@
     <!-- 1. Content & Text Fields -->
     <div class="card border-0 shadow-sm mb-4" style="background:#FFFCF8;border:1px solid #EBDCCB !important;border-radius:16px;">
         <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center" style="border-radius:16px 16px 0 0;">
-            <h6 class="fw-bold mb-0"><i class="fa-solid fa-pen-to-square text-warning me-2"></i>Section Content &amp; Buttons</h6>
+            <h6 class="fw-bold mb-0"><i class="fa-solid fa-pen-to-square text-warning me-2"></i>Section Content &amp; Visibility</h6>
             <div class="form-check form-switch mb-0">
                 <input class="form-check-input" type="checkbox" id="sectionIsActive" name="is_active" value="1" {{ old('is_active', $section->is_active) ? 'checked' : '' }}>
                 <label class="form-check-label small fw-semibold" for="sectionIsActive">Published / Visible on Site</label>
@@ -157,169 +163,199 @@
         </div>
         <div class="card-body p-4">
             <div class="row g-3">
-                <div class="col-md-5">
-                    <label class="form-label fw-semibold small">Section Display Name <span class="text-danger">*</span></label>
+                <div class="{{ isset($contentCfg['eyebrow']) ? 'col-md-5' : 'col-md-9' }}">
+                    <label class="form-label fw-semibold small">Section Admin Label <span class="text-danger">*</span></label>
                     <input type="text" name="name" class="form-control" value="{{ old('name', $section->name) }}" required>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label fw-semibold small">Eyebrow / Badge Label</label>
-                    <input type="text" name="eyebrow" class="form-control" value="{{ old('eyebrow', $section->eyebrow) }}" placeholder="Optional top label">
-                </div>
+                @if(isset($contentCfg['eyebrow']))
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['eyebrow'] }}</label>
+                        <input type="text" name="eyebrow" class="form-control" value="{{ old('eyebrow', $section->eyebrow) }}" placeholder="Optional top label">
+                    </div>
+                @endif
                 <div class="col-md-3">
                     <label class="form-label fw-semibold small">Display Order</label>
                     <input type="number" name="sort_order" min="0" class="form-control" value="{{ old('sort_order', $section->sort_order) }}">
                 </div>
 
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold small">Heading / Title</label>
-                    <input type="text" name="title" class="form-control" value="{{ old('title', $section->title) }}" placeholder="Main section heading">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label fw-semibold small">Subtitle</label>
-                    <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle', $section->subtitle) }}" placeholder="Secondary heading / tagline">
-                </div>
+                @if(isset($contentCfg['title']))
+                    <div class="{{ isset($contentCfg['subtitle']) ? 'col-md-6' : 'col-12' }}">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['title'] }}</label>
+                        <input type="text" name="title" class="form-control" value="{{ old('title', $section->title) }}" placeholder="Main section heading">
+                    </div>
+                @endif
+                @if(isset($contentCfg['subtitle']))
+                    <div class="{{ isset($contentCfg['title']) ? 'col-md-6' : 'col-12' }}">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['subtitle'] }}</label>
+                        <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle', $section->subtitle) }}" placeholder="Secondary heading / tagline">
+                    </div>
+                @endif
 
-                <div class="col-12">
-                    <label class="form-label fw-semibold small">Description / Content</label>
-                    <textarea name="description" rows="4" class="form-control" placeholder="Section body text...">{{ old('description', $section->description) }}</textarea>
-                </div>
+                @if(isset($contentCfg['description']))
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['description'] }}</label>
+                        <textarea name="description" rows="4" class="form-control" placeholder="Section body text...">{{ old('description', $section->description) }}</textarea>
+                    </div>
+                @endif
 
-                <div class="col-md-3">
-                    <label class="form-label fw-semibold small">Primary Button Text</label>
-                    <input type="text" name="button_text" class="form-control" value="{{ old('button_text', $section->button_text) }}" placeholder="e.g. Explore Collection">
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label fw-semibold small">Primary Button Link / URL</label>
-                    <input type="text" name="button_url" class="form-control" value="{{ old('button_url', $section->button_url) }}" placeholder="e.g. /products">
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label fw-semibold small">Secondary Button Text</label>
-                    <input type="text" name="secondary_button_text" class="form-control" value="{{ old('secondary_button_text', $section->secondary_button_text) }}" placeholder="Optional second CTA">
-                </div>
-                <div class="col-md-3">
-                    <label class="form-label fw-semibold small">Secondary Button URL</label>
-                    <input type="text" name="secondary_button_url" class="form-control" value="{{ old('secondary_button_url', $section->secondary_button_url) }}" placeholder="e.g. /contact">
-                </div>
+                @if(isset($contentCfg['button_text']))
+                    <div class="{{ isset($contentCfg['button_url']) ? 'col-md-6' : 'col-md-6' }}">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['button_text'] }}</label>
+                        <input type="text" name="button_text" class="form-control" value="{{ old('button_text', $section->button_text) }}" placeholder="e.g. Explore Collection">
+                    </div>
+                @endif
+                @if(isset($contentCfg['button_url']))
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['button_url'] }}</label>
+                        <input type="text" name="button_url" class="form-control" value="{{ old('button_url', $section->button_url) }}" placeholder="e.g. /products">
+                    </div>
+                @endif
+                @if(isset($contentCfg['secondary_button_text']))
+                    <div class="{{ isset($contentCfg['secondary_button_url']) ? 'col-md-6' : 'col-md-6' }}">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['secondary_button_text'] }}</label>
+                        <input type="text" name="secondary_button_text" class="form-control" value="{{ old('secondary_button_text', $section->secondary_button_text) }}" placeholder="Secondary button label">
+                    </div>
+                @endif
+                @if(isset($contentCfg['secondary_button_url']))
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small">{{ $contentCfg['secondary_button_url'] }}</label>
+                        <input type="text" name="secondary_button_url" class="form-control" value="{{ old('secondary_button_url', $section->secondary_button_url) }}" placeholder="e.g. /contact">
+                    </div>
+                @endif
             </div>
         </div>
     </div>
 
-    <!-- 2. Media & Responsive Assets -->
-    <div class="card border-0 shadow-sm mb-4" style="background:#FFFCF8;border:1px solid #EBDCCB !important;border-radius:16px;">
-        <div class="card-header bg-white py-3" style="border-radius:16px 16px 0 0;">
-            <h6 class="fw-bold mb-0"><i class="fa-solid fa-images text-warning me-2"></i>Images, Responsive Mobile Banner, Alt Text &amp; Video</h6>
-        </div>
-        <div class="card-body p-4">
-            <div class="row g-4">
-                <!-- Desktop Image -->
-                <div class="col-md-6">
-                    <div class="border rounded-3 p-3 bg-white h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="form-label fw-bold small mb-0">Desktop / Primary Image</label>
-                            <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_image_path', previewId:'prev_image_path', altId:'input_image_alt', type:'image' })">
-                                <i class="fa-solid fa-photo-film me-1"></i> Media Library
-                            </button>
-                        </div>
-                        <div class="mb-2 text-center bg-light rounded p-2" style="min-height:110px;display:flex;align-items:center;justify-content:center;">
-                            <img id="prev_image_path" src="{{ $assetUrl($section->image_path) ?? '' }}" class="img-fluid rounded {{ $section->image_path ? '' : 'd-none' }}" style="max-height:120px;object-fit:contain;">
-                            @if(!$section->image_path)
-                                <span class="small text-muted">No desktop image set</span>
-                            @endif
-                        </div>
-                        <input type="text" id="input_image_path" name="image_path" class="form-control form-control-sm mb-2" value="{{ old('image_path', $section->image_path) }}" placeholder="assets/images/... or pick from library">
-                        <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp,.svg" class="form-control form-control-sm mb-2" onchange="previewLocalFile(this, 'prev_image_path')">
-                        @if($section->image_path)
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="remove_image" value="1" id="removeImageChk">
-                                <label class="form-check-label small text-danger" for="removeImageChk">Remove current desktop image</label>
+    <!-- 2. Media & Responsive Assets (Only shown for sections that actually use section media) -->
+    @if(!empty($mediaCfg))
+        <div class="card border-0 shadow-sm mb-4" style="background:#FFFCF8;border:1px solid #EBDCCB !important;border-radius:16px;">
+            <div class="card-header bg-white py-3" style="border-radius:16px 16px 0 0;">
+                <h6 class="fw-bold mb-0"><i class="fa-solid fa-images text-warning me-2"></i>Section Images{{ isset($mediaCfg['video']) ? ' & Video' : '' }}</h6>
+            </div>
+            <div class="card-body p-4">
+                <div class="row g-4">
+                    @if(isset($mediaCfg['image']))
+                        <div class="{{ count($mediaCfg) === 1 ? 'col-12' : 'col-md-6' }}">
+                            <div class="border rounded-3 p-3 bg-white h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label fw-bold small mb-0">{{ $mediaCfg['image']['label'] }}</label>
+                                    <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_image_path', previewId:'prev_image_path', altId:'input_image_alt', type:'image' })">
+                                        <i class="fa-solid fa-photo-film me-1"></i> Media Library
+                                    </button>
+                                </div>
+                                <div class="small text-muted mb-2">Recommended: {{ $mediaCfg['image']['recommended'] }}</div>
+                                <div class="mb-2 text-center bg-light rounded p-2" style="min-height:110px;display:flex;align-items:center;justify-content:center;">
+                                    <img id="prev_image_path" src="{{ $assetUrl($section->image_path) ?? '' }}" class="img-fluid rounded {{ $section->image_path ? '' : 'd-none' }}" style="max-height:120px;object-fit:contain;">
+                                    @if(!$section->image_path)
+                                        <span class="small text-muted">No image selected</span>
+                                    @endif
+                                </div>
+                                <input type="text" id="input_image_path" name="image_path" class="form-control form-control-sm mb-2" value="{{ old('image_path', $section->image_path) }}" placeholder="assets/images/... or pick from library">
+                                <input type="file" name="image_file" accept=".jpg,.jpeg,.png,.webp,.svg" class="form-control form-control-sm mb-2" onchange="previewLocalFile(this, 'prev_image_path')">
+                                @if($section->image_path)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="remove_image" value="1" id="removeImageChk">
+                                        <label class="form-check-label small text-danger" for="removeImageChk">Remove current image</label>
+                                    </div>
+                                @endif
                             </div>
-                        @endif
-                    </div>
-                </div>
+                        </div>
+                    @endif
 
-                <!-- Mobile Image -->
-                <div class="col-md-6">
-                    <div class="border rounded-3 p-3 bg-white h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="form-label fw-bold small mb-0">Mobile Image (Optional)</label>
-                            <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_mobile_image_path', previewId:'prev_mobile_image_path', type:'image' })">
-                                <i class="fa-solid fa-photo-film me-1"></i> Media Library
-                            </button>
-                        </div>
-                        <div class="mb-2 text-center bg-light rounded p-2" style="min-height:110px;display:flex;align-items:center;justify-content:center;">
-                            <img id="prev_mobile_image_path" src="{{ $assetUrl($section->mobile_image_path) ?? '' }}" class="img-fluid rounded {{ $section->mobile_image_path ? '' : 'd-none' }}" style="max-height:120px;object-fit:contain;">
-                            @if(!$section->mobile_image_path)
-                                <span class="small text-muted">Falls back to Desktop Image on mobile</span>
-                            @endif
-                        </div>
-                        <input type="text" id="input_mobile_image_path" name="mobile_image_path" class="form-control form-control-sm mb-2" value="{{ old('mobile_image_path', $section->mobile_image_path) }}" placeholder="Optional mobile-specific image path">
-                        <input type="file" name="mobile_image_file" accept=".jpg,.jpeg,.png,.webp,.svg" class="form-control form-control-sm mb-2" onchange="previewLocalFile(this, 'prev_mobile_image_path')">
-                        @if($section->mobile_image_path)
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="remove_mobile_image" value="1" id="removeMobileImageChk">
-                                <label class="form-check-label small text-danger" for="removeMobileImageChk">Remove mobile image</label>
+                    @if(isset($mediaCfg['mobile_image']))
+                        <div class="col-md-6">
+                            <div class="border rounded-3 p-3 bg-white h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label fw-bold small mb-0">{{ $mediaCfg['mobile_image']['label'] }}</label>
+                                    <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_mobile_image_path', previewId:'prev_mobile_image_path', type:'image' })">
+                                        <i class="fa-solid fa-photo-film me-1"></i> Media Library
+                                    </button>
+                                </div>
+                                <div class="small text-muted mb-2">Recommended: {{ $mediaCfg['mobile_image']['recommended'] }}</div>
+                                <div class="mb-2 text-center bg-light rounded p-2" style="min-height:110px;display:flex;align-items:center;justify-content:center;">
+                                    <img id="prev_mobile_image_path" src="{{ $assetUrl($section->mobile_image_path) ?? '' }}" class="img-fluid rounded {{ $section->mobile_image_path ? '' : 'd-none' }}" style="max-height:120px;object-fit:contain;">
+                                    @if(!$section->mobile_image_path)
+                                        <span class="small text-muted">Falls back to Desktop Image on mobile</span>
+                                    @endif
+                                </div>
+                                <input type="text" id="input_mobile_image_path" name="mobile_image_path" class="form-control form-control-sm mb-2" value="{{ old('mobile_image_path', $section->mobile_image_path) }}" placeholder="Optional mobile-specific image path">
+                                <input type="file" name="mobile_image_file" accept=".jpg,.jpeg,.png,.webp,.svg" class="form-control form-control-sm mb-2" onchange="previewLocalFile(this, 'prev_mobile_image_path')">
+                                @if($section->mobile_image_path)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="remove_mobile_image" value="1" id="removeMobileImageChk">
+                                        <label class="form-check-label small text-danger" for="removeMobileImageChk">Remove mobile image</label>
+                                    </div>
+                                @endif
                             </div>
-                        @endif
-                    </div>
-                </div>
+                        </div>
+                    @endif
 
-                <!-- Secondary Image -->
-                <div class="col-md-6">
-                    <div class="border rounded-3 p-3 bg-white h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="form-label fw-bold small mb-0">Secondary / Background Image (Optional)</label>
-                            <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_secondary_image_path', previewId:'prev_secondary_image_path', type:'image' })">
-                                <i class="fa-solid fa-photo-film me-1"></i> Media Library
-                            </button>
-                        </div>
-                        <div class="mb-2 text-center bg-light rounded p-2" style="min-height:100px;display:flex;align-items:center;justify-content:center;">
-                            <img id="prev_secondary_image_path" src="{{ $assetUrl($section->secondary_image_path) ?? '' }}" class="img-fluid rounded {{ $section->secondary_image_path ? '' : 'd-none' }}" style="max-height:110px;object-fit:contain;">
-                            @if(!$section->secondary_image_path)
-                                <span class="small text-muted">No secondary image set</span>
-                            @endif
-                        </div>
-                        <input type="text" id="input_secondary_image_path" name="secondary_image_path" class="form-control form-control-sm mb-2" value="{{ old('secondary_image_path', $section->secondary_image_path) }}" placeholder="Secondary / cutout image path">
-                        <input type="file" name="secondary_image_file" accept=".jpg,.jpeg,.png,.webp,.svg" class="form-control form-control-sm mb-2" onchange="previewLocalFile(this, 'prev_secondary_image_path')">
-                        @if($section->secondary_image_path)
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="remove_secondary_image" value="1" id="removeSecondaryImageChk">
-                                <label class="form-check-label small text-danger" for="removeSecondaryImageChk">Remove secondary image</label>
+                    @if(isset($mediaCfg['secondary_image']))
+                        <div class="col-md-6">
+                            <div class="border rounded-3 p-3 bg-white h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label fw-bold small mb-0">{{ $mediaCfg['secondary_image']['label'] }}</label>
+                                    <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_secondary_image_path', previewId:'prev_secondary_image_path', type:'image' })">
+                                        <i class="fa-solid fa-photo-film me-1"></i> Media Library
+                                    </button>
+                                </div>
+                                <div class="small text-muted mb-2">Recommended: {{ $mediaCfg['secondary_image']['recommended'] }}</div>
+                                <div class="mb-2 text-center bg-light rounded p-2" style="min-height:110px;display:flex;align-items:center;justify-content:center;">
+                                    <img id="prev_secondary_image_path" src="{{ $assetUrl($section->secondary_image_path) ?? '' }}" class="img-fluid rounded {{ $section->secondary_image_path ? '' : 'd-none' }}" style="max-height:110px;object-fit:contain;">
+                                    @if(!$section->secondary_image_path)
+                                        <span class="small text-muted">No secondary image set</span>
+                                    @endif
+                                </div>
+                                <input type="text" id="input_secondary_image_path" name="secondary_image_path" class="form-control form-control-sm mb-2" value="{{ old('secondary_image_path', $section->secondary_image_path) }}" placeholder="Secondary image path">
+                                <input type="file" name="secondary_image_file" accept=".jpg,.jpeg,.png,.webp,.svg" class="form-control form-control-sm mb-2" onchange="previewLocalFile(this, 'prev_secondary_image_path')">
+                                @if($section->secondary_image_path)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="remove_secondary_image" value="1" id="removeSecondaryImageChk">
+                                        <label class="form-check-label small text-danger" for="removeSecondaryImageChk">Remove secondary image</label>
+                                    </div>
+                                @endif
                             </div>
-                        @endif
-                    </div>
-                </div>
+                        </div>
+                    @endif
 
-                <!-- Section Video & Alt Text -->
-                <div class="col-md-6">
-                    <div class="border rounded-3 p-3 bg-white h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <label class="form-label fw-bold small mb-0">Section Video (Optional MP4 / WEBM)</label>
-                            <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_video_path', previewId:'prev_video_path', type:'video' })">
-                                <i class="fa-solid fa-video me-1"></i> Media Library
-                            </button>
-                        </div>
-                        <div class="mb-2 text-center bg-light rounded p-2" style="min-height:80px;display:flex;align-items:center;justify-content:center;">
-                            <video id="prev_video_path" src="{{ $assetUrl($section->video_path) ?? '' }}" controls muted class="{{ $section->video_path ? '' : 'd-none' }}" style="max-height:95px;max-width:100%;border-radius:6px;"></video>
-                            @if(!$section->video_path)
-                                <span class="small text-muted">No section video set</span>
-                            @endif
-                        </div>
-                        <input type="text" id="input_video_path" name="video_path" class="form-control form-control-sm mb-2" value="{{ old('video_path', $section->video_path) }}" placeholder="Video file path (MP4/WEBM/OGG)">
-                        <input type="file" name="video_file" accept=".mp4,.webm,.ogg,video/mp4,video/webm,video/ogg" class="form-control form-control-sm mb-2">
-                        @if($section->video_path)
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" name="remove_video" value="1" id="removeVideoChk">
-                                <label class="form-check-label small text-danger" for="removeVideoChk">Remove current video</label>
+                    @if(isset($mediaCfg['video']))
+                        <div class="col-md-6">
+                            <div class="border rounded-3 p-3 bg-white h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label fw-bold small mb-0">{{ $mediaCfg['video']['label'] }}</label>
+                                    <button type="button" class="btn btn-xs btn-outline-warning text-dark" onclick="JisaMediaPicker.open({ inputId:'input_video_path', previewId:'prev_video_path', type:'video' })">
+                                        <i class="fa-solid fa-video me-1"></i> Media Library
+                                    </button>
+                                </div>
+                                <div class="small text-muted mb-2">{{ $mediaCfg['video']['recommended'] }}</div>
+                                <div class="mb-2 text-center bg-light rounded p-2" style="min-height:80px;display:flex;align-items:center;justify-content:center;">
+                                    <video id="prev_video_path" src="{{ $assetUrl($section->video_path) ?? '' }}" controls muted class="{{ $section->video_path ? '' : 'd-none' }}" style="max-height:95px;max-width:100%;border-radius:6px;"></video>
+                                    @if(!$section->video_path)
+                                        <span class="small text-muted">No video set</span>
+                                    @endif
+                                </div>
+                                <input type="text" id="input_video_path" name="video_path" class="form-control form-control-sm mb-2" value="{{ old('video_path', $section->video_path) }}" placeholder="Video file path (MP4/WEBM/OGG)">
+                                <input type="file" name="video_file" accept=".mp4,.webm,.ogg,video/mp4,video/webm,video/ogg" class="form-control form-control-sm mb-2">
+                                @if($section->video_path)
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="remove_video" value="1" id="removeVideoChk">
+                                        <label class="form-check-label small text-danger" for="removeVideoChk">Remove current video</label>
+                                    </div>
+                                @endif
                             </div>
-                        @endif
-                        <hr class="my-2">
-                        <label class="form-label fw-bold small mb-1">Primary Image Alt Text (SEO &amp; Accessibility)</label>
-                        <input type="text" id="input_image_alt" name="image_alt" class="form-control form-control-sm" value="{{ old('image_alt', $section->image_alt) }}" placeholder="Describe the image for SEO & screen readers">
-                    </div>
+                        </div>
+                    @endif
+
+                    @if($showAltField)
+                        <div class="col-12">
+                            <label class="form-label fw-bold small mb-1">Image Alt Text (SEO &amp; Accessibility, optional)</label>
+                            <input type="text" id="input_image_alt" name="image_alt" class="form-control form-control-sm" value="{{ old('image_alt', $section->image_alt) }}" placeholder="Describe the image for SEO & screen readers">
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
-    </div>
+    @endif
 
     <!-- 3. Section-Specific Options -->
     @if(!empty($activeSettingsFields))
@@ -330,10 +366,17 @@
             <div class="card-body p-4">
                 <div class="row g-3">
                     @foreach($activeSettingsFields as $sKey => $sLabel)
-                        <div class="col-md-6">
-                            <label class="form-label small fw-semibold">{{ $sLabel }}</label>
-                            <input type="text" name="sec_settings[{{ $sKey }}]" class="form-control" value="{{ old('sec_settings.' . $sKey, $settings[$sKey] ?? '') }}">
-                        </div>
+                        @if($sKey === 'address')
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold">{{ $sLabel }}</label>
+                                <textarea name="sec_settings[{{ $sKey }}]" rows="3" class="form-control">{{ old('sec_settings.' . $sKey, $settings[$sKey] ?? '') }}</textarea>
+                            </div>
+                        @else
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold">{{ $sLabel }}</label>
+                                <input type="text" name="sec_settings[{{ $sKey }}]" class="form-control" value="{{ old('sec_settings.' . $sKey, $settings[$sKey] ?? '') }}">
+                            </div>
+                        @endif
                     @endforeach
                 </div>
             </div>
@@ -466,7 +509,12 @@
                                     <input type="text" name="strip_num[{{ $idx }}]" class="form-control form-control-sm" value="{{ $st['num'] ?? '' }}" placeholder="01">
                                 </div>
                                 <div class="col-md-3">
-                                    <input type="text" name="strip_icon[{{ $idx }}]" class="form-control form-control-sm" value="{{ $st['icon'] ?? 'factory' }}" placeholder="icon key">
+                                    @php $stripIconOpts = $iconSets['about_jisa_strip'] ?? []; @endphp
+                                    <select name="strip_icon[{{ $idx }}]" class="form-select form-select-sm">
+                                        @foreach($stripIconOpts as $ik => $il)
+                                            <option value="{{ $ik }}" {{ ($st['icon'] ?? 'factory') === $ik ? 'selected' : '' }}>{{ $il }}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                                 <div class="col-md-5">
                                     <input type="text" name="strip_title[{{ $idx }}]" class="form-control form-control-sm" value="{{ $st['title'] ?? '' }}" placeholder="Strip title">
@@ -494,6 +542,7 @@
                 'enquiry_benefits' => 'benefit',
             };
             $hasDesc = in_array($section->section_key, ['why_choose_us', 'about_mvv', 'enquiry_benefits'], true);
+            $cardIconOpts = $iconSets[$section->section_key] ?? [];
         @endphp
         <div class="card border-0 shadow-sm mb-4" style="background:#FFFCF8;border:1px solid #EBDCCB !important;border-radius:16px;">
             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center" style="border-radius:16px 16px 0 0;">
@@ -504,16 +553,24 @@
                 @foreach($items as $idx => $row)
                     <div class="border rounded-3 p-3 bg-white mb-2 repeat-row">
                         <div class="row g-2 align-items-center">
-                            <div class="col-md-2">
+                            <div class="col-md-3">
                                 <label class="small fw-semibold">Icon</label>
-                                <input type="text" name="{{ $prefix }}_icon[{{ $idx }}]" class="form-control form-control-sm" value="{{ $row['icon'] ?? 'default' }}">
+                                @if(!empty($cardIconOpts))
+                                    <select name="{{ $prefix }}_icon[{{ $idx }}]" class="form-select form-select-sm">
+                                        @foreach($cardIconOpts as $ik => $il)
+                                            <option value="{{ $ik }}" {{ ($row['icon'] ?? '') === $ik ? 'selected' : '' }}>{{ $il }}</option>
+                                        @endforeach
+                                    </select>
+                                @else
+                                    <input type="text" name="{{ $prefix }}_icon[{{ $idx }}]" class="form-control form-control-sm" value="{{ $row['icon'] ?? 'default' }}">
+                                @endif
                             </div>
-                            <div class="{{ $hasDesc ? 'col-md-3' : 'col-md-8' }}">
+                            <div class="{{ $hasDesc ? 'col-md-3' : 'col-md-7' }}">
                                 <label class="small fw-semibold">Title</label>
                                 <input type="text" name="{{ $prefix }}_title[{{ $idx }}]" class="form-control form-control-sm" value="{{ $row['title'] ?? '' }}">
                             </div>
                             @if($hasDesc)
-                                <div class="col-md-5">
+                                <div class="col-md-4">
                                     <label class="small fw-semibold">Description</label>
                                     <input type="text" name="{{ $prefix }}_desc[{{ $idx }}]" class="form-control form-control-sm" value="{{ $row['description'] ?? '' }}">
                                 </div>
@@ -727,11 +784,13 @@ function addExploreCatRow() {
 
 function addStripRow() {
     const i = ++rowCounter;
+    const stripOpts = @json($iconSets['about_jisa_strip'] ?? []);
+    const optsHtml = Object.entries(stripOpts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
     document.getElementById('stripContainer')?.insertAdjacentHTML('beforeend', `
         <div class="border rounded-3 p-2 bg-white mb-2 repeat-row">
             <div class="row g-2 align-items-center">
                 <div class="col-md-2"><input type="text" name="strip_num[${i}]" class="form-control form-control-sm" placeholder="05"></div>
-                <div class="col-md-3"><input type="text" name="strip_icon[${i}]" class="form-control form-control-sm" value="factory"></div>
+                <div class="col-md-3"><select name="strip_icon[${i}]" class="form-select form-select-sm">${optsHtml}</select></div>
                 <div class="col-md-5"><input type="text" name="strip_title[${i}]" class="form-control form-control-sm" placeholder="Title"></div>
                 <div class="col-md-1"><input type="hidden" name="strip_active[${i}]" value="0"><input class="form-check-input" type="checkbox" name="strip_active[${i}]" value="1" checked></div>
                 <div class="col-md-1 text-end"><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('.repeat-row').remove()"><i class="fa-solid fa-xmark"></i></button></div>
@@ -741,12 +800,17 @@ function addStripRow() {
 
 function addCardRow(prefix, hasDesc) {
     const i = ++rowCounter;
-    const descCol = hasDesc ? `<div class="col-md-5"><label class="small fw-semibold">Description</label><input type="text" name="${prefix}_desc[${i}]" class="form-control form-control-sm"></div>` : '';
-    const titleClass = hasDesc ? 'col-md-3' : 'col-md-8';
+    const cardIconOpts = @json($iconSets[$section->section_key] ?? []);
+    const hasIcons = Object.keys(cardIconOpts).length > 0;
+    const iconHtml = hasIcons
+        ? `<select name="${prefix}_icon[${i}]" class="form-select form-select-sm">${Object.entries(cardIconOpts).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select>`
+        : `<input type="text" name="${prefix}_icon[${i}]" class="form-control form-control-sm" value="default">`;
+    const descCol = hasDesc ? `<div class="col-md-4"><label class="small fw-semibold">Description</label><input type="text" name="${prefix}_desc[${i}]" class="form-control form-control-sm"></div>` : '';
+    const titleClass = hasDesc ? 'col-md-3' : 'col-md-7';
     document.getElementById('cardsContainer')?.insertAdjacentHTML('beforeend', `
         <div class="border rounded-3 p-3 bg-white mb-2 repeat-row">
             <div class="row g-2 align-items-center">
-                <div class="col-md-2"><label class="small fw-semibold">Icon</label><input type="text" name="${prefix}_icon[${i}]" class="form-control form-control-sm" value="default"></div>
+                <div class="col-md-3"><label class="small fw-semibold">Icon</label>${iconHtml}</div>
                 <div class="${titleClass}"><label class="small fw-semibold">Title</label><input type="text" name="${prefix}_title[${i}]" class="form-control form-control-sm"></div>
                 ${descCol}
                 <div class="col-md-1 pt-3"><input type="hidden" name="${prefix}_active[${i}]" value="0"><input class="form-check-input" type="checkbox" name="${prefix}_active[${i}]" value="1" checked></div>

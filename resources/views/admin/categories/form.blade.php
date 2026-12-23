@@ -335,7 +335,7 @@
                     <span class="fw-medium">or Drag &amp; Drop</span>
                 </div>
                 <div id="categoryFileStatus" class="small text-muted mt-1">No file chosen</div>
-                <div class="small text-muted mt-1" style="font-size: 11.5px;">Supports JPG, JPEG, PNG, WEBP (max 5 MB)</div>
+                <div class="small text-muted mt-1" style="font-size: 11.5px;">Recommended: 600×450 px JPG, JPEG, PNG, WEBP (max 5 MB)</div>
                 <input
                     type="file"
                     name="image"
@@ -379,16 +379,17 @@
                 </span>
                 <span>Collection Page Hero Banner (optional)</span>
             </label>
-            <input type="file" name="hero_image" id="categoryHeroInput" class="form-control jisa-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
-            @if($category->exists && $category->hero_image_path)
-                <div class="mt-2 d-flex align-items-center gap-3">
-                    <img src="{{ asset($category->hero_image_path) }}" alt="" style="height:46px;width:90px;object-fit:cover;border-radius:6px;border:1px solid #EBDCCB;">
+            <input type="file" name="hero_image" id="categoryHeroInput" class="form-control jisa-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" onchange="if(this.files[0]){const img=document.getElementById('categoryHeroPrev');if(img){img.src=URL.createObjectURL(this.files[0]);img.classList.remove('d-none');}}">
+            <div class="small text-muted mt-1" style="font-size:11.5px;">Optional override for this category's top banner (recommended: 1440×380 px JPG/PNG/WEBP).</div>
+            <div class="mt-2 d-flex align-items-center gap-3">
+                <img id="categoryHeroPrev" src="{{ $category->exists && $category->hero_image_path ? asset($category->hero_image_path) : '' }}" alt="Hero banner preview" class="{{ $category->exists && $category->hero_image_path ? '' : 'd-none' }}" style="height:46px;width:90px;object-fit:cover;border-radius:6px;border:1px solid #EBDCCB;">
+                @if($category->exists && $category->hero_image_path)
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" name="remove_hero_image" id="remove_hero_image" value="1">
                         <label class="form-check-label small text-danger" for="remove_hero_image">Remove custom hero banner</label>
                     </div>
-                </div>
-            @endif
+                @endif
+            </div>
         </div>
 
         <!-- Fourth Row: Display Settings -->

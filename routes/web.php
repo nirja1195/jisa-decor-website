@@ -169,6 +169,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
             Route::resource('testimonials', AdminCmsTestimonialController::class)->except(['show']);
             Route::patch('testimonials/{testimonial}/toggle', [AdminCmsTestimonialController::class, 'toggle'])->name('testimonials.toggle');
+            Route::patch('testimonials/{testimonial}/toggle-visibility', [AdminCmsTestimonialController::class, 'toggleVisibility'])->name('testimonials.toggle-visibility');
+            Route::patch('testimonials/{testimonial}/toggle-featured', [AdminCmsTestimonialController::class, 'toggleFeatured'])->name('testimonials.toggle-featured');
             Route::post('testimonials/reorder', [AdminCmsTestimonialController::class, 'reorder'])->name('testimonials.reorder');
 
             Route::get('settings', [AdminCmsSiteSettingController::class, 'edit'])->name('settings.edit');

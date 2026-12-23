@@ -110,7 +110,7 @@
             @if($section->section_key === 'testimonials')
                 <div class="alert alert-info small mb-4">
                     <i class="fa-solid fa-circle-info me-1"></i>
-                    Individual customer testimonial quotes are managed in <a href="{{ route('admin.cms.testimonials.index') }}" class="fw-bold">Testimonials CMS</a>.
+                    Individual customer reviews are managed in <a href="{{ route('admin.cms.testimonials.index') }}" class="fw-bold">Customer Reviews</a>.
                 </div>
             @endif
 

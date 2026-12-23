@@ -928,11 +928,21 @@
             <a class="nav-link {{ request()->routeIs('admin.cms.testimonials.*') ? 'active' : '' }}" href="{{ route('admin.cms.testimonials.index') }}">
                 <span class="nav-link-inner">
                     <span class="nav-link-icon">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><polygon points="12 6.8 13.15 9.15 15.75 9.52 13.87 11.35 14.32 13.93 12 12.71 9.68 13.93 10.13 11.35 8.25 9.52 10.85 9.15 12 6.8"/></svg>
                     </span>
-                    <span>Testimonials</span>
+                    <span>Customer Reviews</span>
                 </span>
             </a>
+            @if(request()->routeIs('admin.cms.testimonials.*'))
+                <div class="sidebar-submenu">
+                    <a class="sidebar-sublink {{ request()->routeIs('admin.cms.testimonials.index') ? 'active' : '' }}" href="{{ route('admin.cms.testimonials.index') }}">
+                        All Reviews
+                    </a>
+                    <a class="sidebar-sublink {{ request()->routeIs('admin.cms.testimonials.create') ? 'active' : '' }}" href="{{ route('admin.cms.testimonials.create') }}">
+                        Add New Review
+                    </a>
+                </div>
+            @endif
 
             <a class="nav-link {{ request()->routeIs('admin.cms.settings.*') ? 'active' : '' }}" href="{{ route('admin.cms.settings.edit') }}">
                 <span class="nav-link-inner">
