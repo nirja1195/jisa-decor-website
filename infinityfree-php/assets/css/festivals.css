@@ -1,0 +1,5905 @@
+/* ==========================================================================
+   JISA DECOR – DYNAMIC MULTI-FESTIVAL ENGINE STYLESHEET
+   Supports instant live switching, Admin preview isolation, GPU keyframes,
+   prefers-reduced-motion, and full cleanup when set to "none".
+   ========================================================================== */
+
+:root {
+    --fest-primary: #E87512;
+    --fest-secondary: #174C36;
+    --fest-accent: #D6A64F;
+    --fest-speed-scale: 1;
+}
+
+/* Global Overlay Stage */
+.jisa-fest-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    overflow: hidden;
+    contain: layout style size;
+}
+
+/* Speed Multipliers */
+[data-fest-speed="slow"] {
+    --fest-speed-scale: 1.55;
+}
+[data-fest-speed="medium"],
+[data-fest-speed="normal"] {
+    --fest-speed-scale: 1;
+}
+[data-fest-speed="fast"] {
+    --fest-speed-scale: 0.65;
+}
+
+/* Individual Christmas Speed Variables (Santa, Lights, Sparkles) */
+[data-santa-speed="slow"] .xmas-santa-runner {
+    animation-duration: 36s !important;
+}
+[data-santa-speed="medium"] .xmas-santa-runner {
+    animation-duration: 26s !important;
+}
+[data-santa-speed="fast"] .xmas-santa-runner {
+    animation-duration: 15s !important;
+}
+
+[data-lights-speed="slow"] .fest-bulb,
+[data-lights-speed="slow"] .xmas-tree-bulb {
+    animation-duration: 3.4s !important;
+}
+[data-lights-speed="medium"] .fest-bulb,
+[data-lights-speed="medium"] .xmas-tree-bulb {
+    animation-duration: 2.2s !important;
+}
+[data-lights-speed="fast"] .fest-bulb,
+[data-lights-speed="fast"] .xmas-tree-bulb {
+    animation-duration: 1.1s !important;
+}
+
+[data-sparkle-intensity="low"] .xmas-star-spark {
+    opacity: 0.45 !important;
+}
+[data-sparkle-intensity="high"] .xmas-star-spark {
+    transform: scale(1.2);
+}
+
+/* Falling / Drifting Particle */
+.fest-particle {
+    position: absolute;
+    top: -36px;
+    user-select: none;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: festFall var(--fp-dur, 11s) linear var(--fp-del, 0s) infinite;
+}
+
+.fest-particle--float-up {
+    top: auto;
+    bottom: -36px;
+    animation-name: festFloatUp;
+}
+
+.fest-particle--kite {
+    top: auto;
+    bottom: -50px;
+    left: -50px;
+    animation-name: festKiteSoar;
+}
+
+.fest-particle--firework {
+    top: auto;
+    animation-name: festFireworkBurst;
+}
+
+@keyframes festFall {
+    0% {
+        transform: translate3d(0, -8vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: var(--fp-op, 0.85);
+    }
+    50% {
+        transform: translate3d(var(--fp-drift, 26px), 52vh, 0) rotate(170deg);
+        opacity: var(--fp-op, 0.85);
+    }
+    90% {
+        opacity: var(--fp-op, 0.85);
+    }
+    100% {
+        transform: translate3d(calc(var(--fp-drift, 26px) * -0.6), 108vh, 0) rotate(350deg);
+        opacity: 0;
+    }
+}
+
+@keyframes festFloatUp {
+    0% {
+        transform: translate3d(0, 6vh, 0) scale(0.75) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: var(--fp-op, 0.85);
+    }
+    55% {
+        transform: translate3d(var(--fp-drift, 20px), -50vh, 0) scale(1.05) rotate(120deg);
+        opacity: var(--fp-op, 0.85);
+    }
+    100% {
+        transform: translate3d(calc(var(--fp-drift, 20px) * -0.7), -110vh, 0) scale(0.65) rotate(240deg);
+        opacity: 0;
+    }
+}
+
+@keyframes festKiteSoar {
+    0% {
+        transform: translate3d(-6vw, 4vh, 0) rotate(-14deg) scale(0.85);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.95;
+    }
+    50% {
+        transform: translate3d(52vw, -56vh, 0) rotate(10deg) scale(1.04);
+        opacity: 0.95;
+    }
+    90% {
+        opacity: 0.88;
+    }
+    100% {
+        transform: translate3d(112vw, -108vh, 0) rotate(-6deg) scale(0.85);
+        opacity: 0;
+    }
+}
+
+@keyframes festFireworkBurst {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.2);
+        opacity: 0;
+    }
+    25% {
+        transform: translate3d(0, -18px, 0) scale(1.15);
+        opacity: 1;
+    }
+    70% {
+        transform: translate3d(0, -24px, 0) scale(1.45);
+        opacity: 0.45;
+    }
+    100% {
+        transform: translate3d(0, -30px, 0) scale(1.7);
+        opacity: 0;
+    }
+}
+
+/* Holi Color Powder Clouds */
+.fest-powder-blob {
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+/* String Lights & Festive Garlands */
+.fest-lights-bar {
+    position: relative;
+    width: 100%;
+    height: 20px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 12;
+}
+
+.fest-lights-bar--navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 17px;
+}
+
+.fest-lights-bar--divider {
+    max-width: 1240px;
+    margin: 0 auto 6px;
+}
+
+.fest-lights-bar--footer {
+    height: 22px;
+    margin-bottom: -6px;
+}
+
+.fest-lights-wire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.fest-lights-bulbs {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 2%;
+    height: 100%;
+}
+
+.fest-bulb {
+    display: inline-block;
+    width: 7px;
+    height: 10px;
+    margin-top: 3px;
+    border-radius: 50% 50% 55% 55%;
+    will-change: opacity, transform;
+    animation: xmasBulbGlow calc(2.2s * var(--fest-speed-scale, 1)) ease-in-out var(--fb-del, 0s) infinite;
+}
+
+/* Hanging Lantern Row (Eid / Ramadan) */
+.fest-lantern-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 5%;
+    pointer-events: none;
+}
+
+.fest-lantern-item {
+    width: 24px;
+    transform-origin: top center;
+    animation: festLanternSway calc(3.6s * var(--fest-speed-scale, 1)) ease-in-out var(--fl-del, 0s) infinite alternate;
+}
+
+@keyframes festLanternSway {
+    from {
+        transform: rotate(-5deg);
+    }
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+/* Badge Pill (Hero Eyebrow Slot – Exact 1:1 Reference for All Festivals) */
+.fest-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--fest-primary) 0%, var(--fest-secondary) 100%);
+    border: 1px solid var(--fest-accent);
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 16px rgba(32, 18, 8, 0.16);
+    margin-bottom: 10px;
+    max-width: 100%;
+    pointer-events: none;
+    animation: festBadgeGlow 3.2s ease-in-out infinite;
+}
+
+.fest-badge-pill--unified {
+    flex-wrap: nowrap;
+    line-height: 1.25;
+}
+
+.fest-badge-star {
+    flex-shrink: 0;
+    font-size: 11px;
+    line-height: 1;
+}
+
+.fest-badge-text {
+    overflow-wrap: anywhere;
+}
+
+.fest-badge-theme--christmas {
+    background: linear-gradient(90deg, #B3262E 0%, #174C36 100%);
+    border-color: #D6A64F;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--diwali {
+    background: linear-gradient(90deg, #D97706 0%, #9A3412 100%);
+    border-color: #FACC15;
+    color: #FFFBEB;
+}
+
+.fest-badge-theme--new_year {
+    background: linear-gradient(90deg, #49240F 0%, #241207 100%);
+    border-color: #D4AF37;
+    color: #F7E7CE;
+    box-shadow: 0 6px 18px rgba(73, 36, 15, 0.24), 0 0 12px rgba(212, 175, 55, 0.24);
+}
+
+.fest-badge-theme--new_year .fest-badge-star,
+.fest-badge-theme--new_year .fest-badge-text {
+    color: #FFE7A0;
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+}
+
+.fest-badge-theme--holi {
+    background: linear-gradient(90deg, #DB2777 0%, #7C3AED 50%, #0EA5E9 100%);
+    border-color: #FDE047;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--raksha_bandhan {
+    background: linear-gradient(90deg, #B91C1C 0%, #DB2777 100%);
+    border-color: #FACC15;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--makar_sankranti {
+    background: linear-gradient(90deg, #EA580C 0%, #CA8A04 100%);
+    border-color: #FEF08A;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--navratri {
+    background: linear-gradient(90deg, #B91C1C 0%, #D97706 100%);
+    border-color: #FDE047;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--janmashtami {
+    background: linear-gradient(90deg, #0F4C81 0%, #047857 100%);
+    border-color: #FACC15;
+    color: #FFFBEB;
+}
+
+.fest-badge-theme--tricolour {
+    background: linear-gradient(90deg, #FF9933 0%, #000080 50%, #138808 100%);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.fest-badge-theme--ganesh {
+    background: linear-gradient(90deg, #EA580C 0%, #B91C1C 100%);
+    border-color: #FACC15;
+    color: #FFF8F1;
+}
+
+.fest-badge-theme--dussehra {
+    background: linear-gradient(90deg, #991B1B 0%, #D97706 100%);
+    border-color: #FDE047;
+    color: #FFFBEB;
+}
+
+.fest-badge-theme--vasant {
+    background: linear-gradient(90deg, #CA8A04 0%, #EA580C 100%);
+    border-color: #FEF08A;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--shivratri {
+    background: linear-gradient(90deg, #1E1B4B 0%, #4C1D95 100%);
+    border-color: #D4AF37;
+    color: #F8FAFC;
+}
+
+.fest-badge-theme--rathyatra {
+    background: linear-gradient(90deg, #C2410C 0%, #1D4ED8 100%);
+    border-color: #FACC15;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--bhaidooj {
+    background: linear-gradient(90deg, #B91C1C 0%, #C2410C 100%);
+    border-color: #FDE047;
+    color: #FFFFFF;
+}
+
+.fest-badge-theme--tulsivivah {
+    background: linear-gradient(90deg, #15803D 0%, #B91C1C 100%);
+    border-color: #FACC15;
+    color: #FFFBEB;
+}
+
+.fest-badge-theme--jisa_brand {
+    background: linear-gradient(90deg, #F07800 0%, #49240F 100%);
+    border-color: #F7E7CE;
+    color: #FFFFFF;
+}
+
+@media (max-width: 767.98px) {
+    .fest-badge-pill,
+    .fest-badge-pill--unified {
+        flex-wrap: wrap;
+        padding: 5px 12px;
+        font-size: 10.5px;
+        letter-spacing: 0.06em;
+        line-height: 1.35;
+        margin-bottom: 8px;
+    }
+}
+
+@keyframes festBadgeGlow {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(24, 14, 6, 0.16);
+    }
+    50% {
+        box-shadow: 0 8px 22px rgba(214, 166, 79, 0.4);
+    }
+}
+
+/* Corner Motif Containers (Zero layout shift / click-through) */
+.fest-corner-deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.fest-corner-deco--hero-right {
+    right: 16px;
+    bottom: 14px;
+    width: 96px;
+    animation: xmasFloatSlow calc(5s * var(--fest-speed-scale, 1)) ease-in-out infinite;
+}
+
+.fest-corner-deco--hero-left {
+    left: 16px;
+    bottom: 12px;
+    width: 64px;
+    animation: xmasFloatSlow calc(4.2s * var(--fest-speed-scale, 1)) ease-in-out infinite;
+}
+
+.fest-corner-deco--footer-left {
+    left: 16px;
+    bottom: 8px;
+    width: 82px;
+    opacity: 0.25;
+    z-index: 1;
+}
+
+.fest-corner-deco--footer-right {
+    right: 20px;
+    bottom: 12px;
+    width: 58px;
+    animation: xmasFloatSlow calc(4.4s * var(--fest-speed-scale, 1)) ease-in-out infinite;
+}
+
+/* Subtle Card Hover Accent when Festival is Active */
+body.jisa-fest-active .cat_product_card:hover,
+body.jisa-fest-active .product_box:hover,
+body.jisa-fest-active .series_card:hover,
+body.jisa-fest-active .pd_related_card:hover,
+body.jisa-fest-active .catlg_card:hover,
+body.jisa-fest-active .dealer_card_item:hover {
+    border-color: var(--fest-accent) !important;
+    box-shadow: 0 14px 30px rgba(24, 14, 6, 0.08), 0 4px 16px rgba(214, 166, 79, 0.22);
+}
+
+/* Festive Footer Greeting Strip */
+.fest-footer-greeting {
+    background: linear-gradient(90deg, var(--fest-secondary) 0%, var(--fest-primary) 50%, var(--fest-secondary) 100%);
+    color: #FFFDF8;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 10px 16px;
+    border-top: 1px solid var(--fest-accent);
+}
+
+/* Diya Flame Flicker */
+.fest-diya-flame {
+    transform-origin: center bottom;
+    animation: festFlameFlicker 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes festFlameFlicker {
+    0% {
+        transform: scaleY(0.92) skewX(-2deg);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scaleY(1.08) skewX(2deg);
+        opacity: 1;
+    }
+}
+
+/* Rotating Motifs (Ashoka Chakra / Rangoli / Garba Mandala) */
+.fest-spin-slow {
+    transform-origin: center;
+    animation: festSpinSlow calc(24s * var(--fest-speed-scale, 1)) linear infinite;
+}
+
+@keyframes festSpinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* In-Admin Live Preview Sandbox */
+.fest-preview-sandbox {
+    position: relative;
+    min-height: 360px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #FDF8F1;
+    border: 1px solid #EBDCCB;
+}
+
+.fest-preview-sandbox .jisa-fest-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.fest-preview-sandbox .xmas-santa-layer {
+    position: absolute;
+    bottom: 6px;
+    height: 68px;
+    z-index: 4;
+}
+
+.fest-preview-sandbox .xmas-santa-runner {
+    width: 142px;
+    animation-duration: 14s;
+}
+
+/* Responsive Disabling/Scaling */
+@media (max-width: 767.98px) {
+    .fest-corner-deco--hero-right,
+    .fest-corner-deco--hero-left {
+        display: none;
+    }
+    .fest-lights-bulbs .fest-bulb:nth-child(odd) {
+        display: none;
+    }
+    body.jisa-fest-mobile-off .jisa-fest-stage,
+    body.jisa-fest-mobile-off .xmas-santa-layer,
+    body.jisa-fest-mobile-off .fest-corner-deco,
+    body.jisa-fest-mobile-off .ms-footer-scene,
+    body.jisa-fest-mobile-off .ms-bunting-strip,
+    body.jisa-fest-mobile-off .ms-hero-sun,
+    body.jisa-fest-mobile-off .vp-footer-scene,
+    body.jisa-fest-mobile-off .vp-garland-strip,
+    body.jisa-fest-mobile-off .vp-hero-glow,
+    body.jisa-fest-mobile-off .vp-butterfly,
+    body.jisa-fest-mobile-off .msv-footer-scene,
+    body.jisa-fest-mobile-off .msv-nav-stars,
+    body.jisa-fest-mobile-off .msv-hero-aura,
+    body.jisa-fest-mobile-off .holi-footer-scene,
+    body.jisa-fest-mobile-off .holi-nav-garland,
+    body.jisa-fest-mobile-off .holi-hero-rainbow,
+    body.jisa-fest-mobile-off .ry-footer-scene,
+    body.jisa-fest-mobile-off .ry-nav-flags,
+    body.jisa-fest-mobile-off .ry-hero-glow,
+    body.jisa-fest-mobile-off .rb-footer-scene,
+    body.jisa-fest-mobile-off .rb-nav-ribbons,
+    body.jisa-fest-mobile-off .rb-hero-glow {
+        display: none !important;
+    }
+}
+
+@media (min-width: 768px) {
+    body.jisa-fest-desktop-off .jisa-fest-stage,
+    body.jisa-fest-desktop-off .xmas-santa-layer,
+    body.jisa-fest-desktop-off .fest-corner-deco,
+    body.jisa-fest-desktop-off .ms-footer-scene,
+    body.jisa-fest-desktop-off .ms-bunting-strip,
+    body.jisa-fest-desktop-off .ms-hero-sun,
+    body.jisa-fest-desktop-off .vp-footer-scene,
+    body.jisa-fest-desktop-off .vp-garland-strip,
+    body.jisa-fest-desktop-off .vp-hero-glow,
+    body.jisa-fest-desktop-off .vp-butterfly,
+    body.jisa-fest-desktop-off .msv-footer-scene,
+    body.jisa-fest-desktop-off .msv-nav-stars,
+    body.jisa-fest-desktop-off .msv-hero-aura,
+    body.jisa-fest-desktop-off .holi-footer-scene,
+    body.jisa-fest-desktop-off .holi-nav-garland,
+    body.jisa-fest-desktop-off .holi-hero-rainbow,
+    body.jisa-fest-desktop-off .ry-footer-scene,
+    body.jisa-fest-desktop-off .ry-nav-flags,
+    body.jisa-fest-desktop-off .ry-hero-glow,
+    body.jisa-fest-desktop-off .rb-footer-scene,
+    body.jisa-fest-desktop-off .rb-nav-ribbons,
+    body.jisa-fest-desktop-off .rb-hero-glow {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .jisa-fest-stage,
+    .fest-particle,
+    .xmas-santa-layer {
+        display: none !important;
+    }
+    .fest-bulb,
+    .fest-diya-flame,
+    .fest-spin-slow,
+    .fest-lantern-item,
+    .fest-badge-pill,
+    .fest-corner-deco,
+    .ms-firki-spin,
+    .ms-boy-kite,
+    .ms-boy-pull-arm,
+    .ms-boy-firki-arm,
+    .ms-cloud-drift-a,
+    .ms-cloud-drift-b,
+    .ms-bird-flap-1,
+    .ms-bird-flap-2,
+    .ms-bg-kite-float-1,
+    .ms-bg-kite-float-2,
+    .ms-kite-tail,
+    .ms-hero-sun,
+    .vp-petal,
+    .vp-flower,
+    .vp-gold-particle,
+    .vp-butterfly,
+    .vp-wing-l,
+    .vp-wing-r,
+    .vp-veena-float,
+    .vp-halo-spin,
+    .vp-flower-bob-1,
+    .vp-flower-bob-2,
+    .vp-petal-fall-1,
+    .vp-petal-fall-2,
+    .vp-orb-pulse-1,
+    .vp-orb-pulse-2,
+    .vp-hero-glow,
+    .ms-boy-photo-inner,
+    .ms-boy-kite-link,
+    .msv-petal,
+    .msv-star,
+    .msv-mist-drift-1,
+    .msv-mist-drift-2,
+    .msv-river-flow-1,
+    .msv-river-flow-2,
+    .msv-shiva-aura-halo,
+    .msv-star-twinkle-1,
+    .msv-star-twinkle-2,
+    .msv-hero-aura,
+    .holi-gulal-particle,
+    .holi-powder-cloud,
+    .holi-splash-burst,
+    .holi-confetti,
+    .holi-bubble,
+    .holi-petal,
+    .holi-cloud-float-1,
+    .holi-cloud-float-2,
+    .holi-splash-pop-1,
+    .holi-splash-pop-2,
+    .holi-pichkari-bob,
+    .holi-balloon-bob-1,
+    .holi-balloon-bob-2,
+    .holi-hero-rainbow,
+    .ry-chariot-wrap,
+    .ry-wheel-spin,
+    .ry-flag-wave,
+    .ry-petal,
+    .ry-gold-particle,
+    .ry-hero-glow,
+    .rb-rakhi-float,
+    .rb-rakhi-spin,
+    .rb-petal,
+    .rb-gold-particle,
+    .rb-heart-float,
+    .rb-heart-pulse,
+    .rb-gift-bob,
+    .rb-siblings-photo-inner,
+    .rb-hero-glow {
+        animation: none !important;
+    }
+}
+
+/* =========================================================
+   MAKAR SANKRANTI FESTIVAL ENGINE STYLES
+   ========================================================= */
+:root {
+    --ms-scale: 1;
+    --ms-firki-dur: 3.6s;
+    --ms-swing-deg: 8deg;
+}
+
+[data-sankranti-size="small"] { --ms-scale: 0.78; }
+[data-sankranti-size="medium"] { --ms-scale: 1; }
+[data-sankranti-size="large"] { --ms-scale: 1.24; }
+
+[data-firki-speed="slow"] { --ms-firki-dur: 7.5s; }
+[data-fest-preset="makar_sankranti"] .jisa-fest-stage {
+    z-index: 6;
+    pointer-events: none;
+}
+
+[data-fest-preset="makar_sankranti"] .jisa-header {
+    position: relative;
+    z-index: 1000;
+}
+
+[data-fest-preset="makar_sankranti"] .container,
+[data-fest-preset="makar_sankranti"] .container-fluid {
+    position: relative;
+    z-index: 10;
+}
+
+[data-fest-preset="makar_sankranti"] .ms-kite-wrap {
+    opacity: 0.48;
+}
+
+[data-firki-speed="slow"] { --ms-firki-dur: 8s; }
+[data-firki-speed="medium"] { --ms-firki-dur: 6s; }
+[data-firki-speed="fast"] { --ms-firki-dur: 3.5s; }
+
+/* Decorative Edge Kites (Static Default + Optional Subtle Local Sway) */
+.ms-kite-wrap {
+    position: absolute;
+    pointer-events: none;
+    width: calc(48px * var(--ms-scale, 1));
+    height: auto;
+    opacity: 0.78;
+    filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.10));
+    transform: rotate(var(--ms-tilt, -10deg));
+}
+
+.ms-kite-wrap svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.ms-kite-wrap--static,
+.ms-kite-wrap--static .ms-kite-bob {
+    animation: none !important;
+}
+
+.ms-kite-wrap--subtle {
+    will-change: transform;
+    animation: msKiteSubtleSway var(--ms-dur, 6.5s) ease-in-out var(--ms-del, 0s) infinite alternate;
+}
+
+.ms-kite-wrap--subtle .ms-kite-bob {
+    transform-origin: center 40%;
+    animation: msKiteBob var(--ms-bob-dur, 4.6s) ease-in-out infinite alternate;
+}
+
+@keyframes msKiteSubtleSway {
+    0% {
+        transform: translate3d(-4px, 3px, 0) rotate(var(--ms-tilt, -10deg));
+    }
+    50% {
+        transform: translate3d(3px, -4px, 0) rotate(calc(var(--ms-tilt, -10deg) + 2deg));
+    }
+    100% {
+        transform: translate3d(5px, 2px, 0) rotate(calc(var(--ms-tilt, -10deg) - 2deg));
+    }
+}
+
+@keyframes msKiteBob {
+    0% { transform: rotate(-2deg) translateY(0px); }
+    100% { transform: rotate(2deg) translateY(-3px); }
+}
+
+/* Preview Sandbox Stage Override */
+.fest-preview-sandbox .ms-kite-wrap {
+    width: calc(38px * var(--ms-scale, 1));
+    opacity: 0.85;
+}
+
+@media (max-width: 767.98px) {
+    .ms-kite-wrap {
+        width: 34px;
+        opacity: 0.42 !important;
+    }
+    .ms-kite-wrap,
+    .ms-kite-wrap .ms-kite-bob {
+        animation: none !important;
+    }
+    [data-fest-preset="makar_sankranti"] .fest-corner-deco--footer-left {
+        display: none;
+    }
+}
+
+/* Floating Stage Clouds (Stationary Outer Accents Only) */
+.ms-sky-cloud {
+    position: absolute;
+    pointer-events: none;
+    width: calc(92px * var(--ms-scale, 1));
+    opacity: 0.42;
+}
+
+.fest-preview-sandbox .ms-sky-cloud {
+    width: 68px;
+}
+
+/* Flying Stage Birds (Confined to Background Scene) */
+.ms-sky-bird {
+    position: absolute;
+    pointer-events: none;
+    width: calc(26px * var(--ms-scale, 1));
+    opacity: 0.55;
+}
+
+/* Rotating Wooden Firki (Slow & Subtle near Footer Decoration) */
+.ms-firki-spin {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: festSpinSlow var(--ms-firki-dur, 7.5s) linear infinite;
+}
+
+.ms-firki-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.ms-firki-corner {
+    width: calc(58px * var(--ms-scale, 1));
+    height: auto;
+    pointer-events: none;
+    opacity: 0.88;
+    filter: drop-shadow(0 5px 10px rgba(124, 45, 18, 0.14));
+}
+
+/* Navbar / Footer Patang Bunting Decorations */
+.ms-bunting-strip {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 16px;
+    overflow: hidden;
+    pointer-events: none;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+.ms-bunting-flag {
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 12px solid var(--ms-flag-color, #F97316);
+    opacity: 0.85;
+    transform-origin: top center;
+    animation: msFlagFlutter 2.6s ease-in-out var(--ms-fdel, 0s) infinite alternate;
+}
+
+@keyframes msFlagFlutter {
+    0% { transform: rotate(-4deg); }
+    100% { transform: rotate(4deg); }
+}
+
+/* Warm Sunlight Hero Aura */
+.ms-hero-sun {
+    display: inline-block;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(250, 204, 21, 0.35) 48%, rgba(253, 224, 71, 0) 74%);
+    box-shadow: 0 0 36px rgba(250, 204, 21, 0.35);
+    animation: msSunPulse 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes msSunPulse {
+    0% { transform: scale(0.95); opacity: 0.78; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+/* Makar Sankranti Badge & Footer Greeting */
+.fest-badge-pill--sankranti {
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.94), rgba(224, 242, 254, 0.94));
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #9A3412;
+}
+
+.fest-footer-greeting--sankranti {
+    background: linear-gradient(90deg, rgba(254, 243, 199, 0.72), rgba(224, 242, 254, 0.85), rgba(254, 243, 199, 0.72));
+    border-top: 1px solid rgba(245, 158, 11, 0.25);
+    color: #7C2D12;
+    font-weight: 600;
+}
+
+/* Special Rooftop Boy Footer Scene */
+.ms-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -12px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.ms-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 205px;
+    max-height: 270px;
+}
+
+.fest-preview-sandbox .ms-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .ms-scene-svg {
+    min-height: 132px;
+    max-height: 162px;
+}
+
+@media (max-width: 767.98px) {
+    .ms-scene-svg {
+        min-height: 145px;
+        max-height: 185px;
+    }
+}
+
+/* Photorealistic Human Boy Character anchored cleanly on Right Side of Footer */
+.ms-boy-photo-wrap {
+    position: absolute;
+    right: 9%;
+    bottom: 0;
+    height: 94%;
+    aspect-ratio: 4 / 3;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.ms-boy-photo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    animation: msRealBoyMotion 5.8s ease-in-out infinite alternate;
+    will-change: transform;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    mask-composite: intersect;
+}
+
+.ms-boy-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+.ms-boy-kite-link {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 122%;
+    height: 108%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 4;
+}
+
+@keyframes msRealBoyMotion {
+    0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+    }
+    50% {
+        transform: translate3d(-2px, -2px, 0) rotate(-0.55deg) scale(1.012);
+    }
+    100% {
+        transform: translate3d(2px, -1px, 0) rotate(0.65deg) scale(1.018);
+    }
+}
+
+.fest-preview-sandbox .ms-boy-photo-wrap {
+    right: 4%;
+    height: 92%;
+}
+
+@media (max-width: 767.98px) {
+    .ms-boy-photo-wrap {
+        right: 2%;
+        height: 90%;
+    }
+}
+
+/* Rooftop Boy Kite & Cloud Scene Animations */
+.ms-boy-kite {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: msBoyKiteDance 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes msBoyKiteDance {
+    0% { transform: translate(0px, 0px) rotate(-6deg); }
+    50% { transform: translate(-4px, -7px) rotate(4deg); }
+    100% { transform: translate(3px, -11px) rotate(8deg); }
+}
+
+.ms-boy-pull-arm {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: msBoyArmPull 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes msBoyArmPull {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-9deg) translateY(-2px); }
+}
+
+.ms-boy-firki-arm {
+    transform-box: fill-box;
+    transform-origin: right top;
+    animation: msBoyFirkiBob 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes msBoyFirkiBob {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(4deg); }
+}
+
+.ms-kite-tail {
+    animation: msTailWave 1.6s ease-in-out infinite alternate;
+    transform-origin: top center;
+}
+
+@keyframes msTailWave {
+    0% { transform: skewX(-6deg); }
+    100% { transform: skewX(8deg); }
+}
+
+.ms-cloud-drift-a {
+    animation: msFooterCloudA 16s ease-in-out infinite alternate;
+}
+
+.ms-cloud-drift-b {
+    animation: msFooterCloudB 20s ease-in-out infinite alternate;
+}
+
+@keyframes msFooterCloudA {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(28px); }
+}
+
+@keyframes msFooterCloudB {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-32px); }
+}
+
+.ms-bird-flap-1 {
+    animation: msBirdBob 2.8s ease-in-out infinite alternate;
+}
+
+.ms-bird-flap-2 {
+    animation: msBirdBob 3.4s ease-in-out 0.6s infinite alternate;
+}
+
+@keyframes msBirdBob {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(12px, -5px); }
+}
+
+.ms-bg-kite-float-1 {
+    animation: msBgKite1 3.8s ease-in-out infinite alternate;
+}
+
+.ms-bg-kite-float-2 {
+    animation: msBgKite2 4.4s ease-in-out infinite alternate;
+}
+
+@keyframes msBgKite1 {
+    0% { transform: translateY(0) rotate(-3deg); }
+    100% { transform: translateY(-9px) rotate(5deg); }
+}
+
+@keyframes msBgKite2 {
+    0% { transform: translateY(0) rotate(3deg); }
+    100% { transform: translateY(8px) rotate(-5deg); }
+}
+
+/* Toggle Modifiers on Makar Sankranti Footer Scene */
+.ms-footer-scene.ms-no-sun .ms-layer-sun { display: none; }
+.ms-footer-scene.ms-no-clouds .ms-layer-clouds { display: none; }
+.ms-footer-scene.ms-no-birds .ms-layer-birds { display: none; }
+.ms-footer-scene.ms-no-kites .ms-layer-bg-kites { display: none; }
+.ms-footer-scene.ms-no-boy .ms-layer-boy { display: none; }
+.ms-footer-scene.ms-no-firki .ms-layer-firki { display: none; }
+.ms-footer-scene.ms-no-strings .ms-kite-str { display: none; }
+.ms-footer-scene.ms-no-deco .ms-layer-bunting { display: none; }
+.ms-footer-scene.ms-boy-only .ms-sky-backdrop,
+.ms-footer-scene.ms-boy-only .ms-layer-skyline,
+.ms-footer-scene.ms-boy-only .ms-layer-rooftop {
+    opacity: 0.85;
+}
+
+/* =========================================================
+   VASANT PANCHAMI FESTIVAL ENGINE STYLES
+   ========================================================= */
+/* Floating Marigold Petals & Yellow/White Flowers */
+.vp-petal,
+.vp-flower {
+    position: absolute;
+    top: -36px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.vp-petal svg,
+.vp-flower svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 3px 6px rgba(180, 83, 9, 0.14));
+}
+
+@keyframes vpPetalFall {
+    0% {
+        transform: translate3d(0, -32px, 0) rotate(0deg) scale(0.92);
+        opacity: 0;
+    }
+    10% {
+        opacity: var(--vp-op, 0.9);
+    }
+    50% {
+        transform: translate3d(var(--vp-drift, 26px), 52vh, 0) rotate(175deg) scale(1);
+        opacity: var(--vp-op, 0.9);
+    }
+    90% {
+        opacity: var(--vp-op, 0.78);
+    }
+    100% {
+        transform: translate3d(calc(var(--vp-drift, 26px) * -0.6), 104vh, 0) rotate(340deg) scale(0.88);
+        opacity: 0;
+    }
+}
+
+.fest-preview-sandbox .vp-petal,
+.fest-preview-sandbox .vp-flower {
+    animation-name: vpPreviewPetalFall;
+}
+
+@keyframes vpPreviewPetalFall {
+    0% { transform: translate3d(0, -24px, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: 0.92; }
+    88% { opacity: 0.88; }
+    100% { transform: translate3d(var(--vp-drift, 18px), 340px, 0) rotate(280deg); opacity: 0; }
+}
+
+/* Golden Sparkle & Light Particles */
+.vp-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FDE047 45%, rgba(245, 158, 11, 0) 75%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+    animation: vpGoldFloat var(--vp-gdur, 5.2s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+@keyframes vpGoldFloat {
+    0% {
+        transform: translate3d(0, 12px, 0) scale(0.68);
+        opacity: 0.25;
+    }
+    50% {
+        transform: translate3d(10px, -16px, 0) scale(1.18);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate3d(-8px, -28px, 0) scale(0.82);
+        opacity: 0.35;
+    }
+}
+
+/* Animated Delicate Butterflies */
+.vp-butterfly {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: 30px;
+    height: 24px;
+    opacity: 0;
+    filter: drop-shadow(0 4px 8px rgba(180, 83, 9, 0.16));
+}
+
+.vp-butterfly--lr {
+    animation: vpButterflyLR var(--vp-bdur, 22s) ease-in-out var(--vp-bdel, 0s) infinite;
+}
+
+.vp-butterfly--rl {
+    animation: vpButterflyRL var(--vp-bdur, 24s) ease-in-out var(--vp-bdel, 0s) infinite;
+}
+
+.vp-wing-l {
+    transform-origin: 15px 12px;
+    animation: vpWingFlapL 0.38s ease-in-out infinite alternate;
+}
+
+.vp-wing-r {
+    transform-origin: 15px 12px;
+    animation: vpWingFlapR 0.38s ease-in-out infinite alternate;
+}
+
+@keyframes vpWingFlapL {
+    0% { transform: scaleX(1) rotate(0deg); }
+    100% { transform: scaleX(0.45) rotate(-8deg); }
+}
+
+@keyframes vpWingFlapR {
+    0% { transform: scaleX(1) rotate(0deg); }
+    100% { transform: scaleX(0.45) rotate(8deg); }
+}
+
+@keyframes vpButterflyLR {
+    0% { transform: translate3d(-45px, 28px, 0) rotate(12deg); opacity: 0; }
+    10% { opacity: 0.92; }
+    35% { transform: translate3d(32vw, -22px, 0) rotate(6deg); }
+    68% { transform: translate3d(68vw, 18px, 0) rotate(-6deg); }
+    90% { opacity: 0.92; }
+    100% { transform: translate3d(104vw, -30px, 0) rotate(10deg); opacity: 0; }
+}
+
+@keyframes vpButterflyRL {
+    0% { transform: translate3d(104vw, -20px, 0) scaleX(-1) rotate(10deg); opacity: 0; }
+    10% { opacity: 0.92; }
+    40% { transform: translate3d(62vw, 24px, 0) scaleX(-1) rotate(-6deg); }
+    72% { transform: translate3d(28vw, -18px, 0) scaleX(-1) rotate(8deg); }
+    90% { opacity: 0.92; }
+    100% { transform: translate3d(-45px, 14px, 0) scaleX(-1) rotate(6deg); opacity: 0; }
+}
+
+.fest-preview-sandbox .vp-butterfly--lr {
+    animation-name: vpPreviewButterflyLR;
+}
+.fest-preview-sandbox .vp-butterfly--rl {
+    animation-name: vpPreviewButterflyRL;
+}
+@keyframes vpPreviewButterflyLR {
+    0% { transform: translate3d(-35px, 16px, 0); opacity: 0; }
+    12% { opacity: 0.94; }
+    88% { opacity: 0.94; }
+    100% { transform: translate3d(440px, -22px, 0); opacity: 0; }
+}
+@keyframes vpPreviewButterflyRL {
+    0% { transform: translate3d(440px, -14px, 0) scaleX(-1); opacity: 0; }
+    12% { opacity: 0.94; }
+    88% { opacity: 0.94; }
+    100% { transform: translate3d(-35px, 18px, 0) scaleX(-1); opacity: 0; }
+}
+
+/* Soft Yellow Light Hero Glow & Marigold Garland */
+.vp-hero-glow {
+    display: inline-block;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 249, 195, 0.95) 0%, rgba(250, 204, 21, 0.4) 50%, rgba(253, 224, 71, 0) 76%);
+    box-shadow: 0 0 42px rgba(250, 204, 21, 0.38);
+    animation: msSunPulse 4.2s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.vp-garland-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 18px;
+    padding: 0 10px;
+    overflow: hidden;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.vp-toran-flower {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 20%, var(--vp-fl-c, #FACC15) 75%);
+    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    opacity: 0.92;
+}
+
+.vp-brand-lotus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.vp-corner-flora {
+    width: 68px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(180, 83, 9, 0.14));
+}
+
+/* Vasant Panchami Badge & Greeting */
+.fest-badge-pill--vasant {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 253, 247, 0.96), rgba(254, 243, 199, 0.94));
+    border: 1px solid rgba(234, 179, 8, 0.55);
+    color: #854D0E;
+    box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12);
+}
+
+.fest-badge-pill--vasant .vp-msg-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: #92400E;
+    letter-spacing: 0.01em;
+}
+
+.fest-footer-greeting--vasant {
+    background: linear-gradient(90deg, rgba(255, 253, 245, 0.92), rgba(254, 240, 138, 0.85), rgba(255, 253, 245, 0.92));
+    border-top: 1px solid rgba(234, 179, 8, 0.35);
+    color: #78350F;
+    padding: 12px 16px;
+}
+
+.fest-footer-greeting--vasant .vp-greet-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: #92400E;
+}
+
+.fest-footer-greeting--vasant .vp-greet-sub {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #A16207;
+    margin-left: 8px;
+}
+
+/* Saraswati Puja Footer Scene */
+.vp-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.vp-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 145px;
+    max-height: 225px;
+}
+
+.fest-preview-sandbox .vp-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .vp-scene-svg {
+    min-height: 108px;
+    max-height: 138px;
+}
+
+@media (max-width: 767.98px) {
+    .vp-scene-svg {
+        min-height: 110px;
+        max-height: 145px;
+    }
+}
+
+.vp-veena-float {
+    animation: vpVeenaFloat 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes vpVeenaFloat {
+    0% { transform: translate(0, -68px) rotate(-20deg); }
+    100% { transform: translate(0, -75px) rotate(-18deg); }
+}
+
+.vp-halo-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: festSpinSlow 32s linear infinite;
+}
+
+.vp-flower-bob-1 {
+    animation: msBgKite1 3.6s ease-in-out infinite alternate;
+}
+.vp-flower-bob-2 {
+    animation: msBgKite2 4.2s ease-in-out infinite alternate;
+}
+
+.vp-petal-fall-1 {
+    animation: vpFooterPetal 5.2s ease-in-out infinite;
+}
+.vp-petal-fall-2 {
+    animation: vpFooterPetal 6.4s ease-in-out 1.4s infinite;
+}
+
+@keyframes vpFooterPetal {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.9; }
+    85% { opacity: 0.85; }
+    100% { transform: translate(18px, 145px) rotate(120deg); opacity: 0; }
+}
+
+.vp-orb-pulse-1 {
+    animation: vpOrbPulse 3.4s ease-in-out infinite alternate;
+}
+.vp-orb-pulse-2 {
+    animation: vpOrbPulse 4.1s ease-in-out 0.8s infinite alternate;
+}
+
+@keyframes vpOrbPulse {
+    0% { opacity: 0.3; transform: scale(0.85); }
+    100% { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* Toggle modifiers on Vasant Panchami Footer Scene */
+.vp-footer-scene.vp-no-petals .vp-layer-petals { display: none; }
+.vp-footer-scene.vp-no-particles .vp-layer-particles,
+.vp-footer-scene.vp-no-particles .vp-layer-glow { display: none; }
+.vp-footer-scene.vp-no-deco .vp-layer-deco { display: none; }
+
+/* =========================================================
+   MAHA SHIVRATRI DEVOTIONAL ENGINE STYLES
+   ========================================================= */
+.msv-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--msv-dur, 13s) linear var(--msv-del, 0s) infinite;
+}
+
+.msv-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.2));
+}
+
+.fest-preview-sandbox .msv-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.msv-star {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FDE047 45%, rgba(139, 92, 246, 0) 76%);
+    box-shadow: 0 0 12px rgba(253, 224, 71, 0.48);
+    animation: vpGoldFloat var(--msv-sdur, 5.5s) ease-in-out var(--msv-sdel, 0s) infinite alternate;
+}
+
+.msv-hero-aura {
+    display: inline-block;
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.72) 0%, rgba(139, 92, 246, 0.25) 48%, rgba(15, 23, 42, 0) 76%);
+    box-shadow: 0 0 44px rgba(139, 92, 246, 0.26);
+    animation: msSunPulse 4.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.msv-nav-stars {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 16px;
+    padding: 0 14px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.msv-nav-dot {
+    font-size: 10px;
+    color: var(--msv-dot-c, #F59E0B);
+    opacity: 0.78;
+}
+
+.msv-brand-crescent {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.msv-corner-trishul {
+    width: 58px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.25));
+}
+
+/* Maha Shivratri Message Styling */
+.fest-badge-pill--shivratri {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(49, 46, 129, 0.92));
+    border: 1px solid rgba(250, 204, 21, 0.55);
+    color: #FEF9C3;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+}
+
+.fest-badge-pill--shivratri .msv-msg-mantra {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #FACC15;
+    font-weight: 700;
+}
+
+.fest-badge-pill--shivratri .msv-msg-sub {
+    font-size: 11px;
+    color: #E2E8F0;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--shivratri {
+    background: linear-gradient(90deg, #0F172A, #1E1B4B, #0F172A);
+    border-top: 1px solid rgba(250, 204, 21, 0.35);
+    color: #FEF9C3;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--shivratri .msv-greet-mantra {
+    color: #FACC15;
+    font-weight: 700;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--shivratri .msv-greet-title {
+    font-weight: 700;
+    color: #FFFDF7;
+}
+
+.fest-footer-greeting--shivratri .msv-greet-sub {
+    font-size: 12.5px;
+    color: #CBD5E1;
+    margin-left: 8px;
+}
+
+/* Maha Shivratri Himalayan Footer Scene */
+.msv-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.msv-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 200px;
+    max-height: 265px;
+}
+
+.msv-shiva-visual {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: 92%;
+    aspect-ratio: 3 / 4;
+    max-width: 240px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.msv-shiva-aura-halo {
+    position: absolute;
+    left: 50%;
+    top: 32%;
+    width: 118%;
+    height: 68%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(250, 204, 21, 0.34) 0%, rgba(96, 165, 250, 0.22) 48%, rgba(15, 23, 42, 0) 76%);
+    animation: msSunPulse 4.4s ease-in-out infinite alternate;
+}
+
+.msv-shiva-photo-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 94%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 94%, transparent 100%);
+    mask-composite: intersect;
+}
+
+.msv-shiva-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 74%;
+}
+
+.fest-preview-sandbox .msv-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .msv-scene-svg {
+    min-height: 128px;
+    max-height: 158px;
+}
+
+.fest-preview-sandbox .msv-shiva-visual {
+    max-width: 128px;
+    height: 92%;
+}
+
+@media (max-width: 767.98px) {
+    .msv-scene-svg {
+        min-height: 140px;
+        max-height: 175px;
+    }
+    .msv-shiva-visual {
+        max-width: 145px;
+    }
+}
+
+.msv-mist-drift-1 {
+    animation: msFooterCloudA 18s ease-in-out infinite alternate;
+}
+.msv-mist-drift-2 {
+    animation: msFooterCloudB 22s ease-in-out infinite alternate;
+}
+
+.msv-river-flow-1 {
+    animation: msvRiverDrift 8s linear infinite;
+}
+.msv-river-flow-2 {
+    animation: msvRiverDrift 11s linear infinite reverse;
+}
+
+@keyframes msvRiverDrift {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -108; }
+}
+
+.msv-star-twinkle-1 {
+    animation: vpOrbPulse 3.2s ease-in-out infinite alternate;
+}
+.msv-star-twinkle-2 {
+    animation: vpOrbPulse 4.1s ease-in-out 0.9s infinite alternate;
+}
+
+/* Toggle modifiers for Maha Shivratri Footer Scene */
+.msv-footer-scene.msv-no-shiva .msv-layer-shiva { display: none; }
+.msv-footer-scene.msv-no-aura .msv-layer-aura { display: none; }
+.msv-footer-scene.msv-no-mountains .msv-layer-mountains { display: none; }
+.msv-footer-scene.msv-no-river .msv-layer-river { display: none; }
+.msv-footer-scene.msv-no-trishul .msv-layer-trishul { display: none; }
+.msv-footer-scene.msv-no-petals .msv-layer-petals { display: none; }
+.msv-footer-scene.msv-no-particles .msv-layer-particles { display: none; }
+
+/* =========================================================
+   HOLI FESTIVAL ENGINE STYLES
+   ========================================================= */
+:root {
+    --holi-cloud-scale: 1;
+    --holi-color-opacity: 0.88;
+}
+
+[data-holi-cloud-size="small"] { --holi-cloud-scale: 0.72; }
+[data-holi-cloud-size="medium"] { --holi-cloud-scale: 1; }
+[data-holi-cloud-size="large"] { --holi-cloud-scale: 1.32; }
+
+[data-holi-intensity="low"] { --holi-color-opacity: 0.58; }
+[data-holi-intensity="medium"] { --holi-color-opacity: 0.85; }
+[data-holi-intensity="high"] { --holi-color-opacity: 1; }
+
+/* Colored Powder Clouds */
+.holi-powder-cloud {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: calc(220px * var(--holi-cloud-scale, 1));
+    height: calc(130px * var(--holi-cloud-scale, 1));
+    border-radius: 50%;
+    filter: blur(26px);
+    opacity: 0;
+    animation: holiCloudDrift var(--holi-cdur, 18s) ease-in-out var(--holi-cdel, 0s) infinite alternate;
+}
+
+@keyframes holiCloudDrift {
+    0% { transform: translate3d(-24px, 12px, 0) scale(0.9); opacity: calc(0.16 * var(--holi-color-opacity, 0.85)); }
+    50% { transform: translate3d(18px, -14px, 0) scale(1.1); opacity: calc(0.28 * var(--holi-color-opacity, 0.85)); }
+    100% { transform: translate3d(-12px, -6px, 0) scale(0.96); opacity: calc(0.18 * var(--holi-color-opacity, 0.85)); }
+}
+
+/* Occasional Gentle Color Splash Bursts */
+.holi-splash-burst {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: 96px;
+    height: 96px;
+    opacity: 0;
+    animation: holiSplashPop var(--holi-sdur, 7.5s) ease-out var(--holi-sdel, 0s) infinite;
+}
+
+@keyframes holiSplashPop {
+    0% { transform: scale(0.25) rotate(0deg); opacity: 0; }
+    16% { transform: scale(1.06) rotate(12deg); opacity: calc(0.42 * var(--holi-color-opacity, 0.85)); }
+    45% { transform: scale(1.15) rotate(18deg); opacity: calc(0.22 * var(--holi-color-opacity, 0.85)); }
+    72% { transform: scale(1.22) rotate(22deg); opacity: 0; }
+    100% { transform: scale(0.25) rotate(0deg); opacity: 0; }
+}
+
+/* Floating Gulal Particles & Flower Petals */
+.holi-gulal-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    opacity: 0;
+    animation: holiGulalDrift var(--holi-pdur, 11s) ease-in-out var(--holi-pdel, 0s) infinite;
+}
+
+@keyframes holiGulalDrift {
+    0% { transform: translate3d(0, 14px, 0) scale(0.75); opacity: 0; }
+    18% { opacity: var(--holi-color-opacity, 0.85); }
+    82% { opacity: calc(0.75 * var(--holi-color-opacity, 0.85)); }
+    100% { transform: translate3d(var(--holi-drift, 26px), -95px, 0) scale(1.15); opacity: 0; }
+}
+
+/* Colorful Confetti & Translucent Color Bubbles */
+.holi-confetti {
+    position: absolute;
+    top: -20px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 2px;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 10s) linear var(--vp-del, 0s) infinite;
+}
+
+.fest-preview-sandbox .holi-confetti,
+.fest-preview-sandbox .holi-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.holi-bubble {
+    position: absolute;
+    bottom: -24px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    border: 1.4px solid rgba(255, 255, 255, 0.72);
+    opacity: 0;
+    animation: holiBubbleRise var(--holi-bdur, 13s) ease-in var(--holi-bdel, 0s) infinite;
+}
+
+@keyframes holiBubbleRise {
+    0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+    15% { opacity: calc(0.62 * var(--holi-color-opacity, 0.85)); }
+    85% { opacity: calc(0.45 * var(--holi-color-opacity, 0.85)); }
+    100% { transform: translate3d(var(--holi-drift, -24px), -96vh, 0) scale(1.18); opacity: 0; }
+}
+
+.fest-preview-sandbox .holi-bubble {
+    animation-name: holiPreviewBubble;
+}
+@keyframes holiPreviewBubble {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    15% { opacity: 0.65; }
+    85% { opacity: 0.55; }
+    100% { transform: translate3d(12px, -310px, 0); opacity: 0; }
+}
+
+.holi-petal {
+    position: absolute;
+    top: -28px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.holi-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Navbar Rainbow Garland, Pichkari Brand & Hero Rainbow Light */
+.holi-nav-garland {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 16px;
+    padding: 0 12px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.holi-nav-dot {
+    width: 10px;
+    height: 11px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.88;
+}
+
+.holi-hero-rainbow {
+    display: inline-block;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(236,72,153,0.4), rgba(250,204,21,0.42), rgba(16,185,129,0.38), rgba(14,165,233,0.4), rgba(139,92,246,0.4), rgba(236,72,153,0.4));
+    filter: blur(18px);
+    animation: festSpinSlow 16s linear infinite;
+    pointer-events: none;
+}
+
+.holi-brand-pichkari {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.holi-corner-deco {
+    width: 72px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(139, 92, 246, 0.18));
+}
+
+/* Holi Message Pill & Banner */
+.fest-badge-pill--holi {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 253, 247, 0.96), rgba(252, 231, 243, 0.94), rgba(254, 249, 195, 0.94));
+    border: 1px solid rgba(236, 72, 153, 0.45);
+    color: #9D174D;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.14);
+}
+
+.fest-badge-pill--holi .holi-msg-hindi {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7C3AED;
+}
+
+.fest-badge-pill--holi .holi-msg-sub {
+    font-size: 11px;
+    color: #5B21B6;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--holi {
+    background: linear-gradient(90deg, rgba(252, 231, 243, 0.92), rgba(254, 249, 195, 0.9), rgba(237, 233, 254, 0.92), rgba(224, 242, 254, 0.92));
+    border-top: 1px solid rgba(236, 72, 153, 0.28);
+    color: #831843;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--holi .holi-greet-title {
+    font-weight: 800;
+    color: #BE185D;
+}
+
+.fest-footer-greeting--holi .holi-greet-hindi {
+    font-weight: 700;
+    color: #7C3AED;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--holi .holi-greet-sub {
+    font-size: 12.5px;
+    color: #4C1D95;
+    margin-left: 8px;
+}
+
+/* Holi Special Footer Scene */
+.holi-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.holi-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 155px;
+    max-height: 235px;
+}
+
+.fest-preview-sandbox .holi-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .holi-scene-svg {
+    min-height: 110px;
+    max-height: 140px;
+}
+
+@media (max-width: 767.98px) {
+    .holi-scene-svg {
+        min-height: 116px;
+        max-height: 152px;
+    }
+}
+
+.holi-cloud-float-1 {
+    animation: msFooterCloudA 15s ease-in-out infinite alternate;
+}
+.holi-cloud-float-2 {
+    animation: msFooterCloudB 19s ease-in-out infinite alternate;
+}
+
+.holi-pichkari-bob {
+    animation: msBgKite1 3.6s ease-in-out infinite alternate;
+}
+
+.holi-balloon-bob-1 {
+    animation: msBgKite2 3.1s ease-in-out infinite alternate;
+}
+.holi-balloon-bob-2 {
+    animation: msBgKite1 3.9s ease-in-out infinite alternate;
+}
+
+.holi-splash-pop-1 {
+    animation: vpOrbPulse 4.4s ease-in-out infinite alternate;
+}
+.holi-splash-pop-2 {
+    animation: vpOrbPulse 5.2s ease-in-out 1.1s infinite alternate;
+}
+
+/* Toggle modifiers on Holi Footer Scene */
+.holi-footer-scene.holi-no-clouds .holi-layer-clouds { display: none; }
+.holi-footer-scene.holi-no-splash .holi-layer-splash { display: none; }
+.holi-footer-scene.holi-no-balloons .holi-layer-balloons { display: none; }
+.holi-footer-scene.holi-no-pichkari .holi-layer-pichkari { display: none; }
+.holi-footer-scene.holi-no-petals .holi-layer-petals { display: none; }
+.holi-footer-scene.holi-no-particles .holi-layer-particles { display: none; }
+.holi-footer-scene.holi-no-deco .holi-layer-deco { display: none; }
+
+/* =========================================================
+   RATH YATRA DEVOTIONAL ENGINE STYLES
+   ========================================================= */
+:root {
+    --ry-rath-dur: 28s;
+    --ry-wheel-dur: 3.4s;
+}
+
+[data-ry-speed="slow"] {
+    --ry-rath-dur: 42s;
+    --ry-wheel-dur: 5.2s;
+}
+[data-ry-speed="medium"] {
+    --ry-rath-dur: 28s;
+    --ry-wheel-dur: 3.4s;
+}
+[data-ry-speed="fast"] {
+    --ry-rath-dur: 18s;
+    --ry-wheel-dur: 2.1s;
+}
+
+.ry-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.ry-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .ry-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.ry-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FACC15 50%, rgba(245, 158, 11, 0) 76%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.52);
+    animation: vpGoldFloat var(--vp-gdur, 5.2s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+.ry-hero-glow {
+    display: inline-block;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.9) 0%, rgba(234, 88, 12, 0.32) 52%, rgba(245, 158, 11, 0) 76%);
+    animation: msSunPulse 4.4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.ry-nav-flags {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 16px;
+    padding: 0 12px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.ry-nav-pennant {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 12px solid var(--ry-fl-c, #EA580C);
+    opacity: 0.88;
+}
+
+.ry-brand-chakra {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.ry-corner-chakra {
+    width: 68px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(185, 28, 28, 0.16));
+}
+
+/* Rath Yatra Festive Messages */
+.fest-badge-pill--rathyatra {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.96), rgba(254, 243, 199, 0.94));
+    border: 1px solid rgba(185, 28, 28, 0.45);
+    color: #7C2D12;
+    box-shadow: 0 8px 20px rgba(185, 28, 28, 0.14);
+}
+
+.fest-badge-pill--rathyatra .ry-msg-mantra {
+    font-size: 11px;
+    font-weight: 800;
+    color: #B91C1C;
+}
+
+.fest-badge-pill--rathyatra .ry-msg-sub {
+    font-size: 11px;
+    color: #9A3412;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--rathyatra {
+    background: linear-gradient(90deg, rgba(254, 243, 199, 0.94), rgba(254, 226, 226, 0.9), rgba(254, 243, 199, 0.94));
+    border-top: 1px solid rgba(185, 28, 28, 0.3);
+    color: #7C2D12;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--rathyatra .ry-greet-mantra {
+    color: #B91C1C;
+    font-weight: 800;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--rathyatra .ry-greet-title {
+    font-weight: 800;
+    color: #9A3412;
+}
+
+.fest-footer-greeting--rathyatra .ry-greet-sub {
+    font-size: 12.5px;
+    color: #78350F;
+    margin-left: 8px;
+}
+
+/* Dedicated Rath Yatra Footer Scene */
+.ry-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.ry-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 205px;
+    max-height: 265px;
+}
+
+.ry-chariot-wrap {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 268px;
+    height: auto;
+    z-index: 4;
+    pointer-events: none;
+    will-change: transform;
+    animation: ryChariotProcession var(--ry-rath-dur, 28s) linear infinite;
+}
+
+@keyframes ryChariotProcession {
+    0% {
+        transform: translate3d(-280px, 0, 0);
+    }
+    100% {
+        transform: translate3d(105vw, 0, 0);
+    }
+}
+
+.ry-chariot-body {
+    position: relative;
+    width: 100%;
+    filter: drop-shadow(0 8px 14px rgba(124, 45, 18, 0.28));
+}
+
+.ry-chariot-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ry-deities-sanctum {
+    position: absolute;
+    left: 25.5%;
+    top: 43%;
+    width: 49%;
+    height: 30%;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1.5px solid #FACC15;
+    box-shadow: inset 0 0 8px rgba(250, 204, 21, 0.35);
+    z-index: 2;
+}
+
+.ry-deities-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+}
+
+.ry-wheel-spin {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: festSpinSlow var(--ry-wheel-dur, 3.4s) linear infinite;
+}
+
+.ry-flag-wave {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: msFlagFlutter 2.2s ease-in-out infinite alternate;
+}
+
+/* Preview sandbox adjustments for Rath Yatra */
+.fest-preview-sandbox .ry-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .ry-scene-svg {
+    min-height: 132px;
+    max-height: 162px;
+}
+
+.fest-preview-sandbox .ry-chariot-wrap {
+    width: 158px;
+    bottom: 4px;
+    animation-name: ryPreviewProcession;
+}
+
+@keyframes ryPreviewProcession {
+    0% { transform: translate3d(-170px, 0, 0); }
+    100% { transform: translate3d(490px, 0, 0); }
+}
+
+@media (max-width: 767.98px) {
+    .ry-scene-svg {
+        min-height: 145px;
+        max-height: 185px;
+    }
+    .ry-chariot-wrap {
+        width: 188px;
+        bottom: 4px;
+    }
+}
+
+/* Toggle modifiers on Rath Yatra Footer Scene */
+.ry-footer-scene.ry-static-rath .ry-chariot-wrap {
+    left: auto;
+    right: 8%;
+    animation: none;
+    transform: translate3d(0, 0, 0);
+}
+.ry-footer-scene.ry-no-wheel-spin .ry-wheel-spin {
+    animation: none;
+}
+.ry-footer-scene.ry-no-deities .ry-layer-deities { display: none; }
+.ry-footer-scene.ry-no-petals .ry-layer-petals { display: none; }
+.ry-footer-scene.ry-no-flags .ry-layer-flags { display: none; }
+.ry-footer-scene.ry-no-particles .ry-layer-particles { display: none; }
+.ry-footer-scene.ry-no-light .ry-layer-light { display: none; }
+
+/* =========================================================
+   RAKSHA BANDHAN CELEBRATION ENGINE STYLES
+   ========================================================= */
+:root {
+    --rb-rakhi-scale: 0.76;
+    --rb-rakhi-dur: 22s;
+    --rb-opacity: 0.44;
+}
+
+[data-fest-preset="raksha_bandhan"] .jisa-fest-stage {
+    z-index: 6;
+    pointer-events: none;
+}
+
+[data-fest-preset="raksha_bandhan"] .jisa-header {
+    position: relative;
+    z-index: 1000;
+}
+
+[data-fest-preset="raksha_bandhan"] .container,
+[data-fest-preset="raksha_bandhan"] .container-fluid {
+    position: relative;
+    z-index: 10;
+}
+
+[data-rb-rakhi-size="small"] { --rb-rakhi-scale: 0.72; }
+[data-rb-rakhi-size="medium"] { --rb-rakhi-scale: 0.92; }
+[data-rb-rakhi-size="large"] { --rb-rakhi-scale: 1.12; }
+
+[data-rb-visibility="subtle"] { --rb-opacity: 0.44; }
+[data-rb-visibility="balanced"] { --rb-opacity: 0.72; }
+
+[data-rb-rot-speed="slow"] { --rb-rakhi-dur: 22s; }
+[data-rb-rot-speed="medium"] { --rb-rakhi-dur: 14s; }
+[data-rb-rot-speed="fast"] { --rb-rakhi-dur: 7.5s; }
+
+/* Ornate Static Corner Rakhi Medallion (Optional Subtle Local Sway) */
+.rb-rakhi-float {
+    position: absolute;
+    pointer-events: none;
+    width: calc(68px * var(--rb-rakhi-scale, 0.72));
+    height: calc(50px * var(--rb-rakhi-scale, 0.72));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: var(--rb-opacity, 0.44);
+    transform: rotate(var(--rb-tilt, 0deg));
+}
+
+.rb-rakhi-float--static,
+.rb-rakhi-float--static .rb-rakhi-spin {
+    animation: none !important;
+}
+
+.rb-rakhi-float--subtle {
+    will-change: transform;
+    animation: rbRakhiSubtleSway var(--rb-fdur, 7.5s) ease-in-out var(--rb-fdel, 0s) infinite alternate;
+}
+
+@keyframes rbRakhiSubtleSway {
+    0% { transform: translate3d(-4px, 3px, 0) rotate(var(--rb-tilt, -6deg)); }
+    100% { transform: translate3d(4px, -3px, 0) rotate(calc(var(--rb-tilt, -6deg) + 4deg)); }
+}
+
+@media (max-width: 767.98px) {
+    [data-fest-preset="raksha_bandhan"] .rb-rakhi-float {
+        width: 44px;
+        height: 32px;
+        opacity: 0.38 !important;
+        animation: none !important;
+    }
+    [data-fest-preset="raksha_bandhan"] .rb-rakhi-spin {
+        animation: none !important;
+    }
+    [data-fest-preset="raksha_bandhan"] .rb-rakhi-disc {
+        width: 32px;
+        height: 32px;
+    }
+    [data-fest-preset="raksha_bandhan"] .fest-corner-deco--hero-left,
+    [data-fest-preset="raksha_bandhan"] .fest-corner-deco--hero-right {
+        display: none;
+    }
+}
+
+.rb-rakhi-cord {
+    position: absolute;
+    left: -14%;
+    right: -14%;
+    height: 4px;
+    border-radius: 99px;
+    background: repeating-linear-gradient(120deg, #B91C1C 0 6px, #FACC15 6px 10px);
+    box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25);
+}
+
+.rb-rakhi-disc {
+    position: relative;
+    width: calc(52px * var(--rb-rakhi-scale, 1));
+    height: calc(52px * var(--rb-rakhi-scale, 1));
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #FACC15;
+    box-shadow: 0 0 18px rgba(250, 204, 21, 0.56);
+    background: #FFFDF8;
+    z-index: 2;
+}
+
+.rb-rakhi-disc-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.12);
+}
+
+.rb-rakhi-spin {
+    animation: festSpinSlow var(--rb-rakhi-dur, 14s) linear infinite;
+}
+
+[data-rb-rotation="off"] .rb-rakhi-spin,
+.rb-footer-scene.rb-no-rakhi-spin .rb-rakhi-spin {
+    animation: none;
+}
+
+.rb-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.rb-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .rb-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.rb-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FACC15 48%, rgba(236, 72, 153, 0) 76%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+    animation: vpGoldFloat var(--vp-gdur, 5.2s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+.rb-heart-float {
+    position: absolute;
+    bottom: -24px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: 16px;
+    opacity: 0;
+    animation: holiBubbleRise var(--rb-hdur, 13s) ease-in var(--rb-hdel, 0s) infinite;
+}
+
+.fest-preview-sandbox .rb-heart-float {
+    animation-name: holiPreviewBubble;
+}
+
+.rb-hero-glow {
+    display: inline-block;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(236, 72, 153, 0.25) 50%, rgba(185, 28, 28, 0) 76%);
+    animation: msSunPulse 4.3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.rb-nav-ribbons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 14px;
+    padding: 0 12px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.rb-nav-pearl {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid #FACC15;
+    opacity: 0.9;
+}
+
+.rb-brand-rakhi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid #FACC15;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.rb-brand-rakhi img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.1);
+}
+
+.rb-corner-deco {
+    width: 68px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(185, 28, 28, 0.16));
+}
+
+/* Raksha Bandhan Festive Messages */
+.fest-badge-pill--rakhi {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 250, 246, 0.96), rgba(252, 231, 243, 0.94));
+    border: 1px solid rgba(185, 28, 28, 0.42);
+    color: #9D174D;
+    box-shadow: 0 8px 20px rgba(185, 28, 28, 0.12);
+}
+
+.fest-badge-pill--rakhi .rb-msg-hindi {
+    font-size: 11px;
+    font-weight: 700;
+    color: #9333EA;
+}
+
+.fest-badge-pill--rakhi .rb-msg-sub {
+    font-size: 11px;
+    color: #831843;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--rakhi {
+    background: linear-gradient(90deg, rgba(255, 237, 213, 0.94), rgba(252, 231, 243, 0.94), rgba(255, 237, 213, 0.94));
+    border-top: 1px solid rgba(236, 72, 153, 0.3);
+    color: #831843;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--rakhi .rb-greet-title {
+    font-weight: 800;
+    color: #B91C1C;
+}
+
+.fest-footer-greeting--rakhi .rb-greet-hindi {
+    font-weight: 700;
+    color: #7E22CE;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--rakhi .rb-greet-sub {
+    font-size: 12.5px;
+    color: #9D174D;
+    margin-left: 8px;
+}
+
+/* Raksha Bandhan Footer Scene & Photorealistic Siblings */
+.rb-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.rb-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 205px;
+    max-height: 265px;
+}
+
+.rb-footer-rakhi {
+    position: absolute;
+    left: 24%;
+    top: 32%;
+    width: calc(92px * var(--rb-rakhi-scale, 1));
+    height: calc(64px * var(--rb-rakhi-scale, 1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.rb-siblings-photo-wrap {
+    position: absolute;
+    right: 6%;
+    bottom: 0;
+    height: 92%;
+    aspect-ratio: 16 / 9;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.rb-siblings-photo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    animation: msRealBoyMotion 6s ease-in-out infinite alternate;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    mask-composite: intersect;
+}
+
+.rb-siblings-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+}
+
+.fest-preview-sandbox .rb-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .rb-scene-svg {
+    min-height: 132px;
+    max-height: 162px;
+}
+
+.fest-preview-sandbox .rb-siblings-photo-wrap {
+    right: 2%;
+    height: 90%;
+}
+
+.fest-preview-sandbox .rb-footer-rakhi {
+    left: 14%;
+    top: 26%;
+    transform: scale(0.76);
+}
+
+@media (max-width: 767.98px) {
+    .rb-scene-svg {
+        min-height: 145px;
+        max-height: 185px;
+    }
+    .rb-siblings-photo-wrap {
+        right: 1%;
+        height: 86%;
+    }
+    .rb-footer-rakhi {
+        left: 6%;
+        top: 24%;
+        transform: scale(0.72);
+    }
+}
+
+.rb-gift-bob {
+    animation: msBgKite1 3.6s ease-in-out infinite alternate;
+}
+
+.rb-heart-pulse {
+    animation: vpOrbPulse 3.2s ease-in-out infinite alternate;
+}
+
+/* Toggle modifiers on Raksha Bandhan Footer Scene */
+.rb-footer-scene.rb-no-siblings .rb-layer-siblings { display: none; }
+.rb-footer-scene.rb-no-thali .rb-layer-thali { display: none; }
+.rb-footer-scene.rb-no-rakhi .rb-layer-rakhi { display: none; }
+.rb-footer-scene.rb-no-petals .rb-layer-petals { display: none; }
+.rb-footer-scene.rb-no-particles .rb-layer-particles { display: none; }
+.rb-footer-scene.rb-no-gifts .rb-layer-gifts { display: none; }
+.rb-footer-scene.rb-no-ribbons .rb-layer-ribbons { display: none; }
+.rb-footer-scene.rb-no-hearts .rb-layer-hearts { display: none; }
+
+/* =========================================================
+   KRISHNA JANMASHTAMI DEVOTIONAL ENGINE STYLES
+   ========================================================= */
+:root {
+    --kj-krishna-scale: 1;
+}
+
+[data-kj-size="small"] { --kj-krishna-scale: 0.8; }
+[data-kj-size="medium"] { --kj-krishna-scale: 1; }
+[data-kj-size="large"] { --kj-krishna-scale: 1.18; }
+
+body.kj-aura-on .hero_section,
+body.kj-aura-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(14, 116, 144, 0.14), transparent 48%),
+        radial-gradient(circle at 14% 28%, rgba(250, 204, 21, 0.12), transparent 44%);
+}
+
+/* Floating Iridescent Peacock Feathers */
+.kj-feather-float {
+    position: absolute;
+    top: -48px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    filter: drop-shadow(0 6px 12px rgba(14, 116, 144, 0.24));
+    animation: vpPetalFall var(--kj-fdur, 14s) linear var(--kj-fdel, 0s) infinite;
+}
+
+.kj-feather-float svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .kj-feather-float {
+    animation-name: vpPreviewPetalFall;
+}
+
+/* Floating Butter Dollops */
+.kj-butter-float {
+    position: absolute;
+    bottom: -24px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: 16px;
+    height: 14px;
+    border-radius: 48% 52% 60% 40%;
+    background: radial-gradient(circle at 35% 32%, #FFFFFF 0%, #FFFBEB 60%, #FDE68A 100%);
+    box-shadow: 0 2px 10px rgba(250, 204, 21, 0.45);
+    opacity: 0;
+    animation: holiBubbleRise var(--kj-bdur, 13s) ease-in var(--kj-bdel, 0s) infinite;
+}
+
+.fest-preview-sandbox .kj-butter-float {
+    animation-name: holiPreviewBubble;
+}
+
+/* Soft Lotus & Marigold Petals */
+.kj-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.kj-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .kj-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+/* Golden Sparkles & Stars */
+.kj-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FACC15 52%, rgba(14, 116, 144, 0) 76%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.56);
+    animation: vpGoldFloat var(--vp-gdur, 5s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+/* Glowing Flute & Divine Blue Aura in Hero */
+.kj-hero-aura {
+    display: inline-block;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, rgba(250, 204, 21, 0.28) 46%, rgba(14, 116, 144, 0) 76%);
+    animation: msSunPulse 4.6s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.kj-hero-flute-badge {
+    width: 112px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(14, 116, 144, 0.25));
+    animation: msBgKite1 3.8s ease-in-out infinite alternate;
+}
+
+.kj-corner-matki {
+    width: 64px;
+    height: auto;
+    pointer-events: none;
+    transform-origin: top center;
+    filter: drop-shadow(0 6px 12px rgba(124, 45, 18, 0.2));
+    animation: kjMatkiSwing 4.2s ease-in-out infinite alternate;
+}
+
+.kj-corner-feather {
+    width: 58px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 12px rgba(14, 116, 144, 0.22));
+    animation: msBgKite2 4.5s ease-in-out infinite alternate;
+}
+
+.kj-nav-toran {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 14px;
+    padding: 0 14px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.kj-nav-bead {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.4px solid #FACC15;
+    opacity: 0.92;
+}
+
+.kj-brand-feather {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+/* Janmashtami Festive Messages */
+.fest-badge-pill--janmashtami {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(224, 242, 254, 0.96), rgba(254, 249, 195, 0.94));
+    border: 1px solid rgba(14, 116, 144, 0.45);
+    color: #0F172A;
+    box-shadow: 0 8px 20px rgba(14, 116, 144, 0.16);
+}
+
+.fest-badge-pill--janmashtami .kj-msg-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #0E7490;
+}
+
+.fest-badge-pill--janmashtami .kj-msg-hindi {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1D4ED8;
+}
+
+.fest-badge-pill--janmashtami .kj-msg-sub {
+    font-size: 11px;
+    color: #334155;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--janmashtami {
+    background: linear-gradient(90deg, rgba(224, 242, 254, 0.95), rgba(254, 249, 195, 0.94), rgba(209, 250, 229, 0.94));
+    border-top: 1px solid rgba(14, 116, 144, 0.34);
+    color: #0F172A;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--janmashtami .kj-greet-badge {
+    font-weight: 800;
+    color: #0E7490;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--janmashtami .kj-greet-title {
+    font-weight: 800;
+    color: #1E3A8A;
+}
+
+.fest-footer-greeting--janmashtami .kj-greet-hindi {
+    font-weight: 700;
+    color: #047857;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--janmashtami .kj-greet-sub {
+    font-size: 12.5px;
+    color: #334155;
+    margin-left: 8px;
+}
+
+/* Dedicated Krishna Janmashtami Footer Scene */
+.kj-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.kj-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 215px;
+    max-height: 275px;
+}
+
+.kj-krishna-wrap {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    height: calc(96% * var(--kj-krishna-scale, 1));
+    aspect-ratio: 16 / 9;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.kj-krishna-aura {
+    position: absolute;
+    inset: 6% 8% 4% 24%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.56) 0%, rgba(250, 204, 21, 0.25) 48%, rgba(14, 116, 144, 0) 76%);
+    animation: msSunPulse 4.6s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+.kj-krishna-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    animation: msRealBoyMotion 6s ease-in-out infinite alternate;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 22%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 22%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    mask-composite: intersect;
+}
+
+.kj-krishna-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 64% 38%;
+}
+
+.kj-matki-swing {
+    transform-origin: 0 0;
+    animation: kjMatkiSwing 4s ease-in-out infinite alternate;
+}
+
+@keyframes kjMatkiSwing {
+    0% { transform: rotate(-4deg); }
+    100% { transform: rotate(4deg); }
+}
+
+.kj-flute-float {
+    animation: msBgKite1 3.6s ease-in-out infinite alternate;
+}
+
+.kj-feather-sway {
+    animation: msFlagFlutter 3.2s ease-in-out infinite alternate;
+}
+
+.kj-butter-bob {
+    animation: vpOrbPulse 3.4s ease-in-out infinite alternate;
+}
+
+.fest-preview-sandbox .kj-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .kj-scene-svg {
+    min-height: 136px;
+    max-height: 168px;
+}
+
+.fest-preview-sandbox .kj-krishna-wrap {
+    right: 1%;
+    height: calc(92% * var(--kj-krishna-scale, 1));
+}
+
+@media (max-width: 767.98px) {
+    .kj-scene-svg {
+        min-height: 150px;
+        max-height: 192px;
+    }
+    .kj-krishna-wrap {
+        right: 0;
+        height: calc(88% * var(--kj-krishna-scale, 1));
+    }
+}
+
+/* Toggle modifiers on Krishna Janmashtami Footer Scene */
+.kj-footer-scene.kj-no-krishna .kj-layer-krishna { display: none; }
+.kj-footer-scene.kj-no-feathers .kj-layer-feathers { display: none; }
+.kj-footer-scene.kj-no-flute .kj-layer-flute { display: none; }
+.kj-footer-scene.kj-no-matki .kj-layer-matki { display: none; }
+.kj-footer-scene.kj-no-butter .kj-layer-butter { display: none; }
+.kj-footer-scene.kj-no-petals .kj-layer-petals { display: none; }
+.kj-footer-scene.kj-no-particles .kj-layer-particles { display: none; }
+.kj-footer-scene.kj-no-aura .kj-layer-aura { display: none; }
+
+/* =========================================================
+   GANESH CHATURTHI DEVOTIONAL ENGINE STYLES
+   ========================================================= */
+:root {
+    --gc-ganesha-scale: 1;
+}
+
+[data-gc-size="small"] { --gc-ganesha-scale: 0.8; }
+[data-gc-size="medium"] { --gc-ganesha-scale: 1; }
+[data-gc-size="large"] { --gc-ganesha-scale: 1.18; }
+
+body.gc-light-on .hero_section,
+body.gc-light-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(234, 88, 12, 0.14), transparent 48%),
+        radial-gradient(circle at 14% 28%, rgba(250, 204, 21, 0.16), transparent 44%);
+}
+
+/* Floating Saffron, Pink & White Flower Petals */
+.gc-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.gc-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .gc-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+/* Floating Marigold Blooms */
+.gc-marigold-float {
+    position: absolute;
+    top: -42px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    filter: drop-shadow(0 5px 10px rgba(234, 88, 12, 0.24));
+    animation: vpPetalFall var(--gc-mdur, 14s) linear var(--gc-mdel, 0s) infinite;
+}
+
+.fest-preview-sandbox .gc-marigold-float {
+    animation-name: vpPreviewPetalFall;
+}
+
+/* Small Floating Modaks */
+.gc-modak-float {
+    position: absolute;
+    bottom: -28px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: 22px;
+    opacity: 0;
+    animation: holiBubbleRise var(--gc-kdur, 13s) ease-in var(--gc-kdel, 0s) infinite;
+}
+
+.fest-preview-sandbox .gc-modak-float {
+    animation-name: holiPreviewBubble;
+}
+
+/* Golden Sparkles */
+.gc-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FACC15 52%, rgba(234, 88, 12, 0) 76%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.56);
+    animation: vpGoldFloat var(--vp-gdur, 5s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+/* Soft Divine Light Rays */
+.gc-hero-rays {
+    display: inline-block;
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.88) 0%, rgba(234, 88, 12, 0.28) 52%, rgba(234, 88, 12, 0) 76%);
+    animation: msSunPulse 4.4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.gc-nav-toran {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 14px;
+    padding: 0 14px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.gc-nav-marigold {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: 1.5px solid #FACC15;
+    opacity: 0.92;
+}
+
+.gc-brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.gc-corner-deco {
+    width: 66px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(185, 28, 28, 0.16));
+}
+
+/* Ganesh Chaturthi Festive Messages */
+.fest-badge-pill--ganesha {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.96), rgba(255, 237, 213, 0.94));
+    border: 1px solid rgba(234, 88, 12, 0.45);
+    color: #7C2D12;
+    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.14);
+}
+
+.fest-badge-pill--ganesha .gc-msg-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #B91C1C;
+}
+
+.fest-badge-pill--ganesha .gc-msg-sub {
+    font-size: 11px;
+    color: #9A3412;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--ganesha {
+    background: linear-gradient(90deg, rgba(255, 237, 213, 0.95), rgba(252, 231, 243, 0.92), rgba(254, 243, 199, 0.95));
+    border-top: 1px solid rgba(234, 88, 12, 0.34);
+    color: #7C2D12;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--ganesha .gc-greet-badge {
+    font-weight: 800;
+    color: #B91C1C;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--ganesha .gc-greet-title {
+    font-weight: 800;
+    color: #EA580C;
+}
+
+.fest-footer-greeting--ganesha .gc-greet-sub {
+    font-size: 12.5px;
+    color: #78350F;
+    margin-left: 8px;
+}
+
+/* Dedicated Ganesh Chaturthi Mandap Footer Scene */
+.gc-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.gc-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 215px;
+    max-height: 275px;
+}
+
+.gc-ganesha-wrap {
+    position: absolute;
+    right: 4%;
+    bottom: 0;
+    height: calc(96% * var(--gc-ganesha-scale, 1));
+    aspect-ratio: 16 / 9;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.gc-ganesha-aura {
+    position: absolute;
+    inset: 4% 6% 4% 26%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.65) 0%, rgba(234, 88, 12, 0.25) 48%, rgba(234, 88, 12, 0) 76%);
+    animation: msSunPulse 4.5s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+.gc-ganesha-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    animation: msRealBoyMotion 6s ease-in-out infinite alternate;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 22%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 22%, #000 88%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    mask-composite: intersect;
+}
+
+.gc-ganesha-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 34%;
+}
+
+.gc-marigold-bob {
+    animation: msBgKite1 3.8s ease-in-out infinite alternate;
+}
+
+.gc-rangoli-pulse {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: vpOrbPulse 4s ease-in-out infinite alternate;
+}
+
+.gc-mushak-bob {
+    animation: msBgKite2 3.2s ease-in-out infinite alternate;
+}
+
+.fest-preview-sandbox .gc-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .gc-scene-svg {
+    min-height: 136px;
+    max-height: 168px;
+}
+
+.fest-preview-sandbox .gc-ganesha-wrap {
+    right: 1%;
+    height: calc(92% * var(--gc-ganesha-scale, 1));
+}
+
+@media (max-width: 767.98px) {
+    .gc-scene-svg {
+        min-height: 150px;
+        max-height: 192px;
+    }
+    .gc-ganesha-wrap {
+        right: 0;
+        height: calc(88% * var(--gc-ganesha-scale, 1));
+    }
+}
+
+/* Toggle modifiers on Ganesh Chaturthi Footer Scene */
+.gc-footer-scene.gc-no-ganesha .gc-layer-ganesha { display: none; }
+.gc-footer-scene.gc-no-petals .gc-layer-petals { display: none; }
+.gc-footer-scene.gc-no-marigold .gc-layer-marigold { display: none; }
+.gc-footer-scene.gc-no-particles .gc-layer-particles { display: none; }
+.gc-footer-scene.gc-no-light .gc-layer-light { display: none; }
+.gc-footer-scene.gc-no-diya .gc-layer-diya { display: none; }
+.gc-footer-scene.gc-no-rangoli .gc-layer-rangoli { display: none; }
+.gc-footer-scene.gc-no-modak .gc-layer-modak { display: none; }
+.gc-footer-scene.gc-no-mushak .gc-layer-mushak { display: none; }
+
+/* =========================================================
+   NAVRATRI GARBA & DANDIYA ENGINE STYLES
+   ========================================================= */
+:root {
+    --nv-dandiya-dur: 1.6s;
+    --nv-move-amp: 8px;
+}
+
+[data-nv-dandiya-speed="slow"] { --nv-dandiya-dur: 2.4s; }
+[data-nv-dandiya-speed="medium"] { --nv-dandiya-dur: 1.6s; }
+[data-nv-dandiya-speed="fast"] { --nv-dandiya-dur: 0.95s; }
+
+[data-nv-move="low"] { --nv-move-amp: 4px; }
+[data-nv-move="medium"] { --nv-move-amp: 8px; }
+[data-nv-move="high"] { --nv-move-amp: 13px; }
+
+body.nv-lights-on .hero_section,
+body.nv-lights-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(219, 39, 119, 0.14), transparent 46%),
+        radial-gradient(circle at 14% 26%, rgba(109, 40, 217, 0.12), transparent 44%);
+}
+
+[data-nv-light="high"] body.nv-lights-on .hero_section {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(219, 39, 119, 0.22), transparent 46%),
+        radial-gradient(circle at 14% 26%, rgba(250, 204, 21, 0.2), transparent 44%);
+}
+
+/* Floating Garba Dancer Silhouettes / Medallions (Synced to Dancer Count) */
+.nv-garba-orb {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: 34px;
+    opacity: 0;
+    filter: drop-shadow(0 6px 12px rgba(219, 39, 119, 0.28));
+    animation: nvGarbaOrbit var(--nv-gdur, 14s) ease-in-out var(--nv-gdel, 0s) infinite;
+}
+
+@keyframes nvGarbaOrbit {
+    0% { transform: translate3d(-32px, 14px, 0) scale(0.92); opacity: 0; }
+    16% { opacity: 0.9; }
+    50% { transform: translate3d(26px, calc(-1 * var(--nv-move-amp, 8px) * 1.8), 0) scale(1.04); opacity: 0.92; }
+    84% { opacity: 0.88; }
+    100% { transform: translate3d(62px, -28px, 0) scale(0.94); opacity: 0; }
+}
+
+/* Crossed Animated Dandiya Pair Overlay */
+.nv-dandiya-pair {
+    position: absolute;
+    pointer-events: none;
+    width: 66px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+}
+
+.nv-dandiya-stick-l {
+    transform-origin: bottom right;
+    animation: nvStickClackL var(--nv-dandiya-dur, 1.6s) ease-in-out infinite alternate;
+}
+
+.nv-dandiya-stick-r {
+    transform-origin: bottom left;
+    animation: nvStickClackR var(--nv-dandiya-dur, 1.6s) ease-in-out infinite alternate;
+}
+
+@keyframes nvStickClackL {
+    0% { transform: rotate(-28deg); }
+    100% { transform: rotate(8deg); }
+}
+
+@keyframes nvStickClackR {
+    0% { transform: rotate(28deg); }
+    100% { transform: rotate(-8deg); }
+}
+
+/* Navratri Floating Petals, Lanterns, Sparkles & Toran */
+.nv-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.nv-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .nv-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.nv-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FACC15 48%, rgba(219, 39, 119, 0) 76%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.56);
+    animation: vpGoldFloat var(--vp-gdur, 4.8s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+.nv-hero-lights {
+    display: inline-block;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(219, 39, 119, 0.28) 52%, rgba(109, 40, 217, 0) 76%);
+    animation: msSunPulse 4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.nv-nav-lights {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 15px;
+    padding: 0 12px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.nv-nav-bulb {
+    width: 8.5px;
+    height: 8.5px;
+    border-radius: 50%;
+    box-shadow: 0 0 7px currentColor;
+    animation: vpOrbPulse 2.4s ease-in-out infinite alternate;
+}
+
+.nv-brand-dandiya {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.nv-corner-deco {
+    width: 72px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(185, 28, 28, 0.18));
+}
+
+/* Navratri Festive Messages */
+.fest-badge-pill--navratri {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(253, 242, 248, 0.96), rgba(237, 233, 254, 0.94));
+    border: 1px solid rgba(219, 39, 119, 0.45);
+    color: #831843;
+    box-shadow: 0 8px 20px rgba(109, 40, 217, 0.14);
+}
+
+.fest-badge-pill--navratri .nv-msg-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #B91C1C;
+}
+
+.fest-badge-pill--navratri .nv-msg-guj {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6D28D9;
+}
+
+.fest-badge-pill--navratri .nv-msg-sub {
+    font-size: 11px;
+    color: #9D174D;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--navratri {
+    background: linear-gradient(90deg, rgba(252, 231, 243, 0.95), rgba(254, 243, 199, 0.94), rgba(237, 233, 254, 0.95));
+    border-top: 1px solid rgba(219, 39, 119, 0.34);
+    color: #831843;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--navratri .nv-greet-badge {
+    font-weight: 800;
+    color: #B91C1C;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--navratri .nv-greet-title {
+    font-weight: 800;
+    color: #DB2777;
+}
+
+.fest-footer-greeting--navratri .nv-greet-guj {
+    font-weight: 700;
+    color: #6D28D9;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--navratri .nv-greet-sub {
+    font-size: 12.5px;
+    color: #9D174D;
+    margin-left: 8px;
+}
+
+/* Dedicated Navratri Garba Footer Scene */
+.nv-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.nv-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 215px;
+    max-height: 275px;
+}
+
+.nv-mataji-medallion {
+    position: absolute;
+    left: 16%;
+    top: 22%;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid #FACC15;
+    box-shadow: 0 0 22px rgba(250, 204, 21, 0.65);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.nv-mataji-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+}
+
+.nv-garba-wrap {
+    position: absolute;
+    right: 3%;
+    bottom: 0;
+    height: 94%;
+    aspect-ratio: 16 / 9;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.nv-garba-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    animation: nvGarbaSway 4.8s ease-in-out infinite alternate;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 18%, #000 86%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%);
+    mask-composite: intersect;
+}
+
+@keyframes nvGarbaSway {
+    0% { transform: translate3d(calc(-1 * var(--nv-move-amp, 8px)), 0, 0) scale(1); }
+    100% { transform: translate3d(var(--nv-move-amp, 8px), -3px, 0) scale(1.015); }
+}
+
+.nv-garba-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+}
+
+.nv-dandiya-left {
+    transform-origin: 0 0;
+    animation: nvStickClackL var(--nv-dandiya-dur, 1.6s) ease-in-out infinite alternate;
+}
+
+.nv-dandiya-right {
+    transform-origin: 0 0;
+    animation: nvStickClackR var(--nv-dandiya-dur, 1.6s) ease-in-out infinite alternate;
+}
+
+.nv-dandiya-spark {
+    animation: vpOrbPulse var(--nv-dandiya-dur, 1.6s) ease-in-out infinite alternate;
+}
+
+.nv-lantern-bob {
+    animation: msBgKite2 3.8s ease-in-out infinite alternate;
+}
+
+.nv-light-twinkle {
+    animation: vpOrbPulse 2.4s ease-in-out infinite alternate;
+}
+
+.fest-preview-sandbox .nv-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .nv-scene-svg {
+    min-height: 136px;
+    max-height: 168px;
+}
+
+.fest-preview-sandbox .nv-garba-wrap {
+    right: 1%;
+    height: 92%;
+}
+
+.fest-preview-sandbox .nv-mataji-medallion {
+    left: 10%;
+    top: 18%;
+    width: 48px;
+    height: 48px;
+}
+
+@media (max-width: 767.98px) {
+    .nv-scene-svg {
+        min-height: 150px;
+        max-height: 192px;
+    }
+    .nv-garba-wrap {
+        right: 0;
+        height: 86%;
+    }
+    .nv-mataji-medallion {
+        left: 5%;
+        top: 16%;
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* Toggle modifiers on Navratri Footer Scene */
+.nv-footer-scene.nv-no-garba .nv-layer-garba { display: none; }
+.nv-footer-scene.nv-no-dandiya .nv-layer-dandiya { display: none; }
+.nv-footer-scene.nv-no-mataji .nv-layer-mataji { display: none; }
+.nv-footer-scene.nv-no-lights .nv-layer-lights { display: none; }
+.nv-footer-scene.nv-no-petals .nv-layer-petals { display: none; }
+.nv-footer-scene.nv-no-particles .nv-layer-particles { display: none; }
+.nv-footer-scene.nv-no-diyas .nv-layer-diyas { display: none; }
+.nv-footer-scene.nv-no-patterns .nv-layer-patterns { display: none; }
+
+/* =========================================================
+   DUSSEHRA (VIJAYADASHAMI) DEVOTIONAL ENGINE STYLES
+   ========================================================= */
+:root {
+    --ds-ravan-scale: 1;
+    --ds-dahan-dur: 14s;
+    --ds-dahan-iter: infinite;
+    --ds-fire-op: 0.72;
+    --ds-fw-dur: 3.4s;
+}
+
+[data-ds-ravan-size="small"] { --ds-ravan-scale: 0.78; }
+[data-ds-ravan-size="medium"] { --ds-ravan-scale: 1; }
+[data-ds-ravan-size="large"] { --ds-ravan-scale: 1.18; }
+
+[data-ds-fire="low"] { --ds-fire-op: 0.36; }
+[data-ds-fire="medium"] { --ds-fire-op: 0.72; }
+[data-ds-fire="high"] { --ds-fire-op: 0.98; }
+
+[data-ds-fw="low"] { --ds-fw-dur: 5.2s; }
+[data-ds-fw="medium"] { --ds-fw-dur: 3.4s; }
+[data-ds-fw="high"] { --ds-fw-dur: 2s; }
+
+[data-ds-play="once"] { --ds-dahan-iter: 1; }
+[data-ds-play="loop"] { --ds-dahan-iter: infinite; }
+
+body.ds-glow-on .hero_section,
+body.ds-glow-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(234, 88, 12, 0.16), transparent 48%),
+        radial-gradient(circle at 14% 28%, rgba(250, 204, 21, 0.16), transparent 44%);
+}
+
+/* Marigold Petals, Golden Sparks, Fireworks, Torans */
+.ds-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.ds-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .ds-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.ds-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FACC15 52%, rgba(234, 88, 12, 0) 76%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.56);
+    animation: vpGoldFloat var(--vp-gdur, 4.8s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+.ds-spark-orb {
+    position: absolute;
+    bottom: -24px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FEF08A 0%, #EA580C 60%, transparent 100%);
+    box-shadow: 0 0 10px rgba(234, 88, 12, 0.65);
+    opacity: 0;
+    animation: holiBubbleRise var(--ds-sdur, 11s) ease-in var(--ds-sdel, 0s) infinite;
+}
+
+.fest-preview-sandbox .ds-spark-orb {
+    animation-name: holiPreviewBubble;
+}
+
+.ds-firework-stage {
+    position: absolute;
+    pointer-events: none;
+    width: 44px;
+    opacity: 0;
+    animation: dsFireworkPop var(--ds-fw-dur, 3.4s) ease-out var(--ds-fwdel, 0s) var(--ds-dahan-iter, infinite);
+}
+
+@keyframes dsFireworkPop {
+    0% { transform: scale(0.35); opacity: 0; }
+    25% { opacity: 0.92; }
+    70% { transform: scale(1.18); opacity: 0.75; }
+    100% { transform: scale(1.38); opacity: 0; }
+}
+
+.ds-hero-rays {
+    display: inline-block;
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.88) 0%, rgba(234, 88, 12, 0.3) 52%, rgba(153, 27, 27, 0) 76%);
+    animation: msSunPulse 4.4s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.ds-nav-flags {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    height: 15px;
+    padding: 0 12px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.ds-nav-pennant {
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 12px solid var(--ds-fc, #EA580C);
+    opacity: 0.9;
+}
+
+.ds-brand-dhanush {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.ds-corner-deco {
+    width: 68px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(153, 27, 27, 0.2));
+}
+
+/* Dussehra Festive Messages */
+.fest-badge-pill--dussehra {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.96), rgba(255, 237, 213, 0.94));
+    border: 1px solid rgba(153, 27, 27, 0.45);
+    color: #7C2D12;
+    box-shadow: 0 8px 20px rgba(153, 27, 27, 0.14);
+}
+
+.fest-badge-pill--dussehra .ds-msg-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #991B1B;
+}
+
+.fest-badge-pill--dussehra .ds-msg-guj {
+    font-size: 11px;
+    font-weight: 700;
+    color: #B45309;
+}
+
+.fest-badge-pill--dussehra .ds-msg-sub {
+    font-size: 11px;
+    color: #78350F;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--dussehra {
+    background: linear-gradient(90deg, rgba(254, 243, 199, 0.95), rgba(254, 215, 170, 0.94), rgba(254, 243, 199, 0.95));
+    border-top: 1px solid rgba(153, 27, 27, 0.34);
+    color: #7C2D12;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--dussehra .ds-greet-badge {
+    font-weight: 800;
+    color: #991B1B;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--dussehra .ds-greet-title {
+    font-weight: 800;
+    color: #EA580C;
+}
+
+.fest-footer-greeting--dussehra .ds-greet-guj {
+    font-weight: 700;
+    color: #78350F;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--dussehra .ds-greet-sub {
+    font-size: 12.5px;
+    color: #7C2D12;
+    margin-left: 8px;
+}
+
+/* Dedicated Dussehra Sunset, Ravan Effigy & Ravan Dahan Footer Scene */
+.ds-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.ds-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 215px;
+    max-height: 275px;
+}
+
+.ds-ravan-wrap {
+    position: absolute;
+    right: 7%;
+    bottom: 2px;
+    width: calc(210px * var(--ds-ravan-scale, 1));
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.ds-ravan-svg {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 16px rgba(69, 26, 3, 0.32));
+}
+
+.ds-dahan-flame-halo {
+    position: absolute;
+    inset: -12% -12% -6% -12%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: dsDahanIllumination var(--ds-dahan-dur, 14s) ease-in-out var(--ds-dahan-iter, infinite);
+}
+
+@keyframes dsDahanIllumination {
+    0%, 15% { opacity: 0.14; transform: scale(0.92); }
+    45%, 70% { opacity: var(--ds-fire-op, 0.72); transform: scale(1.06); }
+    100% { opacity: 0.18; transform: scale(0.95); }
+}
+
+.ds-dahan-aura {
+    animation: dsDahanIllumination var(--ds-dahan-dur, 14s) ease-in-out var(--ds-dahan-iter, infinite);
+}
+
+.ds-flame-tongue-1 {
+    transform-origin: center bottom;
+    animation: msFlagFlutter 1.4s ease-in-out infinite alternate;
+}
+
+.ds-flame-tongue-2 {
+    transform-origin: center bottom;
+    animation: msFlagFlutter 1.1s ease-in-out 0.2s infinite alternate;
+}
+
+.ds-flag-wave {
+    transform-origin: left center;
+    animation: msFlagFlutter 2.2s ease-in-out infinite alternate;
+}
+
+.ds-dhanush-glow {
+    animation: vpOrbPulse 3.4s ease-in-out infinite alternate;
+}
+
+.ds-fw-burst {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: dsFireworkPop var(--ds-fw-dur, 3.4s) ease-out var(--ds-dahan-iter, infinite);
+}
+
+.ds-fw-2 { animation-delay: 0.9s; }
+.ds-fw-3 { animation-delay: 1.8s; }
+
+.ds-spark-rise {
+    animation: vpOrbPulse 2.4s ease-in-out infinite alternate;
+}
+
+.fest-preview-sandbox .ds-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .ds-scene-svg {
+    min-height: 136px;
+    max-height: 168px;
+}
+
+.fest-preview-sandbox .ds-ravan-wrap {
+    right: 4%;
+    width: calc(132px * var(--ds-ravan-scale, 1));
+}
+
+@media (max-width: 767.98px) {
+    .ds-scene-svg {
+        min-height: 150px;
+        max-height: 192px;
+    }
+    .ds-ravan-wrap {
+        right: 3%;
+        width: calc(138px * var(--ds-ravan-scale, 1));
+    }
+}
+
+/* Toggle modifiers on Dussehra Footer Scene */
+.ds-footer-scene.ds-no-ravan .ds-layer-ravan { display: none; }
+.ds-footer-scene.ds-no-tenheads .ds-layer-tenheads { display: none; }
+.ds-footer-scene.ds-no-dahan .ds-layer-dahan { display: none; }
+.ds-footer-scene.ds-no-sparks .ds-layer-sparks { display: none; }
+.ds-footer-scene.ds-no-fireworks .ds-layer-fireworks { display: none; }
+.ds-footer-scene.ds-no-petals .ds-layer-petals { display: none; }
+.ds-footer-scene.ds-no-flags .ds-layer-flags { display: none; }
+.ds-footer-scene.ds-no-diyas .ds-layer-diyas { display: none; }
+.ds-footer-scene.ds-no-particles .ds-layer-particles { display: none; }
+
+/* =========================================================
+   DIWALI FESTIVAL OF LIGHTS ENGINE STYLES
+   ========================================================= */
+:root {
+    --dw-rangoli-scale: 1;
+    --dw-fw-dur: 3.6s;
+}
+
+[data-dw-rangoli-size="small"] { --dw-rangoli-scale: 0.74; }
+[data-dw-rangoli-size="medium"] { --dw-rangoli-scale: 1; }
+[data-dw-rangoli-size="large"] { --dw-rangoli-scale: 1.24; }
+
+[data-dw-fw="low"] { --dw-fw-dur: 5.5s; }
+[data-dw-fw="medium"] { --dw-fw-dur: 3.6s; }
+[data-dw-fw="high"] { --dw-fw-dur: 2.1s; }
+
+body.dw-light-on .hero_section,
+body.dw-light-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.18), transparent 48%),
+        radial-gradient(circle at 14% 28%, rgba(234, 88, 12, 0.14), transparent 44%);
+}
+
+[data-dw-light="high"] body.dw-light-on .hero_section {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.28), transparent 48%),
+        radial-gradient(circle at 14% 28%, rgba(234, 88, 12, 0.22), transparent 44%);
+}
+
+/* Floating Traditional Clay Diyas */
+.dw-diya-float {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.62));
+    animation: msBgKite1 var(--dw-ddur, 14s) ease-in-out var(--dw-ddel, 0s) infinite alternate;
+    opacity: 0.92;
+}
+
+.dw-flame-pulse {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: msFlagFlutter 1.3s ease-in-out infinite alternate;
+}
+
+[data-dw-flame="off"] .dw-flame-pulse {
+    animation: none;
+}
+
+/* Fireworks Stage Bursts */
+.dw-fw-stage {
+    position: absolute;
+    pointer-events: none;
+    width: 48px;
+    opacity: 0;
+    animation: dsFireworkPop var(--dw-fw-dur, 3.6s) ease-out var(--dw-fwdel, 0s) infinite;
+}
+
+/* Petals & Golden Particles */
+.dw-petal {
+    position: absolute;
+    top: -32px;
+    pointer-events: none;
+    will-change: transform, opacity;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.dw-petal svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fest-preview-sandbox .dw-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.dw-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFBEB 0%, #FACC15 52%, rgba(234, 88, 12, 0) 76%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.56);
+    animation: vpGoldFloat var(--vp-gdur, 4.8s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+/* Hero & Nav Decorations */
+.dw-hero-rays {
+    display: inline-block;
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(254, 240, 138, 0.9) 0%, rgba(234, 88, 12, 0.28) 52%, rgba(136, 19, 55, 0) 76%);
+    animation: msSunPulse 4.2s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.dw-nav-fairy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 15px;
+    padding: 0 12px;
+    pointer-events: none;
+    box-sizing: border-box;
+}
+
+.dw-fairy-bulb {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+    animation: vpOrbPulse 2.2s ease-in-out infinite alternate;
+}
+
+.dw-brand-diya {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.dw-corner-deco {
+    width: 72px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 12px rgba(136, 19, 55, 0.2));
+}
+
+/* Diwali Festive Messages */
+.fest-badge-pill--diwali {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 251, 235, 0.97), rgba(254, 243, 199, 0.95));
+    border: 1px solid rgba(217, 119, 6, 0.48);
+    color: #451A03;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.16);
+}
+
+.fest-badge-pill--diwali .dw-msg-badge {
+    font-size: 11px;
+    font-weight: 800;
+    color: #B91C1C;
+}
+
+.fest-badge-pill--diwali .dw-msg-guj {
+    font-size: 11px;
+    font-weight: 700;
+    color: #9A3412;
+}
+
+.fest-badge-pill--diwali .dw-msg-sub {
+    font-size: 11px;
+    color: #78350F;
+    font-weight: 500;
+}
+
+.fest-footer-greeting--diwali {
+    background: linear-gradient(90deg, rgba(254, 243, 199, 0.95), rgba(255, 237, 213, 0.94), rgba(254, 243, 199, 0.95));
+    border-top: 1px solid rgba(217, 119, 6, 0.36);
+    color: #451A03;
+    padding: 13px 16px;
+}
+
+.fest-footer-greeting--diwali .dw-greet-badge {
+    font-weight: 800;
+    color: #B91C1C;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--diwali .dw-greet-title {
+    font-weight: 800;
+    color: #D97706;
+}
+
+.fest-footer-greeting--diwali .dw-greet-guj {
+    font-weight: 700;
+    color: #881337;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--diwali .dw-greet-sub {
+    font-size: 12.5px;
+    color: #78350F;
+    margin-left: 8px;
+}
+
+/* Dedicated Diwali Entrance Courtyard Footer Scene */
+.dw-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.dw-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 215px;
+    max-height: 275px;
+}
+
+.dw-rangoli-wrap {
+    transform-origin: center center;
+    transform: scale(var(--dw-rangoli-scale, 1));
+}
+
+.dw-rangoli-pulse {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: vpOrbPulse 4s ease-in-out infinite alternate;
+}
+
+.dw-lantern-sway {
+    transform-origin: 0 -40px;
+    animation: kjMatkiSwing 4.2s ease-in-out infinite alternate;
+}
+
+.dw-fairy-twinkle {
+    animation: vpOrbPulse 2.2s ease-in-out infinite alternate;
+}
+
+.dw-fw-burst {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: dsFireworkPop var(--dw-fw-dur, 3.6s) ease-out infinite;
+}
+
+.dw-fw-2 { animation-delay: 1.1s; }
+.dw-fw-3 { animation-delay: 2.2s; }
+
+.fest-preview-sandbox .dw-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .dw-scene-svg {
+    min-height: 136px;
+    max-height: 168px;
+}
+
+@media (max-width: 767.98px) {
+    .dw-scene-svg {
+        min-height: 150px;
+        max-height: 192px;
+    }
+}
+
+/* Toggle modifiers on Diwali Footer Scene */
+.dw-footer-scene.dw-no-diyas .dw-layer-diyas { display: none; }
+.dw-footer-scene.dw-no-fireworks .dw-layer-fireworks { display: none; }
+.dw-footer-scene.dw-no-particles .dw-layer-particles { display: none; }
+.dw-footer-scene.dw-no-petals .dw-layer-petals { display: none; }
+.dw-footer-scene.dw-no-rangoli .dw-layer-rangoli { display: none; }
+.dw-footer-scene.dw-no-lanterns .dw-layer-lanterns { display: none; }
+.dw-footer-scene.dw-no-fairy .dw-layer-fairy { display: none; }
+.dw-footer-scene.dw-no-toran .dw-layer-toran { display: none; }
+
+/* =========================================================
+   BHAI DOOJ SIBLING LOVE, TILAK & PUJA THALI ENGINE STYLES
+   ========================================================= */
+:root {
+    --bd-thali-scale: 1;
+    --bd-scene-scale: 1;
+    --bd-particle-op: 0.78;
+}
+
+[data-bd-thali-size="small"] { --bd-thali-scale: 0.8; }
+[data-bd-thali-size="medium"] { --bd-thali-scale: 1; }
+[data-bd-thali-size="large"] { --bd-thali-scale: 1.18; }
+
+[data-bd-scene-size="small"] { --bd-scene-scale: 0.82; }
+[data-bd-scene-size="medium"] { --bd-scene-scale: 1; }
+[data-bd-scene-size="large"] { --bd-scene-scale: 1.16; }
+
+[data-bd-particle="low"] { --bd-particle-op: 0.48; }
+[data-bd-particle="medium"] { --bd-particle-op: 0.78; }
+[data-bd-particle="high"] { --bd-particle-op: 0.96; }
+
+body.bd-light-on .hero_section,
+body.bd-light-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(185, 28, 28, 0.14), transparent 48%),
+        radial-gradient(circle at 14% 28%, rgba(250, 204, 21, 0.16), transparent 44%),
+        radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.10), transparent 52%);
+}
+
+/* Navbar Silk Ribbons & Tilak Brand Emblem */
+.bd-nav-ribbons {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    height: 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.bd-ribbon-node {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    box-shadow: 0 0 8px currentColor;
+    animation: vpOrbPulse 2.4s ease-in-out infinite alternate;
+}
+
+.bd-brand-tilak {
+    display: inline-flex;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.bd-brand-tilak svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Stage Overlay Elements */
+.bd-tilak-float,
+.bd-diya-float,
+.bd-gift-float,
+.bd-heart-float,
+.bd-petal,
+.bd-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.bd-tilak-float {
+    animation: vpOrbPulse var(--bd-tdur, 4.6s) ease-in-out var(--bd-tdel, 0s) infinite alternate;
+    filter: drop-shadow(0 4px 10px rgba(185, 28, 28, 0.28));
+}
+
+.bd-diya-float {
+    animation: msBgKite1 var(--bd-ddur, 11s) ease-in-out var(--bd-ddel, 0s) infinite alternate;
+    filter: drop-shadow(0 4px 10px rgba(234, 88, 12, 0.36));
+}
+
+.bd-gift-float {
+    animation: msFlagFlutter var(--bd-gdur, 5.2s) ease-in-out var(--bd-gdel, 0s) infinite alternate;
+    filter: drop-shadow(0 4px 10px rgba(185, 28, 28, 0.24));
+}
+
+.bd-heart-float {
+    animation: rbHeartFloat var(--bd-hdur, 6.2s) ease-in-out var(--bd-hdel, 0s) infinite;
+}
+
+@keyframes rbHeartFloat {
+    0% { transform: translateY(0) scale(0.88); opacity: 0.25; }
+    50% { transform: translateY(-22px) scale(1.08); opacity: 0.78; }
+    100% { transform: translateY(-42px) scale(0.92); opacity: 0.15; }
+}
+
+.bd-petal {
+    top: -32px;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.fest-preview-sandbox .bd-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.bd-gold-particle {
+    border-radius: 999px;
+    background: radial-gradient(circle, #FEF08A 0%, #FACC15 55%, rgba(250, 204, 21, 0) 100%);
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+    opacity: var(--bd-particle-op, 0.78);
+    animation: vpOrbPulse var(--vp-gdur, 4.4s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+.bd-hero-rays {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 22% 30%, rgba(250, 204, 21, 0.24), transparent 52%),
+        radial-gradient(circle at 78% 36%, rgba(185, 28, 28, 0.16), transparent 50%);
+}
+
+.bd-corner-deco {
+    width: calc(70px * var(--bd-thali-scale, 1));
+    height: calc(70px * var(--bd-thali-scale, 1));
+    filter: drop-shadow(0 6px 14px rgba(159, 18, 57, 0.28));
+}
+
+/* Editable Bhai Dooj Hero & Footer Greetings */
+.fest-badge-pill--bhaidooj {
+    background: linear-gradient(135deg, rgba(159, 18, 57, 0.94), rgba(185, 28, 28, 0.94));
+    border: 1.5px solid #FACC15;
+    color: #FFFBEB;
+    box-shadow: 0 8px 24px rgba(159, 18, 57, 0.34);
+    flex-wrap: wrap;
+    row-gap: 3px;
+}
+
+.fest-badge-pill--bhaidooj .bd-msg-badge {
+    font-weight: 800;
+    color: #FEF08A;
+    margin-right: 4px;
+}
+
+.fest-badge-pill--bhaidooj .bd-msg-hindi {
+    font-size: 11.5px;
+    color: #FFE4E6;
+    font-weight: 700;
+    width: 100%;
+}
+
+.fest-badge-pill--bhaidooj .bd-msg-guj {
+    font-size: 11.5px;
+    color: #FDE68A;
+    font-weight: 700;
+    width: 100%;
+}
+
+.fest-badge-pill--bhaidooj .bd-msg-sub {
+    font-size: 11.5px;
+    color: #FFFBEB;
+    width: 100%;
+}
+
+.fest-footer-greeting--bhaidooj {
+    background: linear-gradient(90deg, rgba(255, 241, 242, 0.96), rgba(254, 243, 199, 0.96));
+    border-top: 1px solid rgba(185, 28, 28, 0.3);
+    border-bottom: 1px solid rgba(250, 204, 21, 0.45);
+    color: #881337;
+}
+
+.fest-footer-greeting--bhaidooj .bd-greet-title {
+    font-weight: 800;
+    color: #B91C1C;
+}
+
+.fest-footer-greeting--bhaidooj .bd-greet-hindi {
+    font-weight: 700;
+    color: #9F1239;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--bhaidooj .bd-greet-guj {
+    font-weight: 700;
+    color: #D97706;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--bhaidooj .bd-greet-sub {
+    font-size: 12.5px;
+    color: #78350F;
+    margin-left: 8px;
+}
+
+/* Dedicated Bhai Dooj Siblings, Puja Thali & Tilak Footer Scene */
+.bd-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.bd-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 205px;
+    max-height: 265px;
+}
+
+.bd-thali-wrap {
+    transform-box: fill-box;
+    transform-origin: center center;
+    transform: scale(var(--bd-thali-scale, 1));
+}
+
+.bd-tilak-glow {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: vpOrbPulse 3.2s ease-in-out infinite alternate;
+}
+
+.bd-footer-thali-badge {
+    position: absolute;
+    left: 24%;
+    top: 30%;
+    width: calc(74px * var(--bd-thali-scale, 1));
+    height: calc(74px * var(--bd-thali-scale, 1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.bd-thali-badge-ring {
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.72);
+    animation: vpOrbPulse 3.8s ease-in-out infinite alternate;
+}
+
+.bd-thali-badge-ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.bd-siblings-photo-wrap {
+    position: absolute;
+    right: 6%;
+    bottom: 0;
+    height: calc(92% * var(--bd-scene-scale, 1));
+    aspect-ratio: 16 / 9;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.bd-siblings-photo-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-origin: bottom center;
+    animation: msRealBoyMotion 6s ease-in-out infinite alternate;
+    -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+        linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+        linear-gradient(to bottom, transparent 0%, #000 18%, #000 100%);
+    mask-composite: intersect;
+}
+
+.bd-siblings-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+}
+
+.bd-tilak-blessing-dot {
+    position: absolute;
+    top: 22%;
+    left: 48%;
+    width: 10px;
+    height: 16px;
+    border-radius: 999px;
+    background: radial-gradient(circle, #FEF08A 0%, #DC2626 55%, rgba(185, 28, 28, 0) 100%);
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.9);
+    opacity: 0.75;
+    animation: vpOrbPulse 2.6s ease-in-out infinite alternate;
+}
+
+.fest-preview-sandbox .bd-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .bd-scene-svg {
+    min-height: 132px;
+    max-height: 164px;
+}
+
+.fest-preview-sandbox .bd-siblings-photo-wrap {
+    right: 1%;
+    height: calc(90% * var(--bd-scene-scale, 1));
+}
+
+.fest-preview-sandbox .bd-footer-thali-badge {
+    left: 20%;
+    top: 26%;
+    width: calc(54px * var(--bd-thali-scale, 1));
+    height: calc(54px * var(--bd-thali-scale, 1));
+}
+
+@media (max-width: 767.98px) {
+    .bd-scene-svg {
+        min-height: 146px;
+        max-height: 186px;
+    }
+    .bd-siblings-photo-wrap {
+        right: 0;
+        height: calc(86% * var(--bd-scene-scale, 1));
+    }
+    .bd-footer-thali-badge {
+        left: 14%;
+        width: calc(52px * var(--bd-thali-scale, 1));
+        height: calc(52px * var(--bd-thali-scale, 1));
+    }
+}
+
+/* Toggle modifiers on Bhai Dooj Footer Scene */
+.bd-footer-scene.bd-no-siblings .bd-layer-siblings { display: none; }
+.bd-footer-scene.bd-no-tilak .bd-layer-tilak { display: none; }
+.bd-footer-scene.bd-no-thali .bd-layer-thali { display: none; }
+.bd-footer-scene.bd-no-diyas .bd-layer-diyas { display: none; }
+.bd-footer-scene.bd-no-petals .bd-layer-petals { display: none; }
+.bd-footer-scene.bd-no-particles .bd-layer-particles { display: none; }
+.bd-footer-scene.bd-no-gifts .bd-layer-gifts { display: none; }
+.bd-footer-scene.bd-no-hearts .bd-layer-hearts { display: none; }
+
+/* =========================================================
+   TULSI VIVAH DEVOTIONAL & WEDDING MANDAP ENGINE STYLES
+   ========================================================= */
+:root {
+    --tv-tulsi-scale: 1;
+    --tv-mandap-op: 0.92;
+    --tv-particle-op: 0.78;
+}
+
+[data-tv-size="small"] { --tv-tulsi-scale: 0.82; }
+[data-tv-size="medium"] { --tv-tulsi-scale: 1; }
+[data-tv-size="large"] { --tv-tulsi-scale: 1.18; }
+
+[data-tv-mandap="low"] { --tv-mandap-op: 0.62; }
+[data-tv-mandap="medium"] { --tv-mandap-op: 0.92; }
+[data-tv-mandap="high"] { --tv-mandap-op: 1; }
+
+[data-tv-particle="low"] { --tv-particle-op: 0.48; }
+[data-tv-particle="medium"] { --tv-particle-op: 0.78; }
+[data-tv-particle="high"] { --tv-particle-op: 0.96; }
+
+body.tv-glow-on .hero_section,
+body.tv-glow-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(21, 128, 61, 0.12), transparent 48%),
+        radial-gradient(circle at 14% 28%, rgba(250, 204, 21, 0.16), transparent 44%),
+        radial-gradient(circle at 50% 80%, rgba(185, 28, 28, 0.08), transparent 52%);
+}
+
+/* Navbar Marigold Toran Lights & Tulsi Brand Leaf */
+.tv-nav-toran {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    height: 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.tv-toran-bead {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    box-shadow: 0 0 8px currentColor;
+    animation: vpOrbPulse 2.4s ease-in-out infinite alternate;
+}
+
+.tv-brand-tulsi {
+    display: inline-flex;
+    align-items: center;
+    width: 24px;
+    height: 24px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.tv-brand-tulsi svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Stage Overlays */
+.tv-leaf-float,
+.tv-petal,
+.tv-diya-float,
+.tv-gold-particle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.tv-leaf-float {
+    top: -32px;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+    filter: drop-shadow(0 3px 6px rgba(21, 128, 61, 0.25));
+}
+
+.tv-petal {
+    top: -32px;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.fest-preview-sandbox .tv-leaf-float,
+.fest-preview-sandbox .tv-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.tv-diya-float {
+    animation: msBgKite1 var(--tv-ddur, 11s) ease-in-out var(--tv-ddel, 0s) infinite alternate;
+    filter: drop-shadow(0 4px 10px rgba(234, 88, 12, 0.36));
+}
+
+.tv-gold-particle {
+    border-radius: 999px;
+    background: radial-gradient(circle, #FEF08A 0%, #FACC15 55%, rgba(250, 204, 21, 0) 100%);
+    box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+    opacity: var(--tv-particle-op, 0.78);
+    animation: vpOrbPulse var(--vp-gdur, 4.4s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+.tv-hero-rays {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 22% 30%, rgba(250, 204, 21, 0.24), transparent 52%),
+        radial-gradient(circle at 78% 36%, rgba(21, 128, 61, 0.16), transparent 50%);
+}
+
+.tv-corner-deco {
+    width: calc(70px * var(--tv-tulsi-scale, 1));
+    height: calc(70px * var(--tv-tulsi-scale, 1));
+    filter: drop-shadow(0 6px 14px rgba(21, 128, 61, 0.28));
+}
+
+/* Editable Tulsi Vivah Hero & Footer Greetings */
+.fest-badge-pill--tulsivivah {
+    background: linear-gradient(135deg, rgba(21, 128, 61, 0.94), rgba(185, 28, 28, 0.92));
+    border: 1.5px solid #FACC15;
+    color: #FFFBEB;
+    box-shadow: 0 8px 24px rgba(21, 128, 61, 0.3);
+    flex-wrap: wrap;
+    row-gap: 3px;
+}
+
+.fest-badge-pill--tulsivivah .tv-msg-badge {
+    font-weight: 800;
+    color: #FEF08A;
+    margin-right: 4px;
+}
+
+.fest-badge-pill--tulsivivah .tv-msg-guj {
+    font-size: 11.5px;
+    color: #DCFCE7;
+    font-weight: 700;
+    width: 100%;
+}
+
+.fest-badge-pill--tulsivivah .tv-msg-sub {
+    font-size: 11.5px;
+    color: #FFFBEB;
+    width: 100%;
+}
+
+.fest-footer-greeting--tulsivivah {
+    background: linear-gradient(90deg, rgba(240, 253, 244, 0.96), rgba(254, 243, 199, 0.96));
+    border-top: 1px solid rgba(21, 128, 61, 0.28);
+    border-bottom: 1px solid rgba(250, 204, 21, 0.45);
+    color: #14532D;
+}
+
+.fest-footer-greeting--tulsivivah .tv-greet-badge {
+    background: #15803D;
+    color: #FFFBEB;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-right: 8px;
+}
+
+.fest-footer-greeting--tulsivivah .tv-greet-title {
+    font-weight: 800;
+    color: #B91C1C;
+}
+
+.fest-footer-greeting--tulsivivah .tv-greet-guj {
+    font-weight: 700;
+    color: #15803D;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--tulsivivah .tv-greet-sub {
+    font-size: 12.5px;
+    color: #78350F;
+    margin-left: 8px;
+}
+
+/* Dedicated Tulsi Vivah Footer Scene */
+.tv-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.tv-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 215px;
+    max-height: 275px;
+}
+
+.tv-mandap-group {
+    opacity: var(--tv-mandap-op, 0.92);
+}
+
+.tv-tulsi-wrap {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transform: scale(var(--tv-tulsi-scale, 1));
+}
+
+.tv-garland-sway,
+.tv-fabric-sway {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: kjMatkiSwing 4.6s ease-in-out infinite alternate;
+}
+
+.fest-preview-sandbox .tv-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .tv-scene-svg {
+    min-height: 136px;
+    max-height: 168px;
+}
+
+@media (max-width: 767.98px) {
+    .tv-scene-svg {
+        min-height: 150px;
+        max-height: 192px;
+    }
+}
+
+/* Toggle modifiers on Tulsi Vivah Footer Scene */
+.tv-footer-scene.tv-no-vrindavan .tv-layer-vrindavan { display: none; }
+.tv-footer-scene.tv-no-leaves .tv-layer-leaves { display: none; }
+.tv-footer-scene.tv-no-shaligram .tv-layer-shaligram { display: none; }
+.tv-footer-scene.tv-no-mandap .tv-layer-mandap { display: none; }
+.tv-footer-scene.tv-no-garlands .tv-layer-garlands { display: none; }
+.tv-footer-scene.tv-no-petals .tv-layer-petals { display: none; }
+.tv-footer-scene.tv-no-diyas .tv-layer-diyas { display: none; }
+.tv-footer-scene.tv-no-particles .tv-layer-particles { display: none; }
+.tv-footer-scene.tv-no-rangoli .tv-layer-rangoli { display: none; }
+
+/* =========================================================
+   REPUBLIC DAY (26 JAN) & INDEPENDENCE DAY (15 AUG) STYLES
+   ========================================================= */
+:root {
+    --pat-flag-amp: 1.5deg;
+    --pat-ribbon-dur: 5.2s;
+    --pat-bg-scale: 1;
+    --pat-flag-dur: 3.4s;
+}
+
+[data-pat-flag="low"] { --pat-flag-amp: 0.7deg; --pat-flag-dur: 4.8s; }
+[data-pat-flag="medium"] { --pat-flag-amp: 1.6deg; --pat-flag-dur: 3.4s; }
+[data-pat-flag="high"] { --pat-flag-amp: 2.8deg; --pat-flag-dur: 2.2s; }
+
+[data-pat-ribbon="slow"] { --pat-ribbon-dur: 8s; }
+[data-pat-ribbon="medium"] { --pat-ribbon-dur: 5.2s; }
+[data-pat-ribbon="fast"] { --pat-ribbon-dur: 3s; }
+
+[data-pat-bg="small"] { --pat-bg-scale: 0.84; }
+[data-pat-bg="medium"] { --pat-bg-scale: 1; }
+[data-pat-bg="large"] { --pat-bg-scale: 1.15; }
+
+body.pat-glow-on .hero_section,
+body.pat-glow-on .inner_hero {
+    background-image:
+        radial-gradient(circle at 86% 16%, rgba(255, 153, 51, 0.16), transparent 46%),
+        radial-gradient(circle at 14% 26%, rgba(19, 136, 8, 0.14), transparent 46%),
+        radial-gradient(circle at 50% 80%, rgba(0, 0, 128, 0.08), transparent 54%);
+}
+
+/* Navbar Tricolor Ribbon Dots & Brand Chakra */
+.pat-nav-ribbons {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 2px;
+    height: 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.pat-ribbon-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    box-shadow: 0 0 8px currentColor;
+    animation: vpOrbPulse 2.3s ease-in-out infinite alternate;
+}
+
+.pat-brand-flag {
+    display: inline-flex;
+    align-items: center;
+    width: 26px;
+    height: 18px;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.pat-brand-flag svg {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    box-shadow: 0 2px 6px rgba(0, 0, 128, 0.25);
+}
+
+/* Shared Flag, Ashoka Chakra & Ribbon Keyframes */
+.pat-flag-wave {
+    transform-origin: 0 60px;
+    animation: patFlagWave var(--pat-flag-dur, 3.4s) ease-in-out infinite alternate;
+}
+
+@keyframes patFlagWave {
+    0% { transform: skewY(calc(-1 * var(--pat-flag-amp, 1.6deg))) scaleX(1); }
+    50% { transform: skewY(var(--pat-flag-amp, 1.6deg)) scaleX(0.97); }
+    100% { transform: skewY(calc(-0.8 * var(--pat-flag-amp, 1.6deg))) scaleX(1); }
+}
+
+.pat-chakra-spin {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: patChakraSpin 18s linear infinite;
+}
+
+@keyframes patChakraSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Stage Overlays */
+.pat-particle,
+.pat-ribbon-float,
+.pat-balloon-float,
+.pat-bird-float,
+.pat-confetti-float {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.pat-particle {
+    border-radius: 999px;
+    animation: vpOrbPulse var(--vp-gdur, 4.4s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+.pat-ribbon-float {
+    animation: msFlagFlutter var(--pat-ribbon-dur, 5.2s) ease-in-out var(--pat-rdel, 0s) infinite alternate;
+}
+
+.pat-balloon-float {
+    bottom: -48px;
+    animation: idBalloonRise var(--pat-bdur, 13s) linear var(--pat-bdel, 0s) infinite;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 128, 0.2));
+}
+
+.fest-preview-sandbox .pat-balloon-float {
+    animation-name: idPreviewBalloonRise;
+}
+
+@keyframes idBalloonRise {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: 0.92; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(-95vh) translateX(var(--pat-drift, 20px)); opacity: 0; }
+}
+
+@keyframes idPreviewBalloonRise {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    15% { opacity: 0.92; }
+    85% { opacity: 0.9; }
+    100% { transform: translateY(-330px) translateX(var(--pat-drift, 14px)); opacity: 0; }
+}
+
+.pat-bird-float {
+    animation: idBirdFly var(--pat-wfdur, 14s) linear var(--pat-wfdel, 0s) infinite;
+}
+
+@keyframes idBirdFly {
+    0% { transform: translateX(-60px) translateY(0); opacity: 0; }
+    12% { opacity: 0.85; }
+    50% { transform: translateX(48vw) translateY(-18px); }
+    88% { opacity: 0.85; }
+    100% { transform: translateX(104vw) translateY(-6px); opacity: 0; }
+}
+
+.fest-preview-sandbox .pat-bird-float {
+    animation-name: idPreviewBirdFly;
+}
+
+@keyframes idPreviewBirdFly {
+    0% { transform: translateX(-30px) translateY(0); opacity: 0; }
+    15% { opacity: 0.88; }
+    85% { opacity: 0.88; }
+    100% { transform: translateX(520px) translateY(-10px); opacity: 0; }
+}
+
+.pat-confetti-float,
+.pat-petal {
+    top: -32px;
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    animation: vpPetalFall var(--vp-dur, 12s) linear var(--vp-del, 0s) infinite;
+}
+
+.fest-preview-sandbox .pat-confetti-float,
+.fest-preview-sandbox .pat-petal {
+    animation-name: vpPreviewPetalFall;
+}
+
+.pat-corner-deco {
+    width: 68px;
+    height: 68px;
+    filter: drop-shadow(0 5px 12px rgba(0, 0, 128, 0.22));
+}
+
+.pat-hero-rays {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 22% 28%, rgba(255, 153, 51, 0.24), transparent 50%),
+        radial-gradient(circle at 78% 36%, rgba(19, 136, 8, 0.2), transparent 50%);
+}
+
+/* Editable National Day Hero & Footer Greetings */
+.fest-badge-pill--patriotic {
+    background: linear-gradient(135deg, rgba(255, 153, 51, 0.94), rgba(0, 0, 128, 0.92), rgba(19, 136, 8, 0.94));
+    border: 1.5px solid #FFFFFF;
+    color: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(0, 0, 128, 0.28);
+    flex-wrap: wrap;
+    row-gap: 3px;
+}
+
+.fest-badge-pill--patriotic .pat-msg-title {
+    font-weight: 800;
+    color: #FFFFFF;
+}
+
+.fest-badge-pill--patriotic .pat-msg-hindi {
+    font-size: 11.5px;
+    color: #FEF08A;
+    font-weight: 700;
+    width: 100%;
+}
+
+.fest-badge-pill--patriotic .pat-msg-guj {
+    font-size: 11.5px;
+    color: #DCFCE7;
+    font-weight: 700;
+    width: 100%;
+}
+
+.fest-badge-pill--patriotic .pat-msg-sub {
+    font-size: 11.5px;
+    color: #FFFFFF;
+    width: 100%;
+}
+
+.fest-footer-greeting--patriotic {
+    background: linear-gradient(90deg, rgba(255, 237, 213, 0.96), rgba(255, 255, 255, 0.96), rgba(220, 252, 231, 0.96));
+    border-top: 1px solid rgba(255, 153, 51, 0.45);
+    border-bottom: 1px solid rgba(19, 136, 8, 0.35);
+    color: #000080;
+}
+
+.fest-footer-greeting--patriotic .pat-greet-title {
+    font-weight: 800;
+    color: #000080;
+}
+
+.fest-footer-greeting--patriotic .pat-greet-hindi {
+    font-weight: 700;
+    color: #C2410C;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--patriotic .pat-greet-guj {
+    font-weight: 700;
+    color: #138808;
+    margin-left: 8px;
+}
+
+.fest-footer-greeting--patriotic .pat-greet-sub {
+    font-size: 12.5px;
+    color: #334155;
+    margin-left: 8px;
+}
+
+/* Footer Scenes (Republic Day & Independence Day) */
+.rd-footer-scene,
+.id-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -10px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.rd-scene-svg,
+.id-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 215px;
+    max-height: 275px;
+}
+
+.rd-bg-wrap,
+.id-bg-wrap {
+    transform-origin: bottom center;
+    transform: scale(var(--pat-bg-scale, 1));
+}
+
+.rd-ribbon-flow,
+.id-ribbon-flow {
+    animation: msFlagFlutter var(--pat-ribbon-dur, 5.2s) ease-in-out infinite alternate;
+}
+
+.id-balloon-bob {
+    animation: vpOrbPulse 4s ease-in-out infinite alternate;
+}
+
+.id-bird-glide {
+    animation: msFlagFlutter 4.4s ease-in-out infinite alternate;
+}
+
+.fest-preview-sandbox .rd-footer-scene,
+.fest-preview-sandbox .id-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .rd-scene-svg,
+.fest-preview-sandbox .id-scene-svg {
+    min-height: 136px;
+    max-height: 168px;
+}
+
+@media (max-width: 767.98px) {
+    .rd-scene-svg,
+    .id-scene-svg {
+        min-height: 150px;
+        max-height: 192px;
+    }
+}
+
+/* Toggle modifiers on Republic Day & Independence Day Footer Scenes */
+.rd-footer-scene.rd-no-flag .rd-layer-flag { display: none; }
+.rd-footer-scene.rd-no-chakra .rd-layer-chakra { display: none; }
+.rd-footer-scene.rd-no-particles .rd-layer-particles { display: none; }
+.rd-footer-scene.rd-no-ribbons .rd-layer-ribbons { display: none; }
+.rd-footer-scene.rd-no-petals .rd-layer-petals { display: none; }
+.rd-footer-scene.rd-no-bg .rd-layer-bg { display: none; }
+
+.id-footer-scene.id-no-flag .id-layer-flag { display: none; }
+.id-footer-scene.id-no-balloons .id-layer-balloons { display: none; }
+.id-footer-scene.id-no-chakra .id-layer-chakra { display: none; }
+.id-footer-scene.id-no-birds .id-layer-birds { display: none; }
+.id-footer-scene.id-no-ribbons .id-layer-ribbons { display: none; }
+.id-footer-scene.id-no-confetti .id-layer-confetti { display: none; }
+.id-footer-scene.id-no-bg .id-layer-bg { display: none; }
+
+/* =========================================================
+   NEW YEAR MINIMAL LUXURY GOLD & CHAMPAGNE ENGINE STYLES
+   ========================================================= */
+:root {
+    --ny-stage-op: 0.45;
+    --ny-particle-op: 0.42;
+    --ny-fw-dur: 9.5s;
+    --ny-text-color: #D4AF37;
+}
+
+[data-fest-preset="new_year"] .jisa-fest-stage {
+    z-index: 6;
+    opacity: var(--ny-stage-op, 0.45);
+    transition: opacity 0.45s ease;
+}
+
+[data-fest-preset="new_year"] .hero_clone_section {
+    position: relative;
+}
+
+[data-fest-preset="new_year"] .hero_clone_section > .container {
+    position: relative;
+    z-index: 12;
+}
+
+[data-fest-preset="new_year"] .hero_clone_section .xmas-hero-sparkles {
+    z-index: 1;
+    pointer-events: none;
+}
+
+[data-ny-particle="very_low"] { --ny-particle-op: 0.36; }
+[data-ny-particle="low"] { --ny-particle-op: 0.48; }
+[data-ny-particle="medium"] { --ny-particle-op: 0.62; }
+
+[data-ny-fw="occasional"],
+[data-ny-fw="very_low"] { --ny-fw-dur: 11.5s; }
+[data-ny-fw="normal"],
+[data-ny-fw="low"] { --ny-fw-dur: 7.5s; }
+[data-ny-fw="medium"] { --ny-fw-dur: 5.5s; }
+
+[data-ny-fw-intensity="very_low"] { --ny-fw-op: 0.44; --ny-fw-scale: 0.9; }
+[data-ny-fw-intensity="low"] { --ny-fw-op: 0.64; --ny-fw-scale: 1; }
+[data-ny-fw-intensity="medium"] { --ny-fw-op: 0.84; --ny-fw-scale: 1.12; }
+
+body.ny-glow-on .hero_clone_section {
+    background-image:
+        radial-gradient(circle at 8% 22%, rgba(247, 231, 206, 0.45), transparent 36%),
+        radial-gradient(circle at 92% 18%, rgba(212, 175, 55, 0.14), transparent 34%);
+}
+
+/* Subtle Header Edge Sparkles */
+.ny-nav-lights {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.ny-header-sparkle {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    opacity: 0.48;
+    animation: nyStarTwinkle 4.8s ease-in-out infinite alternate;
+}
+
+.ny-brand-star {
+    display: inline-flex;
+    align-items: center;
+    width: 16px;
+    height: 16px;
+    margin-right: 4px;
+    vertical-align: middle;
+    opacity: 0.85;
+}
+
+.ny-brand-star svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Subtle Edge Stage Overlays (Never covering main furniture content) */
+.ny-fw-stage,
+.ny-confetti,
+.ny-gold-particle,
+.ny-star-sparkle {
+    position: absolute;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.ny-fw-stage {
+    width: 48px;
+    height: 48px;
+    opacity: 0;
+    animation: nyMinimalFwPop var(--ny-fw-dur, 11.5s) ease-in-out var(--ny-fwdel, 0s) infinite;
+}
+
+@keyframes nyMinimalFwPop {
+    0%, 56%, 100% {
+        transform: scale(0.35);
+        opacity: 0;
+    }
+    68% {
+        transform: scale(var(--ny-fw-scale, 0.9));
+        opacity: var(--ny-fw-op, 0.44);
+    }
+    82% {
+        transform: scale(calc(var(--ny-fw-scale, 0.9) * 1.15));
+        opacity: calc(var(--ny-fw-op, 0.44) * 0.62);
+    }
+    92% {
+        transform: scale(calc(var(--ny-fw-scale, 0.9) * 1.24));
+        opacity: 0;
+    }
+}
+
+/* Fixed Left & Right Side Party Decoration Containers */
+.jisa-fest-side {
+    position: fixed;
+    top: 102px;
+    bottom: 24px;
+    width: 58px;
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    overflow: hidden;
+}
+
+.jisa-fest-side:empty {
+    display: none;
+}
+
+.jisa-fest-side--left {
+    left: 10px;
+}
+
+.jisa-fest-side--right {
+    right: 10px;
+}
+
+.ny-side-item {
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0.78;
+    filter: drop-shadow(0 4px 10px rgba(73, 36, 15, 0.14));
+}
+
+.ny-side-item--sm {
+    width: 28px;
+    opacity: 0.72;
+}
+
+.ny-side-item--sparkle {
+    width: 30px;
+    opacity: 0.68;
+    animation: nySideSparkle 4.8s ease-in-out var(--ny-sdel, 0s) infinite alternate;
+}
+
+.ny-side-item svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@keyframes nySideSparkle {
+    0% { opacity: 0.42; transform: scale(0.94); }
+    100% { opacity: 0.85; transform: scale(1.06); }
+}
+
+@media (max-width: 1199.98px) {
+    .jisa-fest-side {
+        width: 42px;
+    }
+    .jisa-fest-side--left { left: 4px; }
+    .jisa-fest-side--right { right: 4px; }
+    .ny-side-item { width: 34px; opacity: 0.66; }
+    .ny-side-item--sm,
+    .ny-side-item--sparkle { width: 22px; }
+}
+
+@media (max-width: 1023.98px) {
+    .ny-fw-stage {
+        width: 36px;
+        height: 36px;
+    }
+    .jisa-fest-side {
+        top: 104px;
+        width: 34px;
+    }
+    .ny-side-item { width: 28px; opacity: 0.56; }
+    .ny-side-item--sm,
+    .ny-side-item--sparkle { width: 18px; }
+}
+
+@media (max-width: 767.98px) {
+    body.jisa-ny-mobile-off .jisa-fest-side {
+        display: none !important;
+    }
+    .jisa-fest-side {
+        top: auto;
+        bottom: 14px;
+        height: auto;
+        width: 30px;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+    .jisa-fest-side--left { left: 4px; }
+    .jisa-fest-side--right { right: 4px; }
+    .ny-side-item--hide-mobile {
+        display: none !important;
+    }
+    .ny-side-item { width: 26px; opacity: 0.50; }
+    .ny-fw-stage {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 359.98px) {
+    .jisa-fest-side {
+        display: none !important;
+    }
+}
+
+.ny-confetti {
+    top: -24px;
+    opacity: 0;
+    animation: nyGentleConfettiFall var(--vp-dur, 18s) linear var(--vp-del, 0s) infinite;
+    transition: opacity 0.9s ease;
+}
+
+.ny-confetti.ny-confetti--settled {
+    opacity: 0 !important;
+    animation: none !important;
+}
+
+@keyframes nyGentleConfettiFall {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.45;
+    }
+    85% {
+        opacity: 0.35;
+    }
+    100% {
+        transform: translate3d(var(--vp-drift, 14px), 102vh, 0) rotate(220deg);
+        opacity: 0;
+    }
+}
+
+.fest-preview-sandbox .ny-confetti {
+    animation-name: vpPreviewPetalFall;
+}
+
+.ny-gold-particle {
+    border-radius: 999px;
+    opacity: var(--ny-particle-op, 0.36);
+    animation: nySoftDrift var(--vp-gdur, 8.5s) ease-in-out var(--vp-gdel, 0s) infinite alternate;
+}
+
+@keyframes nySoftDrift {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.85);
+        opacity: calc(var(--ny-particle-op, 0.36) * 0.55);
+    }
+    50% {
+        transform: translate3d(5px, -10px, 0) scale(1);
+        opacity: var(--ny-particle-op, 0.36);
+    }
+    100% {
+        transform: translate3d(-4px, -18px, 0) scale(0.9);
+        opacity: calc(var(--ny-particle-op, 0.36) * 0.65);
+    }
+}
+
+.ny-star-sparkle {
+    opacity: 0.45;
+    animation: nyStarTwinkle var(--ny-sdur, 5.2s) ease-in-out var(--ny-sdel, 0s) infinite alternate;
+}
+
+@keyframes nyStarTwinkle {
+    0% { transform: scale(0.75) rotate(0deg); opacity: 0.18; }
+    100% { transform: scale(1.08) rotate(18deg); opacity: 0.65; }
+}
+
+.ny-hero-rays {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 12% 24%, rgba(212, 175, 55, 0.12), transparent 44%),
+        radial-gradient(circle at 88% 22%, rgba(240, 120, 0, 0.08), transparent 42%);
+}
+
+/* Compact Luxury Countdown Timer Card & Warm JISA Branding */
+.ny-countdown-wrap {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(73, 36, 15, 0.94), rgba(53, 25, 10, 0.95));
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    box-shadow: 0 6px 20px rgba(73, 36, 15, 0.22);
+    pointer-events: none;
+}
+
+.ny-countdown-tile {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 38px;
+    padding: 3px 6px;
+    border-radius: 8px;
+    background: rgba(247, 231, 206, 0.08);
+    border: 1px solid rgba(212, 175, 55, 0.32);
+}
+
+.ny-countdown-num {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ny-text-color, #D4AF37);
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.42);
+}
+
+.ny-countdown-num--dramatic {
+    font-size: 24px;
+    animation: nyStarTwinkle 0.85s ease-in-out infinite alternate;
+}
+
+.ny-countdown-lbl {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #F7E7CE;
+}
+
+.ny-celebrate-banner {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--ny-text-color, #D4AF37);
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.55);
+}
+
+/* Editable New Year Hero & Footer Greetings */
+.fest-badge-pill--newyear {
+    background: linear-gradient(135deg, rgba(73, 36, 15, 0.94), rgba(53, 25, 10, 0.95));
+    border: 1px solid rgba(212, 175, 55, 0.72);
+    color: #F7E7CE;
+    box-shadow: 0 8px 22px rgba(73, 36, 15, 0.20);
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding: 8px 16px;
+    max-width: 100%;
+}
+
+.fest-badge-pill--newyear .ny-msg-title {
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--ny-text-color, #D4AF37);
+}
+
+.fest-badge-pill--newyear .ny-msg-guj {
+    font-size: 11.5px;
+    color: #FFF8F1;
+    font-weight: 700;
+    width: 100%;
+}
+
+.fest-badge-pill--newyear .ny-msg-sub {
+    font-size: 11.5px;
+    color: #F7E7CE;
+    width: 100%;
+}
+
+.fest-footer-greeting--newyear {
+    background: linear-gradient(90deg, #3A1C0B 0%, #49240F 50%, #3A1C0B 100%);
+    border-top: 1px solid rgba(212, 175, 55, 0.45);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    color: #F7E7CE;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+.fest-footer-greeting--newyear .ny-greet-title {
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--ny-text-color, #D4AF37);
+}
+
+.fest-footer-greeting--newyear .ny-greet-guj {
+    font-weight: 700;
+    color: #FFF8F1;
+    margin-left: 6px;
+}
+
+.fest-footer-greeting--newyear .ny-greet-sub {
+    font-size: 12.5px;
+    color: #F7E7CE;
+    margin-left: 6px;
+}
+
+/* Dedicated Minimal New Year Footer Scene */
+.ny-footer-scene {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    margin-top: -8px;
+    line-height: 0;
+    z-index: 2;
+}
+
+.ny-scene-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 165px;
+    max-height: 210px;
+}
+
+.ny-svg-fw-burst {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: nyMinimalFwPop var(--ny-fw-dur, 10.5s) ease-in-out infinite;
+}
+
+.ny-svg-fw-2 {
+    animation-delay: 5s;
+}
+
+.fest-preview-sandbox .ny-footer-scene {
+    margin-top: 8px;
+    border-radius: 0 0 16px 16px;
+}
+
+.fest-preview-sandbox .ny-scene-svg {
+    min-height: 128px;
+    max-height: 160px;
+}
+
+@media (max-width: 767.98px) {
+    .ny-scene-svg {
+        min-height: 130px;
+        max-height: 168px;
+    }
+    .ny-countdown-wrap {
+        padding: 5px 9px;
+        gap: 4px;
+    }
+    .ny-countdown-tile {
+        min-width: 34px;
+        padding: 2px 5px;
+    }
+    .ny-countdown-num {
+        font-size: 14px;
+    }
+    .fest-footer-greeting--newyear .ny-greet-guj,
+    .fest-footer-greeting--newyear .ny-greet-sub {
+        margin-left: 0;
+        display: block;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-fest-preset="new_year"] .ny-fw-stage,
+    [data-fest-preset="new_year"] .ny-confetti,
+    [data-fest-preset="new_year"] .ny-svg-fw-burst {
+        display: none !important;
+    }
+    [data-fest-preset="new_year"] .ny-gold-particle,
+    [data-fest-preset="new_year"] .ny-star-sparkle,
+    [data-fest-preset="new_year"] .ny-header-sparkle {
+        animation: none !important;
+    }
+}
+
+/* Toggle modifiers on New Year Footer Scene */
+.ny-footer-scene.ny-no-fireworks .ny-layer-fireworks { display: none; }
+.ny-footer-scene.ny-no-fw-gold .ny-layer-fw-gold { display: none; }
+.ny-footer-scene.ny-no-fw-silver .ny-layer-fw-silver { display: none; }
+.ny-footer-scene.ny-no-confetti .ny-layer-confetti { display: none; }
+.ny-footer-scene.ny-no-stars .ny-layer-stars { display: none; }
+
+/* ==========================================================================
+   GLOBAL CONTENT PROTECTION & LAYER GUARD (ALL FESTIVALS)
+   Keeps particles/decorations strictly behind content, navigation, forms & images.
+   ========================================================================== */
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .jisa-fest-stage,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .xmas-snow-layer,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .xmas-santa-layer {
+    z-index: 6 !important;
+    pointer-events: none !important;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .jisa-header {
+    position: relative;
+    z-index: 1000 !important;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .jisa_prd_dropdown_panel {
+    z-index: 1200 !important;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .jisa_search_overlay {
+    z-index: 2050 !important;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .container,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .container-fluid,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .hero_clone_text,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .hero_clone_slider_wrap,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .cat_hero_content,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .prd_hero_content,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .catlg_hero_content,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .dealer_hero_content,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .about_clone_hero_content,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .series_clone_hero_content,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .enq_hero_content,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .jisa_footer_inner {
+    position: relative;
+    z-index: 12;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .hero_clone_section {
+    position: relative;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .xmas-hero-sparkles,
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .fest-corner-deco {
+    z-index: 1 !important;
+    pointer-events: none !important;
+}
+
+/* Holi large center clouds disabled in content protection mode; gentle small corner glow only */
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .holi-powder-cloud {
+    display: none !important;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .holi-splash-burst {
+    width: 42px !important;
+    height: 42px !important;
+    opacity: 0.24 !important;
+}
+
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .xmas-santa-runner {
+    width: 128px !important;
+    opacity: 0.58 !important;
+}
+
+/* Keep stage particles edge-confined with tiny drift so they never wander across content */
+body.jisa-fest-active.jisa-content-protection:not(.jisa-allow-over-content) .jisa-fest-stage > * {
+    --fp-drift: 6px !important;
+    --vp-drift: 6px !important;
+    --holi-drift: 6px !important;
+    --ry-drift: 6px !important;
+}
+
+/* Intensity modifiers (Very Low / Low / Medium + legacy subtle/normal) */
+[data-fest-intensity="very_low"] .jisa-fest-stage,
+[data-fest-intensity="subtle"] .jisa-fest-stage {
+    opacity: 0.44 !important;
+}
+
+[data-fest-intensity="very_low"] .xmas-star-spark,
+[data-fest-intensity="very_low"] .fest-corner-deco,
+[data-fest-intensity="subtle"] .xmas-star-spark,
+[data-fest-intensity="subtle"] .fest-corner-deco {
+    opacity: 0.52;
+}
+
+[data-fest-intensity="low"] .jisa-fest-stage {
+    opacity: 0.60 !important;
+}
+
+[data-fest-intensity="low"] .xmas-star-spark,
+[data-fest-intensity="low"] .fest-corner-deco {
+    opacity: 0.68;
+}
+
+[data-fest-intensity="medium"] .jisa-fest-stage,
+[data-fest-intensity="normal"] .jisa-fest-stage {
+    opacity: 0.78 !important;
+}
+
+/* Decorative Visibility & Static Mode */
+body.jisa-deco-hidden #jisaFestSideLeft,
+body.jisa-deco-hidden #jisaFestSideRight,
+body.jisa-deco-hidden #jisaFestHeroCornerLeft,
+body.jisa-deco-hidden #jisaFestHeroCornerRight,
+body.jisa-deco-hidden #jisaFestFooterCornerLeft,
+body.jisa-deco-hidden #jisaFestFooterCornerRight,
+body.jisa-deco-hidden #jisaFestHeroSparkles,
+body.jisa-deco-hidden #jisaFestNavLights,
+body.jisa-deco-hidden #jisaFestDividerLights,
+body.jisa-deco-hidden #jisaFestFooterLights,
+body.jisa-deco-hidden #jisaFestBrandAccent,
+body.jisa-deco-hidden #jisaFestBrandHat,
+body.jisa-deco-hidden #jisaFestSantaMount {
+    display: none !important;
+}
+
+body.jisa-deco-static .jisa-fest-side *,
+body.jisa-deco-static .fest-corner-deco,
+body.jisa-deco-static .fest-corner-deco *,
+body.jisa-deco-static .xmas-star-spark,
+body.jisa-deco-static .fest-badge-pill,
+body.jisa-deco-static .xmas-gift-cluster,
+body.jisa-deco-static .ms-kite-wrap,
+body.jisa-deco-static .ms-kite-wrap *,
+body.jisa-deco-static .rb-rakhi-float,
+body.jisa-deco-static .rb-rakhi-float * {
+    animation: none !important;
+}
+
+/* Admin Override: Allow Animation Over Content when explicitly enabled */
+body.jisa-fest-active.jisa-allow-over-content .jisa-fest-stage {
+    z-index: 950 !important;
+    pointer-events: none !important;
+}
+
+/* Pause Animations cleanly when browser tab is inactive (CPU/GPU conservation) */
+body.jisa-tab-hidden .jisa-fest-stage *,
+body.jisa-tab-hidden .jisa-fest-side *,
+body.jisa-tab-hidden .fest-corner-deco *,
+body.jisa-tab-hidden .xmas-santa-layer *,
+body.jisa-tab-hidden .ny-footer-scene *,
+body.jisa-tab-hidden .ms-footer-scene *,
+body.jisa-tab-hidden .holi-footer-scene *,
+body.jisa-tab-hidden .ry-footer-scene *,
+body.jisa-tab-hidden .rb-footer-scene * {
+    animation-play-state: paused !important;
+}
+
+/* Reduced Motion Support */
+body.jisa-reduce-motion .jisa-fest-stage,
+body.jisa-reduce-motion .fest-particle,
+body.jisa-reduce-motion .xmas-santa-layer {
+    display: none !important;
+}
+
+body.jisa-reduce-motion * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+
+/* Enforce clean NONE / deactivated appearance across entire site */
+html:not([data-fest-preset]) .jisa-fest-stage,
+html:not([data-fest-preset]) .jisa-fest-side,
+body:not(.jisa-fest-active) .jisa-fest-stage,
+body:not(.jisa-fest-active) .jisa-fest-side,
+[data-fest-preset="none"] .jisa-fest-stage,
+[data-fest-preset="none"] .jisa-fest-side,
+[data-fest-preset="none"] .xmas-snow-layer,
+[data-fest-preset="none"] .xmas-santa-layer,
+[data-fest-preset="none"] #jisaFestHeroBadge,
+[data-fest-preset="none"] #jisaFestFooterGreeting,
+[data-fest-preset="none"] #jisaFestFooterScene {
+    display: none !important;
+}
+
+@media (max-width: 767.98px) {
+    body.jisa-fest-active .jisa-fest-stage > * {
+        max-width: 34px !important;
+    }
+    body.jisa-fest-active .xmas-santa-layer {
+        display: none !important;
+    }
+}

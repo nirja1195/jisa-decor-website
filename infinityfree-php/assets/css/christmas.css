@@ -1,0 +1,627 @@
+/* ==========================================================================
+   JISA DECOR – LUXURY CHRISTMAS THEME & GPU ANIMATION SYSTEM
+   Palette: Red #B3262E | Green #174C36 | Gold #D6A64F | Orange #E87512 | Cream #FDF8F1
+   ========================================================================== */
+:root {
+    --xmas-red: #B3262E;
+    --xmas-green: #174C36;
+    --xmas-gold: #D6A64F;
+    --xmas-orange: #E87512;
+    --xmas-cream: #FDF8F1;
+}
+
+/* 1. Christmas Preloader (First-visit smooth fade-out, non-blocking after load) */
+.xmas-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at 50% 42%, #FFFDF9 0%, #FDF8F1 70%, #F7EBDD 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+    pointer-events: all;
+}
+
+.xmas-preloader.is-done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.xmas-preloader__box {
+    text-align: center;
+    padding: 20px;
+}
+
+.xmas-preloader__tree {
+    width: 82px;
+    margin: 0 auto 12px;
+    animation: xmasFloatSlow 2.6s ease-in-out infinite;
+}
+
+.xmas-preloader__text {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 700;
+    color: var(--xmas-green);
+    letter-spacing: 0.02em;
+}
+
+/* 2. Global Snowfall Overlay */
+.xmas-snow-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    overflow: hidden;
+    contain: layout style size;
+}
+
+.xmas-flake {
+    position: absolute;
+    top: -24px;
+    color: #FFFFFF;
+    text-shadow: 0 1px 4px rgba(130, 108, 86, 0.35);
+    user-select: none;
+    pointer-events: none;
+    will-change: transform, opacity;
+    animation: xmasSnowFall var(--xmas-dur, 11s) linear var(--xmas-del, 0s) infinite;
+}
+
+@keyframes xmasSnowFall {
+    0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+    }
+    8% {
+        opacity: var(--xmas-op, 0.85);
+    }
+    50% {
+        transform: translate3d(var(--xmas-drift, 24px), 50vh, 0) rotate(180deg);
+        opacity: var(--xmas-op, 0.85);
+    }
+    92% {
+        opacity: var(--xmas-op, 0.85);
+    }
+    100% {
+        transform: translate3d(calc(var(--xmas-drift, 24px) * -0.6), 108vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* 3. Christmas String Lights */
+.xmas-lights {
+    position: relative;
+    width: 100%;
+    height: 22px;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 12;
+}
+
+.xmas-lights--navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 18px;
+}
+
+.xmas-lights--footer {
+    height: 24px;
+    margin-bottom: -8px;
+}
+
+.xmas-lights--divider {
+    max-width: 1240px;
+    margin: 0 auto 4px;
+    height: 20px;
+    opacity: 0.92;
+}
+
+.xmas-lights__wire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.xmas-lights__bulbs {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0 2%;
+    height: 100%;
+}
+
+.xmas-bulb {
+    display: inline-block;
+    width: 8px;
+    height: 11px;
+    margin-top: 4px;
+    border-radius: 50% 50% 55% 55%;
+    position: relative;
+    will-change: opacity, transform;
+    animation: xmasBulbGlow 2.4s ease-in-out var(--xmas-delay, 0s) infinite;
+}
+
+.xmas-lights--navbar .xmas-bulb {
+    width: 7px;
+    height: 9px;
+    margin-top: 3px;
+}
+
+.xmas-bulb--red {
+    background: var(--xmas-red);
+    box-shadow: 0 2px 7px rgba(179, 38, 46, 0.65);
+}
+
+.xmas-bulb--gold {
+    background: var(--xmas-gold);
+    box-shadow: 0 2px 8px rgba(214, 166, 79, 0.8);
+}
+
+.xmas-bulb--green {
+    background: var(--xmas-green);
+    box-shadow: 0 2px 7px rgba(23, 76, 54, 0.65);
+}
+
+.xmas-bulb--amber {
+    background: #F4B942;
+    box-shadow: 0 2px 8px rgba(244, 185, 66, 0.78);
+}
+
+@keyframes xmasBulbGlow {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* 4. Header Logo Wreath, Tiny Santa Hat & Nav Hover */
+.jisa-header {
+    position: relative;
+}
+
+.navbar .jisa-text-logo {
+    max-width: none;
+    overflow: visible;
+}
+
+.xmas-brand-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.xmas-logo-wreath {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    pointer-events: none;
+    animation: xmasFloatSlow 4.5s ease-in-out infinite;
+}
+
+.xmas-santa-hat-badge {
+    position: absolute;
+    top: -11px;
+    right: -12px;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+    transform: rotate(12deg);
+    z-index: 3;
+}
+
+.jisa-header .navbar-nav .nav-link {
+    transition: color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.jisa-header .navbar-nav .nav-link:hover {
+    color: var(--xmas-red) !important;
+    text-shadow: 0 0 10px rgba(214, 166, 79, 0.28);
+}
+
+.jisa-header .nav-enquiry-btn {
+    border: 1px solid rgba(214, 166, 79, 0.45);
+}
+
+/* 5. Merry Christmas Badge */
+.xmas-merry-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--xmas-red) 0%, #981D24 100%);
+    border: 1px solid rgba(214, 166, 79, 0.75);
+    color: #FFFDF8;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(179, 38, 46, 0.22), 0 0 12px rgba(214, 166, 79, 0.26);
+    margin-bottom: 10px;
+    pointer-events: none;
+    animation: xmasBadgePulse 3.6s ease-in-out infinite;
+}
+
+.xmas-merry-badge svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+@keyframes xmasBadgePulse {
+    0%, 100% {
+        box-shadow: 0 5px 14px rgba(179, 38, 46, 0.22), 0 0 8px rgba(214, 166, 79, 0.22);
+    }
+    50% {
+        box-shadow: 0 8px 20px rgba(179, 38, 46, 0.34), 0 0 16px rgba(214, 166, 79, 0.45);
+    }
+}
+
+/* 6. Homepage Hero Festive Corner Elements */
+.hero_clone_section {
+    position: relative;
+    overflow: hidden;
+}
+
+.xmas-hero-sparkles {
+    position: absolute;
+    top: 16px;
+    right: 6%;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.xmas-star-spark {
+    display: inline-block;
+    color: var(--xmas-gold);
+    animation: xmasTwinkle 2.8s ease-in-out var(--xmas-delay, 0s) infinite;
+}
+
+@keyframes xmasTwinkle {
+    0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.85) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.18) rotate(12deg);
+    }
+}
+
+.xmas-tree-wrap {
+    pointer-events: none;
+}
+
+.xmas-tree-wrap--hero {
+    position: absolute;
+    right: 14px;
+    bottom: 16px;
+    width: 96px;
+    z-index: 5;
+    filter: drop-shadow(0 8px 18px rgba(18, 30, 22, 0.22));
+    animation: xmasFloatSlow 5.5s ease-in-out infinite;
+}
+
+.xmas-tree-wrap--mini {
+    width: 78px;
+}
+
+.xmas-tree-wrap--footer-sil {
+    position: absolute;
+    left: 16px;
+    bottom: 6px;
+    width: 82px;
+    opacity: 0.22;
+    z-index: 1;
+}
+
+.xmas-tree-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.xmas-tree-star {
+    transform-origin: 70px 19px;
+    animation: xmasTwinkle 2.2s ease-in-out infinite;
+}
+
+.xmas-tree-bulb {
+    animation: xmasBulbGlow 1.9s ease-in-out infinite;
+}
+
+.xmas-tree-bulb.b2,
+.xmas-tree-bulb.b5,
+.xmas-tree-bulb.b8,
+.xmas-tree-bulb.b11 {
+    animation-delay: 0.65s;
+}
+
+.xmas-tree-bulb.b3,
+.xmas-tree-bulb.b6,
+.xmas-tree-bulb.b9 {
+    animation-delay: 1.25s;
+}
+
+/* 7. Floating Animated Christmas Gift Cluster */
+.xmas-gift-cluster {
+    position: absolute;
+    left: 16px;
+    bottom: 12px;
+    width: 58px;
+    pointer-events: none;
+    z-index: 4;
+    animation: xmasFloatSlow 4.2s ease-in-out infinite;
+}
+
+.xmas-gift-cluster--footer {
+    left: auto;
+    right: 22px;
+    bottom: 12px;
+    width: 54px;
+}
+
+@keyframes xmasFloatSlow {
+    0%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -6px, 0);
+    }
+}
+
+/* 8. Santa Sleigh Bottom Animation (Enters left -> waves -> exits right -> repeats) */
+.xmas-santa-layer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    height: 92px;
+    pointer-events: none;
+    z-index: 6;
+    overflow: hidden;
+}
+
+.xmas-santa-runner {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 196px;
+    will-change: transform, opacity;
+    transform: translate3d(-240px, 0, 0);
+    animation: xmasSantaGlide 26s linear 2.5s infinite;
+}
+
+.xmas-santa-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(38, 22, 10, 0.22));
+}
+
+.xmas-santa-arm {
+    transform-origin: 115px 36px;
+    animation: xmasSantaWave 0.7s ease-in-out infinite alternate;
+}
+
+.xmas-santa-sparkles {
+    position: absolute;
+    left: -18px;
+    top: 14px;
+    display: flex;
+    gap: 5px;
+}
+
+.xmas-santa-sparkles span {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--xmas-gold);
+    opacity: 0.8;
+    animation: xmasTwinkle 1.4s ease-in-out infinite;
+}
+
+@keyframes xmasSantaWave {
+    from {
+        transform: rotate(-14deg);
+    }
+    to {
+        transform: rotate(16deg);
+    }
+}
+
+@keyframes xmasSantaGlide {
+    0% {
+        transform: translate3d(-240px, 0, 0);
+        opacity: 0;
+    }
+    3% {
+        opacity: 1;
+    }
+    20% {
+        transform: translate3d(42vw, -10px, 0);
+    }
+    40% {
+        transform: translate3d(calc(100vw + 240px), 0, 0);
+        opacity: 1;
+    }
+    41%, 100% {
+        transform: translate3d(calc(100vw + 240px), 0, 0);
+        opacity: 0;
+    }
+}
+
+/* 9. Subtle Product, Catalogue, Series & Dealer Card Accents (Never covers furniture; active only when a festival is active) */
+body.jisa-fest-active .cat_product_card,
+body.jisa-fest-active .product_box,
+body.jisa-fest-active .series_card,
+body.jisa-fest-active .pd_related_card,
+body.jisa-fest-active .catlg_card,
+body.jisa-fest-active .dealer_card_item {
+    position: relative;
+}
+
+body.xmas-sparkles-on .cat_product_card:nth-child(3n+1)::before,
+body.xmas-sparkles-on .pd_related_card:nth-child(2n+1)::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D6A64F'%3E%3Cpath d='M12 2L14.3 9.1L21.5 11.5L14.3 13.9L12 21L9.7 13.9L2.5 11.5L9.7 9.1L12 2Z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 4;
+    pointer-events: none;
+    animation: xmasTwinkle 3.2s ease-in-out infinite;
+}
+
+/* Tiny Festive Corner Ribbon (Christmas preset only) */
+[data-fest-preset="christmas"] body.jisa-fest-active .catlg_card:first-child::before,
+[data-fest-preset="christmas"] body.jisa-fest-active .cat_product_card:first-child::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--xmas-red) 0%, var(--xmas-red) 44%, var(--xmas-gold) 45%, var(--xmas-gold) 52%, transparent 53%);
+    border-top-left-radius: inherit;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* 10. Search Popup, Enquiry Forms & Page Hero Subtle Accents */
+[data-fest-preset="christmas"] body.jisa-fest-active .jisa_search_box::after,
+[data-fest-preset="christmas"] body.jisa-fest-active .enquiry_form_card::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: 68px;
+    width: 20px;
+    height: 20px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23174C36' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='7' stroke='%23174C36'/%3E%3Ccircle cx='12' cy='5.5' r='1.6' fill='%23B3262E' stroke='none'/%3E%3Ccircle cx='17' cy='10' r='1.3' fill='%23D6A64F' stroke='none'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    opacity: 0.78;
+}
+
+body.jisa-fest-active .cat_clone_hero::before,
+body.jisa-fest-active .about_clone_hero::before,
+body.jisa-fest-active .dealer_hero_banner::before,
+body.jisa-fest-active .catlg_hero_section::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    width: 24px;
+    height: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23D6A64F'%3E%3Cpath d='M12 2L14 9L21 11L14 13L12 20L10 13L3 11L10 9L12 2Z'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0.72;
+}
+
+/* 11. Festival Footer Borders */
+.footer_info_section {
+    position: relative;
+    overflow: hidden;
+}
+
+body.jisa-fest-active .footer_info_section {
+    border-top: 2px solid rgba(214, 166, 79, 0.42);
+}
+
+.xmas-footer-greeting {
+    background: linear-gradient(90deg, rgba(23, 76, 54, 0.94) 0%, rgba(179, 38, 46, 0.92) 52%, rgba(23, 76, 54, 0.94) 100%);
+    color: #FFFDF8;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 10px 16px;
+    border-top: 1px solid rgba(214, 166, 79, 0.55);
+}
+
+.xmas-footer-greeting__star {
+    color: var(--xmas-gold);
+    margin: 0 6px;
+}
+
+/* 12. Responsive Optimization (Tablet & Mobile) */
+@media (max-width: 991.98px) {
+    .xmas-tree-wrap--hero {
+        width: 72px;
+        right: 8px;
+        bottom: 10px;
+    }
+    .xmas-lights__bulbs .xmas-bulb:nth-child(odd) {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .xmas-santa-layer,
+    .xmas-tree-wrap--hero,
+    .xmas-gift-cluster {
+        display: none;
+    }
+    .xmas-logo-wreath {
+        width: 19px;
+        height: 19px;
+    }
+    .xmas-santa-hat-badge {
+        width: 18px;
+        height: 18px;
+        top: -9px;
+        right: -9px;
+    }
+    .xmas-merry-badge {
+        font-size: 10.5px;
+        padding: 4px 11px;
+    }
+    .xmas-footer-greeting {
+        font-size: 12.5px;
+        padding: 9px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xmas-snow-layer,
+    .xmas-santa-layer,
+    .xmas-preloader {
+        display: none !important;
+    }
+    .xmas-bulb,
+    .xmas-tree-bulb,
+    .xmas-tree-star,
+    .xmas-star-spark,
+    .xmas-gift-cluster,
+    .xmas-tree-wrap--hero,
+    .xmas-logo-wreath,
+    .xmas-merry-badge {
+        animation: none !important;
+    }
+}

@@ -1,0 +1,189 @@
+================================================================================
+JISA DECOR – INFINITYFREE FREE HOSTING INSTALLATION GUIDE (PHP + MYSQL)
+================================================================================
+
+This package contains the complete, production-ready Core PHP + MySQL website
+and Admin Panel for JISA DECOR. It does NOT require Node.js, npm, Composer,
+Laravel, Vite, Redis, queues, or cron jobs.
+
+Included Deliverables in JISA_DECOR_INFINITYFREE_READY/:
+  1. JISA_DECOR_PHP_PROJECT.zip        (Complete PHP website + assets + .htaccess)
+  2. JISA_DECOR_DATABASE.sql           (Complete MySQL schema + all existing data)
+  3. config/database.example.php       (Database configuration template)
+  4. INFINITYFREE_INSTALLATION_GUIDE.txt (This guide)
+
+
+--------------------------------------------------------------------------------
+STEP 1: Create an InfinityFree Account
+--------------------------------------------------------------------------------
+1. Visit https://www.infinityfree.com and click "Sign Up".
+2. Register using a valid email address and verify your email via the link sent
+   to your inbox.
+3. Log in to the InfinityFree Client Area (https://dash.infinityfree.com).
+
+
+--------------------------------------------------------------------------------
+STEP 2: Create a Hosting Account
+--------------------------------------------------------------------------------
+1. In the InfinityFree Client Area, click "+ Create Account".
+2. Choose a free subdomain (e.g., jisadecor.infinityfreeapp.com) OR connect a
+   custom domain if you own one (after updating your domain's nameservers).
+3. Complete account creation and wait 1–2 minutes until the status changes to
+   "Active".
+4. Click "Control Panel" (VistaPanel) for your new hosting account.
+
+
+--------------------------------------------------------------------------------
+STEP 3: Create a MySQL Database
+--------------------------------------------------------------------------------
+1. Inside VistaPanel, scroll to the "Databases" section and click
+   "MySQL Databases".
+2. Under "Create a New Database", enter a database suffix such as:
+      jisa_decor
+   and click "Create Database".
+3. Carefully note ALL FOUR values shown in the "Current Databases" table:
+   - MySQL DB Name     : e.g. if0_38123456_jisa_decor
+   - MySQL User Name   : e.g. if0_38123456
+   - MySQL Password    : Your hosting account password (found in Client Area ->
+                         Account Details -> Show Password)
+   - MySQL Host Name   : e.g. sql308.infinityfree.com
+
+   IMPORTANT: NEVER use "localhost" on InfinityFree. You MUST use the exact
+   sqlXXX.infinityfree.com hostname displayed in VistaPanel.
+
+
+--------------------------------------------------------------------------------
+STEP 4: Open phpMyAdmin
+--------------------------------------------------------------------------------
+1. On the same "MySQL Databases" page (or VistaPanel -> Databases -> phpMyAdmin),
+   click the "Admin" / "phpMyAdmin" button next to your newly created
+   if0_XXXXXXXX_jisa_decor database.
+2. Confirm on the left sidebar of phpMyAdmin that your new database is selected.
+
+
+--------------------------------------------------------------------------------
+STEP 5: Import JISA_DECOR_DATABASE.sql
+--------------------------------------------------------------------------------
+1. In phpMyAdmin, click the "Import" tab in the top navigation bar.
+2. Click "Choose File" and select:
+      JISA_DECOR_DATABASE.sql
+3. Keep Format = SQL and Character set = utf8mb4.
+4. Click "Import" (or "Go") at the bottom of the page.
+5. Wait until phpMyAdmin reports that all 20 tables and records were imported
+   successfully (products, categories, dealers, banners, catalogues, enquiries,
+   testimonials, CMS pages/sections, site settings, media assets, festival
+   animation settings, and admin user).
+
+
+--------------------------------------------------------------------------------
+STEP 6: Configure Database Credentials
+--------------------------------------------------------------------------------
+1. Extract JISA_DECOR_PHP_PROJECT.zip on your computer into a temporary folder
+   (or copy config/database.example.php from JISA_DECOR_INFINITYFREE_READY/config/).
+2. Inside the extracted project's config/ folder:
+   - Copy "config/database.example.php" to "config/database.php".
+   - Open "config/database.php" in Notepad / VS Code and fill in your real
+     InfinityFree credentials from Step 3:
+
+       return [
+           'host'     => 'sql308.infinityfree.com', // Your VistaPanel MySQL Host
+           'port'     => 3306,
+           'name'     => 'if0_38123456_jisa_decor', // Your MySQL DB Name
+           'user'     => 'if0_38123456',            // Your MySQL User Name
+           'pass'     => 'YOUR_ACCOUNT_PASSWORD',   // Your MySQL Password
+           'charset'  => 'utf8mb4',
+           'base_url' => '',
+       ];
+
+   - Save the file. (Note: Direct web access to /config/* is already blocked by
+     .htaccess for security.)
+
+
+--------------------------------------------------------------------------------
+STEP 7: Upload the PHP Project Contents into htdocs
+--------------------------------------------------------------------------------
+1. Open FileZilla (recommended FTP client; InfinityFree Online File Manager
+   sometimes rejects large batches or ZIP extraction >10 MB).
+2. Find your FTP Hostname, Username, and Password in the InfinityFree Client
+   Area under your Hosting Account -> "FTP Details".
+3. Connect via FileZilla and open the remote directory:
+      /htdocs/
+   (If using a custom addon domain, open /yourdomain.com/htdocs/.)
+4. Upload ALL extracted files and folders from inside the project folder so that:
+      /htdocs/index.php
+      /htdocs/.htaccess
+      /htdocs/admin/
+      /htdocs/api/
+      /htdocs/assets/
+      /htdocs/config/database.php
+      /htdocs/includes/
+      /htdocs/pages/
+   sit directly inside /htdocs/.
+   (Do NOT nest an extra subfolder unless you intentionally want a subfolder URL.)
+5. Verify in FileZilla that ".htaccess" was uploaded inside /htdocs/ (enable
+   "Server -> Force showing hidden files" in FileZilla if you cannot see dotfiles).
+
+
+--------------------------------------------------------------------------------
+STEP 8: Configure the Website Base URL
+--------------------------------------------------------------------------------
+1. If you uploaded directly to /htdocs/ (e.g., https://yourdomain.com/), leave
+   'base_url' => '' in config/database.php — the app auto-detects domain & HTTPS.
+2. Only if you uploaded into a subdirectory (e.g., /htdocs/jisa/), set:
+      'base_url' => 'https://yourdomain.com/jisa',
+   (without a trailing slash).
+3. Also verify PHP version in VistaPanel -> Software -> "Select PHP Version" is
+   set to PHP 8.2 or PHP 8.3/8.4 with PDO MySQL (pdo_mysql) enabled.
+
+
+--------------------------------------------------------------------------------
+STEP 9: Open the Website
+--------------------------------------------------------------------------------
+1. Open your browser and navigate to your InfinityFree domain, e.g.:
+      https://yourdomain.infinityfreeapp.com/
+2. Check that all sections load properly:
+   - Homepage banners, Discover Collection, Categories, Signature Collection,
+     Testimonials, and Footer
+   - Navbar dropdowns & Live Search
+   - /products, series & sorting filters, category pages, product details
+   - /dealer city search, /catalogue PDF downloads, /about-us, /enquiry, /contact-us
+   - Festival animations / NONE mode
+
+
+--------------------------------------------------------------------------------
+STEP 10: Test the Admin Panel
+--------------------------------------------------------------------------------
+1. Open the Admin Panel in your browser:
+      https://yourdomain.com/admin/login
+2. Sign in using the migrated administrator credentials:
+      Email    : admin@jisadecor.com
+      Password : JisaAdmin@2026
+3. Verify Admin functionality:
+   - Dashboard loads live database counts and Recent Enquiries table.
+   - Products, Categories, Home Banners, Dealers, Enquiries (modal + reminders +
+     7 process steps), Subscribers, and Catalogues work properly.
+   - Website CMS modules (Festival Animation Manager including NONE option,
+     Signature Collection, Pages & Content, Media Library, Testimonials,
+     Site Settings) save changes to MySQL and update the public site.
+4. SECURITY: Change the admin password after first login by generating a new
+   PHP bcrypt hash with password_hash('NewStrongPassword', PASSWORD_BCRYPT)
+   and updating the `password` column in the `users` table in phpMyAdmin.
+
+
+--------------------------------------------------------------------------------
+INFINITYFREE LIMITATIONS & IMPORTANT NOTES
+--------------------------------------------------------------------------------
+1. Outbound Email / SMTP:
+   InfinityFree blocks PHP mail() and most outbound SMTP ports on free hosting.
+   All customer forms (Enquiries, Contact Us, Newsletter Subscribers, Catalogue
+   Download Leads) save directly to MySQL first so zero leads are lost and are
+   immediately visible in Admin Panel -> Enquiries / Subscribers / Catalogues.
+   Optional SMTP can be configured in config/config.php if using an external
+   SMTP-friendly host or HTTPS email API.
+2. File Upload Size (~10 MB limit):
+   InfinityFree limits web HTTP uploads to ~10 MB per file. Keep uploaded images
+   optimized (<= 5 MB). If adding a PDF catalogue larger than 10 MB, upload the
+   PDF via FileZilla into /htdocs/assets/pdfs/ and update or add via Admin.
+3. No Laravel / Node.js Required:
+   This converted package runs 100% on Core PHP + MySQLi/PDO + Apache mod_rewrite.
+================================================================================

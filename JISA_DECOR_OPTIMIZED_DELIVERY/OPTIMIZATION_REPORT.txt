@@ -1,0 +1,88 @@
+================================================================================
+JISA DECOR – PROJECT OPTIMIZATION & INFINITYFREE PACKAGING REPORT
+================================================================================
+Generated: 2026-12-23 10:28:12 (Duration: 262.5s)
+
+1. SIZE COMPARISON SUMMARY
+--------------------------------------------------------------------------------
+Original Uncompressed Project (infinityfree-php) :  1029.83 MB
+Original ZIP Package (JISA_DECOR_PHP_PROJECT.zip):  1020.96 MB
+Optimized Uncompressed Folder Size               :    87.51 MB
+Final Optimized ZIP (JISA_DECOR_OPTIMIZED_PROJECT.zip):    82.53 MB (461 files)
+Total ZIP Size Saved                             :   938.43 MB (91.9% reduction)
+
+2. EXCLUDED DEV / CREDENTIAL / UNUSED FILES REMOVED
+--------------------------------------------------------------------------------
+- Excluded dev/credential/doc files: config/config.php, config/database.php, router.php,
+  database.sql, README_INFINITYFREE.md, node_modules, .git, cache, e2e-test-category/*.
+- Removed 30 unreferenced/duplicate raster files (29.56 MB saved):
+  * assets/images/banners/banner-furniture-lifestyle-design-1797831618.png (2549.5 KB)
+  * assets/uploads/cms/jisa-decor-1797847761-aWxTI.png (2447.4 KB)
+  * assets/uploads/cms/4-1797338790-fJljg.png (2245.4 KB)
+  * assets/images/banners/banner-designing-comfort-defining-style-and-crafting-living-masterpieces-1797338189.png (2050.2 KB)
+  * assets/images/banners/banner-furniture-lifestyle-design-1797338734.png (2050.2 KB)
+  * assets/uploads/cms/1-1797338770-n5RYg.png (2050.2 KB)
+  * assets/uploads/pages/home/discover/1-1797338873-YcjXw.png (2050.2 KB)
+  * assets/images/banners/banner-designing-comfort-defining-style-and-crafting-living-masterpieces-1797338222.png (1971.3 KB)
+  * assets/uploads/cms/2-1797338781-C2z03.png (1971.3 KB)
+  * assets/uploads/pages/home/discover/2-1797338873-3RsQ6.png (1971.3 KB)
+  * assets/uploads/cms/3-1797338785-AGv5Q.png (1831.4 KB)
+  * assets/uploads/pages/home/discover/3-1797338874-AmCqR.png (1831.4 KB)
+  * assets/images/banners/banner-big-img3.jpg (1112.2 KB)
+  * assets/images/home/download-catalogue-bg.png (534.6 KB)
+  * assets/images/about/about-page-img.png (477.2 KB)
+  * assets/images/banners/banner-thumb-img4.jpg (449.8 KB)
+  * assets/images/banners/banner-thumb-img3.jpg (428.5 KB)
+  * assets/images/banners/banner-thumb-img2.jpg (415.8 KB)
+  * assets/images/banners/banner-thumb-img1.jpg (372.0 KB)
+  * assets/images/home/footer-bg.jpg (291.5 KB)
+  * assets/images/about/vision-img.jpg (289.3 KB)
+  * assets/uploads/cms/chatgpt-image-dec-21-2026-03-39-53-pm-1797847803-CShYH.jpg (276.3 KB)
+  * assets/images/about/mission-img.jpg (205.9 KB)
+  * assets/images/products/isi-full-leminate/tulip-1796800329-0.JPG (159.0 KB)
+  * assets/images/logo/jisa-official-logo.jpg (66.3 KB)
+  * assets/uploads/cms/jisa-decor-1797847768-nk65e.jpg (49.9 KB)
+  * assets/images/categories/explore-temple.jpg (38.8 KB)
+  * assets/images/categories/explore-center-table.jpg (31.2 KB)
+  * assets/images/home/bazi-shape.png (29.3 KB)
+  * assets/images/categories/explore-sofa.jpg (24.6 KB)
+
+3. IMAGE OPTIMIZATION SUMMARY
+--------------------------------------------------------------------------------
+- Total Raster Images Scanned     : 319
+- Converted & Optimized to WebP   : 315 (Resized oversized: 39)
+- Kept Untouched (Logos/Icons/Min): 4 (Official logos & favicons preserved byte-for-byte)
+- Images Size Before              :    98.21 MB
+- Images Size After               :    21.05 MB (Saved 77.16 MB)
+- Backward Compatibility          : Added asset_resolve_rel() WebP fallback in includes/functions.php
+  and updated static PHP image references so both existing DB rows and code serve crisp WebP images.
+
+4. VIDEO & PDF CATALOGUE OPTIMIZATION SUMMARY
+--------------------------------------------------------------------------------
+- Videos: 0 static .mp4/.webm files in project assets (video upload slots remain intact in Admin CMS).
+- PDF Catalogues Compressed       : 12 files
+- PDFs Size Before                :   899.52 MB
+- PDFs Size After                 :    63.92 MB (Saved 835.61 MB)
+  * Center-Table-Catalog-Jisa-Deccor.pdf: 70.33 MB -> 5.93 MB (compressed)
+  * classic-Catalogue-jisa-decor.pdf: 6.47 MB -> 1.71 MB (compressed)
+  * CROWN-SERIES-CATALOGUE-JISA-DECOR.pdf: 98.11 MB -> 6.39 MB (compressed)
+  * DRESSING-TABLE-SERIES-JISADECOR.pdf: 108.82 MB -> 6.13 MB (compressed)
+  * ISI-DICO-PALISH-SERIES.pdf: 18.26 MB -> 5.29 MB (compressed)
+  * ISI-FULLY-LAMINATES-CATALOGUE-JISA-DECOR.pdf: 44.20 MB -> 3.76 MB (compressed)
+  * MDF-DICO-PALISH-CATALOGUE-JISADECOR.pdf: 92.03 MB -> 6.13 MB (compressed)
+  * OFFICE---COMPUTER-TABLE-SERIES-JISADECOR.pdf: 89.35 MB -> 5.82 MB (compressed)
+  * Prestige-Catalogue-Jisadecor.pdf: 135.94 MB -> 5.95 MB (compressed)
+  * SINGLE-BED-SHOERACK--2-DOOR-WARDROBES-SERIES-JISA-DECOR.pdf: 73.33 MB -> 5.14 MB (compressed)
+  * SOFA-SERIES-JISA-DECOR.pdf: 106.70 MB -> 6.92 MB (compressed)
+  * Temple-series-jisadecor.pdf: 55.98 MB -> 4.74 MB (compressed)
+
+5. ASSETS PRESERVED UNMODIFIED
+--------------------------------------------------------------------------------
+- Official logos & favicons: logo.png, footer-logo.png, favicon-32x32.png, favicon-192x192.png
+- All SVG icons (assets/images/icons/*.svg), CSS/JS bundles, FontAwesome woff2 webfonts
+- All 17 Festival Animation engines & templates (Christmas, New Year, Diwali, Raksha Bandhan, etc.)
+
+6. VERIFICATION STATUS
+--------------------------------------------------------------------------------
+(Populated after extraction, php -l, and live HTTP route verification.)
+================================================================================
