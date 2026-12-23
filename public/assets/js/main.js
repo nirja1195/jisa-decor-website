@@ -583,11 +583,20 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         prdPanel.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', closeDropdown);
+            link.addEventListener('click', () => {
+                closeDropdown();
+                const collapseEl = document.getElementById('navbarSupportedContent');
+                if (window.innerWidth < 992 && collapseEl && collapseEl.classList.contains('show') && window.bootstrap && window.bootstrap.Collapse) {
+                    const instance = window.bootstrap.Collapse.getOrCreateInstance(collapseEl, { toggle: false });
+                    instance.hide();
+                }
+            });
         });
 
         const navCollapseEl = document.getElementById('navbarSupportedContent');
         if (navCollapseEl) {
+            navCollapseEl.addEventListener('hidden.bs.collapse', closeDropdown);
+
             navCollapseEl.querySelectorAll('a.nav-link, a.nav-enquiry-btn').forEach((navLink) => {
                 navLink.addEventListener('click', function () {
                     if (window.innerWidth < 992 && navCollapseEl.classList.contains('show') && window.bootstrap && window.bootstrap.Collapse) {
@@ -595,6 +604,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         instance.hide();
                     }
                 });
+            });
+
+            document.addEventListener('click', function (e) {
+                if (window.innerWidth < 992 && navCollapseEl.classList.contains('show') && !e.target.closest('.jisa-header')) {
+                    if (window.bootstrap && window.bootstrap.Collapse) {
+                        const instance = window.bootstrap.Collapse.getOrCreateInstance(navCollapseEl, { toggle: false });
+                        instance.hide();
+                    }
+                }
             });
         }
 
@@ -605,9 +623,14 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && prdNavItem.classList.contains('is-open')) {
-                closeDropdown();
-                prdTrigger.focus();
+            if (e.key === 'Escape') {
+                if (prdNavItem.classList.contains('is-open')) {
+                    closeDropdown();
+                    prdTrigger.focus();
+                } else if (navCollapseEl && navCollapseEl.classList.contains('show') && window.innerWidth < 992 && window.bootstrap && window.bootstrap.Collapse) {
+                    const instance = window.bootstrap.Collapse.getOrCreateInstance(navCollapseEl, { toggle: false });
+                    instance.hide();
+                }
             }
         });
     }

@@ -6367,23 +6367,45 @@ body.prd-modal-blurred .modal-backdrop.show {
         display: none;
     }
     .jisa_prd_dropdown_panel {
-        position: static;
+        display: none;
+        position: relative;
+        top: auto;
+        left: auto;
         transform: none;
         width: 100%;
         max-width: 100%;
         max-height: 0;
-        border-radius: 20px;
-        margin-top: 4px;
+        padding: 0;
+        margin: 0;
+        border-radius: 18px;
         box-shadow: none;
         border-width: 0;
-        transition: max-height 0.25s ease, opacity 0.2s ease;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        overflow: hidden;
     }
     .jisa_prd_nav_item.is-open > .jisa_prd_dropdown_panel {
+        display: flex;
+        flex-direction: column;
         transform: none;
-        max-height: 62vh;
+        max-height: 54vh;
+        max-height: 54dvh;
+        padding: 0;
+        margin: 6px 0 10px;
         border-width: 1px;
-        margin-bottom: 8px;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        overflow: hidden;
         box-shadow: 0 10px 26px rgba(38, 22, 10, 0.1);
+    }
+    .jisa_prd_panel_inner {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 12px 32px;
     }
 }
 
@@ -7739,7 +7761,7 @@ section,
 }
 
 /* Small Laptop (992px - 1279px) */
-@media (max-width: 1279.98px) {
+@media (min-width: 992px) and (max-width: 1279.98px) {
     .jisa-header .navbar .navbar-nav {
         gap: 18px;
     }
@@ -7779,15 +7801,61 @@ section,
         top: 100%;
         left: 0;
         right: 0;
+        width: 100%;
         background: #FAF7F2;
         border-top: 1px solid #EAE2D7;
         border-bottom: 1px solid #E3D7C8;
         box-shadow: 0 16px 32px rgba(38, 22, 10, 0.10);
-        padding: 12px 16px 18px;
+        padding: 10px 16px 16px;
         max-height: calc(100vh - 76px);
         max-height: calc(100dvh - 76px);
         overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
         z-index: 1050;
+    }
+    .jisa-header .navbar .navbar-nav {
+        width: 100%;
+        align-items: flex-start;
+        gap: 4px;
+        margin-bottom: 0 !important;
+    }
+    .jisa-header .navbar .navbar-nav .nav-item {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+    .jisa-header .navbar .navbar-nav .nav-link {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 9px 4px;
+        line-height: 1.35;
+    }
+    .jisa-header .navbar .navbar-nav .nav-link.nav-link-pill-active {
+        display: inline-block;
+        width: auto;
+        padding: 8px 18px;
+        margin: 2px 0 4px;
+    }
+    .jisa-header .navbar .navbar-nav button.nav-link.jisa_prd_trigger {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 4px;
+        margin: 0;
+    }
+    .jisa-header .navbar .navbar-nav button.nav-link.jisa_prd_trigger.active,
+    .jisa-header .navbar .navbar-nav button.nav-link.jisa_prd_trigger.nav-link-pill-active {
+        display: inline-flex;
+        width: auto;
+        padding: 8px 18px;
+        margin: 2px 0 4px;
+    }
+    .jisa-header .nav-enquiry-btn {
+        margin-top: 8px;
+        display: inline-flex;
     }
     .jisa-header .nav-search-btn {
         min-width: 38px;
@@ -7795,7 +7863,13 @@ section,
     }
     .jisa_prd_nav_item.is-open > .jisa_prd_dropdown_panel {
         max-height: 54vh;
-        overflow-y: auto;
+        max-height: 54dvh;
+        overflow: hidden;
+    }
+    .jisa_prd_cat_label,
+    .jisa_prd_all_text {
+        min-width: 0;
+        overflow-wrap: break-word;
     }
     .cat_showcase_right {
         flex-wrap: wrap;
@@ -7881,8 +7955,11 @@ section,
         width: auto;
     }
     .jisa_prd_dropdown_panel {
-        padding: 14px 12px 22px;
+        padding: 0;
         border-radius: 16px;
+    }
+    .jisa_prd_panel_inner {
+        padding: 10px 10px 28px;
     }
     .jisa_prd_cat_item {
         padding: 9px 10px;
@@ -7942,6 +8019,9 @@ section,
 
 /* Small Mobile (320px - 374px) */
 @media (max-width: 374.98px) {
+    .jisa-header .navbar .jisa-text-logo {
+        font-size: 19px;
+    }
     .jisa-header .navbar .navbar-brand img {
         max-height: 32px !important;
     }
